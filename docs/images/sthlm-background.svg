@@ -1,0 +1,33 @@
+<svg width="2000" height="2000" viewBox="0 0 2000 2000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2927_9518)">
+<mask id="mask0_2927_9518" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000">
+<path d="M2000 0H0V2000H2000V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_2927_9518)">
+<path d="M2000 0H0V2000H2000V0Z" fill="#050608"/>
+<path d="M195.312 1503.91C1015.11 1503.91 1679.69 891.796 1679.69 136.719C1679.69 -618.358 1015.11 -1230.47 195.312 -1230.47C-624.485 -1230.47 -1289.06 -618.358 -1289.06 136.719C-1289.06 891.796 -624.485 1503.91 195.312 1503.91Z" fill="url(#paint0_radial_2927_9518)"/>
+<path d="M1914.06 1367.19C2690.71 1367.19 3320.31 790.055 3320.31 78.125C3320.31 -633.805 2690.71 -1210.94 1914.06 -1210.94C1137.41 -1210.94 507.812 -633.805 507.812 78.125C507.812 790.055 1137.41 1367.19 1914.06 1367.19Z" fill="url(#paint1_radial_2927_9518)"/>
+<path d="M1875 3437.5C2716.37 3437.5 3398.44 2807.9 3398.44 2031.25C3398.44 1254.6 2716.37 625 1875 625C1033.63 625 351.562 1254.6 351.562 2031.25C351.562 2807.9 1033.63 3437.5 1875 3437.5Z" fill="url(#paint2_radial_2927_9518)"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_2927_9518" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(195.312 136.719) scale(1484.38 1367.19)">
+<stop stop-color="#FF3B30" stop-opacity="0.95"/>
+<stop offset="0.42" stop-color="#FF3B30" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FF3B30" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_2927_9518" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1914.06 78.125) scale(1406.25 1289.06)">
+<stop stop-color="#0A84FF" stop-opacity="0.92"/>
+<stop offset="0.4" stop-color="#0A84FF" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#0A84FF" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_2927_9518" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1875 2031.25) scale(1523.44 1406.25)">
+<stop stop-color="#0E7A46" stop-opacity="0.95"/>
+<stop offset="0.46" stop-color="#0E7A46" stop-opacity="0.62"/>
+<stop offset="1" stop-color="#0E7A46" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_2927_9518">
+<rect width="2000" height="2000" fill="white"/>
+</clipPath>
+</defs>
+</svg>
