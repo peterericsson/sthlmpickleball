@@ -1,6 +1,6 @@
 # STHLM PICKLEBALL RANKING
 
-Rankingen är en lista: hösten plus alla söndagar efter det. 1,25 gäller bara vinster i D1-poolen när ni är 16. D2 och en vanlig söndag räknas som 1. RED D1-listan är medaljörerna, tre namn utan poäng, garanterade till nästa D1-pool. Tabellerna nedan är underlaget, inte två separata poängsystem.
+Rankingen är en lista: hösten plus alla söndagar efter det. 1,4 gäller bara vinster i D1-poolen när ni är 16. D2 och en vanlig söndag räknas som 1. RED D1-listan är medaljörerna, tre namn utan poäng, garanterade till nästa D1-pool. Tabellerna nedan är underlaget, inte två separata poängsystem.
 
 Spelare: 36 · Söndagar: 12 · Matcher spelade: 839
 
@@ -16,7 +16,7 @@ Log in as **Peter E**: `peter.e@casper.local` → magic link code in Mailpit `ht
 
 ## RED D1 · garanterade
 
-Medaljörer i poolen 29 nov. Ingen poäng. Gäller nästa seedning om de kommer.
+Vinnaren i seedad Pool A 29 nov, Fredrik S. Gäller nästa seedning om de kommer.
 
 | # | Spelare |
 | ---: | --- |
@@ -26,7 +26,7 @@ Medaljörer i poolen 29 nov. Ingen poäng. Gäller nästa seedning om de kommer.
 
 ## Ranking
 
-36 spelare · 12 söndagar · 839 matcher. Höstlistan plus 29 nov. W–L är faktiska matcher. Poängen räknar en vinst i D1-poolen som 1,25. Övriga vinster räknas som 1. Lika poäng: högst andel vunna bollar.
+36 spelare · 12 söndagar · 839 matcher. Höstlistan plus 29 nov. W–L är faktiska matcher. Tabellen nedan är räknad med 1,25. På sajten räknas en vinst i D1-poolen som 1,4. Övriga vinster räknas som 1. Lika poäng: högst andel vunna bollar.
 
 | # | Player | Sundays | Showed up | Played | W–L | Win% | Points won | Points |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

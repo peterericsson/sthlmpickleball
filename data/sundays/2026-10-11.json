@@ -1,0 +1,258 @@
+{
+  "id": "2026-10-11",
+  "date": "2026-10-11",
+  "name": "söndag 11 okt",
+  "league": "red",
+  "place": {
+    "name": "Pickla",
+    "summary": "Pickla, Solna Business Park",
+    "lines": ["Solna Business Park"]
+  },
+  "pool": "group",
+  "source": {
+    "provider": "picklerev",
+    "url": "https://picklerev.com/t/65X6D",
+    "shareCode": "65X6D"
+  },
+  "skipped": [],
+  "players": [
+    {
+      "sourceId": "6b0b2c7a-52ad-4aba-8fec-196b26930b3f",
+      "sourceName": "Peter E",
+      "name": "Peter E"
+    },
+    {
+      "sourceId": "9240c791-656e-4e11-a8be-16e1c628a542",
+      "sourceName": "Daniel G",
+      "name": "Daniel G"
+    },
+    {
+      "sourceId": "2d2e0424-9fab-4086-8396-beb723e44fa8",
+      "sourceName": "Andreas H",
+      "name": "Andreas H"
+    },
+    {
+      "sourceId": "8b040937-8e8a-4ff1-8bc6-66bf6c39fb2e",
+      "sourceName": "Robert K",
+      "name": "Robert K"
+    },
+    {
+      "sourceId": "6f302c2d-c0a8-4891-a683-e30f41b6ab91",
+      "sourceName": "Robert S",
+      "name": "Robert S"
+    },
+    {
+      "sourceId": "f225c06f-d5b8-4ca5-878c-b742de9a0589",
+      "sourceName": "Peter H",
+      "name": "Peter H"
+    },
+    {
+      "sourceId": "7e5428c5-22e5-44a5-a11b-5a32c6a3d13a",
+      "sourceName": "Michael J",
+      "name": "Michael J"
+    },
+    {
+      "sourceId": "45483a08-a3a3-48d6-9e7c-4a9c69585b59",
+      "sourceName": "Peter K",
+      "name": "Peter K"
+    }
+  ],
+  "matches": [
+    {
+      "round": 1,
+      "sourceId": "r0c0",
+      "team1": [
+        "Peter H",
+        "Robert K"
+      ],
+      "team2": [
+        "Robert S",
+        "Peter K"
+      ],
+      "score1": 6,
+      "score2": 11
+    },
+    {
+      "round": 1,
+      "sourceId": "r0c1",
+      "team1": [
+        "Peter E",
+        "Daniel G"
+      ],
+      "team2": [
+        "Michael J",
+        "Andreas H"
+      ],
+      "score1": 4,
+      "score2": 11
+    },
+    {
+      "round": 2,
+      "sourceId": "r1c0",
+      "team1": [
+        "Peter E",
+        "Robert K"
+      ],
+      "team2": [
+        "Michael J",
+        "Peter K"
+      ],
+      "score1": 5,
+      "score2": 11
+    },
+    {
+      "round": 2,
+      "sourceId": "r1c1",
+      "team1": [
+        "Peter H",
+        "Robert S"
+      ],
+      "team2": [
+        "Andreas H",
+        "Daniel G"
+      ],
+      "score1": 11,
+      "score2": 10
+    },
+    {
+      "round": 3,
+      "sourceId": "r3c0",
+      "team1": [
+        "Peter H",
+        "Michael J"
+      ],
+      "team2": [
+        "Andreas H",
+        "Peter E"
+      ],
+      "score1": 8,
+      "score2": 11
+    },
+    {
+      "round": 3,
+      "sourceId": "r3c1",
+      "team1": [
+        "Daniel G",
+        "Robert S"
+      ],
+      "team2": [
+        "Peter K",
+        "Robert K"
+      ],
+      "score1": 10,
+      "score2": 11
+    },
+    {
+      "round": 4,
+      "sourceId": "r2c0",
+      "team1": [
+        "Peter H",
+        "Peter E"
+      ],
+      "team2": [
+        "Daniel G",
+        "Peter K"
+      ],
+      "score1": 11,
+      "score2": 10
+    },
+    {
+      "round": 4,
+      "sourceId": "r2c1",
+      "team1": [
+        "Michael J",
+        "Robert S"
+      ],
+      "team2": [
+        "Andreas H",
+        "Robert K"
+      ],
+      "score1": 11,
+      "score2": 5
+    },
+    {
+      "round": 5,
+      "sourceId": "r4c0",
+      "team1": [
+        "Peter H",
+        "Andreas H"
+      ],
+      "team2": [
+        "Peter K",
+        "Peter E"
+      ],
+      "score1": 6,
+      "score2": 11
+    },
+    {
+      "round": 5,
+      "sourceId": "r4c1",
+      "team1": [
+        "Daniel G",
+        "Michael J"
+      ],
+      "team2": [
+        "Robert K",
+        "Robert S"
+      ],
+      "score1": 11,
+      "score2": 2
+    },
+    {
+      "round": 6,
+      "sourceId": "r5c0",
+      "team1": [
+        "Peter K",
+        "Andreas H"
+      ],
+      "team2": [
+        "Robert K",
+        "Michael J"
+      ],
+      "score1": 11,
+      "score2": 6
+    },
+    {
+      "round": 6,
+      "sourceId": "r5c1",
+      "team1": [
+        "Peter H",
+        "Daniel G"
+      ],
+      "team2": [
+        "Robert S",
+        "Peter E"
+      ],
+      "score1": 2,
+      "score2": 11
+    },
+    {
+      "round": 7,
+      "sourceId": "r6c0",
+      "team1": [
+        "Peter H",
+        "Peter K"
+      ],
+      "team2": [
+        "Robert S",
+        "Andreas H"
+      ],
+      "score1": 11,
+      "score2": 5
+    },
+    {
+      "round": 7,
+      "sourceId": "r6c1",
+      "team1": [
+        "Robert K",
+        "Daniel G"
+      ],
+      "team2": [
+        "Peter E",
+        "Michael J"
+      ],
+      "score1": 5,
+      "score2": 11
+    }
+  ]
+}

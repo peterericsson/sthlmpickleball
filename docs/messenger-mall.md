@@ -5,9 +5,10 @@ Klistra in blocket nedan i gruppen. Byt **datum**, **anmälningslänk** och namn
 ```
 STHLM PICKLEBALL - RED Advanced
 Datum: Söndag 6 dec
-Tid: 10.00-12.00 (Pool) 12.00-13.00 (Finaler för de som är kvar)
+Tid: 10.00-12.00 (Pool) 12.00-13.00 (Finaler och fritt spel)
+Finaler: 1:an och 2:an i respektive pool möter 3:an och 4:an. Måste en spelare åka hem flyttar vi upp 5:an, och nästa i ordningen.
 Format: Rotating Round Robin poolspel
-Pooler: 1 pool vid 4, 8, 12 spelare, 2 seedade pooler vid 16 spelare
+Pooler: Pool A vid 4, 8, 12 spelare. Pool A och Pool B vid 16 spelare. Pool A är den seedade. Vinnaren där är direktkvalificerad nästa gång.
 Max antal spelare: 16 st
 Plats: Rydbo 360
 Pris ej medlem: 90 kr (boll 10 kr + avgift Court22)

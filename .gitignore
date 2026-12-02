@@ -1,0 +1,6 @@
+node_modules
+dist
+lambda/publish/node_modules
+lambda/publish/function.zip
+*.log
+.DS_Store

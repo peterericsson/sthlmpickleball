@@ -18,7 +18,7 @@ Inom en färg: **D1** och **D2**. Exempel: **RED D1**, **RED D2**.
 ## Det du säger nästa söndag
 
 - **4, 8 eller 12 spelare:** en grupp. Alla spelar. Vinster räknas som vanligt, 1.
-- **16 spelare:** två grupper. **RED D1** och **RED D2**. Alla spelar, 8 + 8, 7 rundor. Bara vinster i D1-poolen räknas som 1,25.
+- **16 spelare:** två grupper. **RED D1** och **RED D2**. Alla spelar, 8 + 8, 7 rundor. Bara vinster i D1-poolen räknas som 1,4.
 - Stockholm räknas mer ju fler söndagar du spelat hos oss. Är du ny räknas DUPR mer.
 
 ## Två listor
@@ -26,24 +26,24 @@ Inom en färg: **D1** och **D2**. Exempel: **RED D1**, **RED D2**.
 | Lista | Vad den är |
 | --- | --- |
 | **Ranking** | Höstlistan, och alla söndagar efter det. Den här plus DUPR seedar. |
-| **RED D1** | Tre namn. Ingen poäng. Medaljörerna i senaste D1-poolen är garanterade nästa gång, om de kommer. |
+| **Direktkval** | Ett namn. Vinnaren i senaste seedade poolen är direktkvalificerad nästa gång, om de kommer. |
 
 Du kan stå på båda. Rankingpoängen finns bara på den första listan.
 
-En vinst i D1-poolen, när ni är 16, räknas som **1,25**. Allt annat räknas som 1: D2-poolen, och en söndag med 4, 8 eller 12. Förlust räknas som 1. En 4–3 i D1-poolen väger då ungefär som en 5–2 en vanlig söndag. Ingenting tas bort.
+En vinst i D1-poolen, när ni är 16, räknas som **1,4**. Allt annat räknas som 1: D2-poolen, och en söndag med 4, 8 eller 12. Förlust räknas som 1. En 4–3 i D1-poolen väger mer än en 5–2 en vanlig söndag, och mindre än en 6–1. Ingenting tas bort.
 
 ## När vi är 16
 
 8 platser i RED D1-poolen.
 
-1. **3 garanterade** — medaljörerna från förra D1-poolen, om de kommer. Platsen följer inte med nedåt. Är trean borta ärver fyran den inte.
-2. **5 övriga** — seed med ranking och DUPR, bland alla andra som kommer.
+1. **1 garanterad** — vinnaren från förra seedade poolen, om de kommer. Platsen följer inte med nedåt. Är vinnaren borta ärver tvåan den inte.
+2. **7 övriga** — seed med ranking och DUPR, bland alla andra som kommer.
 
-Efter en 16-söndag är medaljörerna i D1-poolen de som är garanterade nästa gång det blir en D1-pool. En söndag utan D1-pool byter inte ut dem.
+Efter en omgång med seedad pool är vinnaren direktkvalificerad nästa gång. En omgång utan seedad pool byter inte ut vinnaren.
 
 Ingen STHLM och ingen DUPR går alltid till **RED D2**.
 
-Spelar ni 4, 8 eller 12 är det en grupp. Vinsterna räknas som 1. Det blir ingen ny medaljörlista. Fredrik S, Peter E och Suda T är kvar tills nästa söndag med en D1-pool.
+Spelar ni 4, 8 eller 12 är det en grupp. Vinsterna räknas som 1. Det blir ingen ny vinnare att kvala in. Fredrik S är kvar tills nästa omgång med en seedad pool.
 
 ## Nya spelare
 
@@ -61,6 +61,7 @@ Bland de som **faktiskt kommer** den dagen:
 - Har du DUPR doubles: rang efter DUPR
 - Båda: blanda rangerna
 - Bara DUPR (ny): bara DUPR-rang
+- STHLM men ingen DUPR: DUPR-rangen räknas som sist i gruppen, och viktas in som vanligt
 - Ingenting: D2 om vi är 16, annars lägst i gruppen
 
 ```
@@ -70,12 +71,12 @@ seed = w × STHLM-rang + (1 − w) × DUPR-rang
 
 0 söndagar = bara DUPR. 4+ söndagar = bara STHLM. Däremellan båda, med mer STHLM för varje extra söndag.
 
-Lägre seed = högre upp. När vi är 16 fylls platserna under medaljörerna med formeln ovan — utom de utan STHLM och utan DUPR, som alltid hamnar i D2.
+Lägre seed = högre upp. När vi är 16 fylls platserna under vinnaren med formeln ovan — utom de utan STHLM och utan DUPR, som alltid hamnar i Pool B.
 
 ## Exempel
 
-**Nästa söndag, 8 spelare.** En grupp. Vinsterna räknas som 1. Medaljörerna från D1-poolen rörs inte. Saknar du både STHLM och DUPR står du lägst den dagen.
+**Nästa omgång, 8 spelare.** En grupp. Vinsterna räknas som 1. Vinnaren från den seedade poolen rörs inte. Saknar du både STHLM och DUPR står du lägst den dagen.
 
-**Nästa söndag, 16 spelare.** Fredrik S, Peter E och Suda T är garanterade om de kommer. Niklas S var fyra och seedas med de andra. Är Suda borta seedas hennes plats. Niklas ärver den inte.
+**Nästa omgång, 16 spelare.** Fredrik S är direktkvalificerad om han kommer. De andra seedas. Är han borta seedas platsen. Tvåan ärver den inte.
 
 **Du vann RED D2 i dag.** Vinsterna räknas som 1 och läggs in i rankingen. Du är med i seedet nästa gång.

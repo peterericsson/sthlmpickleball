@@ -1,0 +1,298 @@
+[
+  {
+    "name": "Anders E",
+    "fullName": "Anders Eriksson",
+    "sthlm": 49,
+    "duprId": "76LE99",
+    "duprRating": 3.341,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "André A",
+    "fullName": "Andre Attar",
+    "sthlm": null,
+    "duprId": "MPZN5V",
+    "duprRating": 3.687,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Andreas H",
+    "fullName": "Andreas Hedström",
+    "sthlm": 38,
+    "duprId": "0QNOWG",
+    "duprRating": 3.754,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Björn G",
+    "fullName": "Björn Gyllenvind",
+    "sthlm": null,
+    "duprId": "8MZ05P",
+    "duprRating": 4.753,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Catharina S",
+    "fullName": "Catharina Sjögren",
+    "sthlm": null,
+    "duprId": "XJL0XR",
+    "duprRating": 3.806,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Cuong T",
+    "fullName": "Cuong Tran",
+    "sthlm": null,
+    "duprId": "DYD2L4",
+    "duprRating": 4.22,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Daniel G",
+    "fullName": "Daniel Gustafsson",
+    "sthlm": 58,
+    "duprId": "4ZOE2M",
+    "duprRating": 4.45,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Erik A",
+    "fullName": "Erik Andersson",
+    "sthlm": 32,
+    "duprId": "X2VDE5",
+    "duprRating": 3.801,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Filip T",
+    "fullName": "Filip Tallhamn",
+    "sthlm": null,
+    "duprId": "JPN24J",
+    "duprRating": 3.798,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Fredrik S",
+    "fullName": "Fredrik Sidfalk",
+    "sthlm": 70,
+    "duprId": "DNLZNY",
+    "duprRating": 4.753,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Gustaf G",
+    "fullName": "Gustaf Geterud",
+    "sthlm": null,
+    "duprId": "1622ZK",
+    "duprRating": 4.688,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Hanna T",
+    "fullName": "Hanna Tang Rönning",
+    "sthlm": null,
+    "duprId": "7M69E9",
+    "duprRating": 3.457,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Herman S",
+    "fullName": "Herman Schultz",
+    "sthlm": 56,
+    "duprId": "WXEPKQ",
+    "duprRating": 4.282,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Hildo S",
+    "fullName": "Hildo Shultz",
+    "sthlm": null,
+    "duprId": "V4VP2J",
+    "duprRating": 3.181,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Igor W",
+    "fullName": "Igor Wolf",
+    "sthlm": 54,
+    "duprId": "DNOZZX",
+    "duprRating": 4.448,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Isabelle E",
+    "fullName": "Isabelle Eriksson",
+    "sthlm": 55,
+    "duprId": null,
+    "duprRating": null,
+    "duprUpdated": null
+  },
+  {
+    "name": "Jessi E",
+    "fullName": "Jessi Eklöv",
+    "sthlm": null,
+    "duprId": "67Q5WE",
+    "duprRating": 4.793,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Johan B",
+    "fullName": "Johan Björkman",
+    "sthlm": null,
+    "duprId": "LV94PK",
+    "duprRating": 4.511,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Jonas O",
+    "fullName": "Jonas Olsson",
+    "sthlm": null,
+    "duprId": "2Z99L7",
+    "duprRating": 3.415,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Jonatan S",
+    "fullName": "Jonatan Sandberg",
+    "sthlm": null,
+    "duprId": "O69XLW",
+    "duprRating": 4.298,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Lasse T",
+    "fullName": "Lars Tonneman",
+    "sthlm": null,
+    "duprId": "N7G0JZ",
+    "duprRating": 4.499,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Magnus S",
+    "fullName": "Magnus Stjärn",
+    "sthlm": null,
+    "duprId": null,
+    "duprRating": null,
+    "duprUpdated": null
+  },
+  {
+    "name": "Mårre S",
+    "fullName": "Mårre Skånman",
+    "sthlm": null,
+    "duprId": "PKY74Z",
+    "duprRating": 4.298,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Martin H",
+    "fullName": "Martin Hansson",
+    "sthlm": null,
+    "duprId": "RZNRED",
+    "duprRating": 4.712,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Michael J",
+    "fullName": "Michael Johansson",
+    "sthlm": null,
+    "duprId": "NXY5Y7",
+    "duprRating": 3.972,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Niklas S",
+    "fullName": "Niklas Sidfalk",
+    "sthlm": null,
+    "duprId": "EW46YO",
+    "duprRating": 4.37,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Patrik S",
+    "fullName": "Patrik Söderlund",
+    "sthlm": null,
+    "duprId": "996NJR",
+    "duprRating": 4.472,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Per-Axel G",
+    "fullName": "Per-Axel Giertz",
+    "sthlm": null,
+    "duprId": "WNKXXM",
+    "duprRating": 4.755,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Peter E",
+    "fullName": "Peter Ericsson",
+    "sthlm": 64,
+    "duprId": "DWO2P4",
+    "duprRating": 4.109,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Peter H",
+    "fullName": "Peter Hallebrant",
+    "sthlm": null,
+    "duprId": "769KO5",
+    "duprRating": 4.467,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Peter K",
+    "fullName": "Peter Kihlgren",
+    "sthlm": null,
+    "duprId": "76LWW4",
+    "duprRating": 4.402,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Robert K",
+    "fullName": "Robert Karlsson",
+    "sthlm": null,
+    "duprId": null,
+    "duprRating": null,
+    "duprUpdated": null
+  },
+  {
+    "name": "Robert S",
+    "fullName": "Robert Spång",
+    "sthlm": 59,
+    "duprId": "XGPQND",
+    "duprRating": 4.371,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Stefan T",
+    "fullName": "Stefan Törn",
+    "sthlm": null,
+    "duprId": "2Q0GMR",
+    "duprRating": 4.532,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Stewe W",
+    "fullName": "Stewe Wass",
+    "sthlm": null,
+    "duprId": "YXJLRK",
+    "duprRating": 4.884,
+    "duprUpdated": "2026-11-30"
+  },
+  {
+    "name": "Suda T",
+    "fullName": "Suda Thoungsupon",
+    "sthlm": 55,
+    "duprId": "YXZRV4",
+    "duprRating": 4.796,
+    "duprUpdated": "2026-11-27"
+  },
+  {
+    "name": "Tomas T",
+    "fullName": "Tomas Torstensson",
+    "sthlm": null,
+    "duprId": "WKPG5L",
+    "duprRating": 4.833,
+    "duprUpdated": "2026-11-30"
+  }
+]

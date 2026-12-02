@@ -1,0 +1,305 @@
+{
+  "id": "2026-08-30",
+  "date": "2026-08-30",
+  "name": "söndag 30 aug",
+  "league": "red",
+  "place": {
+    "name": "Pickla",
+    "summary": "Pickla, Solna Business Park",
+    "lines": ["Solna Business Park"]
+  },
+  "pool": "group",
+  "source": {
+    "provider": "picklerev",
+    "url": "https://picklerev.com/t/G24BE",
+    "shareCode": "G24BE"
+  },
+  "skipped": [
+    {
+      "label": "Gold Match",
+      "reason": "championship, not ranked"
+    },
+    {
+      "label": "Consolation 1",
+      "reason": "championship, not ranked"
+    },
+    {
+      "label": "Consolation 2",
+      "reason": "championship, not ranked"
+    }
+  ],
+  "players": [
+    {
+      "sourceId": "6b0b2c7a-52ad-4aba-8fec-196b26930b3f",
+      "sourceName": "Peter E",
+      "name": "Peter E"
+    },
+    {
+      "sourceId": "fb4cdaab-a34e-4fdc-8e14-995746fc54d6",
+      "sourceName": "Isabelle E",
+      "name": "Isabelle E"
+    },
+    {
+      "sourceId": "d6104e12-8334-4d3d-b07c-2b2b2f34c7ea",
+      "sourceName": "Stewe W",
+      "name": "Stewe W"
+    },
+    {
+      "sourceId": "9240c791-656e-4e11-a8be-16e1c628a542",
+      "sourceName": "Lasse T",
+      "name": "Lasse T"
+    },
+    {
+      "sourceId": "2d2e0424-9fab-4086-8396-beb723e44fa8",
+      "sourceName": "Andreas H",
+      "name": "Andreas H"
+    },
+    {
+      "sourceId": "853db711-faa6-4d45-9ac2-1840f26f95ab",
+      "sourceName": "Suda",
+      "name": "Suda T"
+    },
+    {
+      "sourceId": "ccf4380f-9601-469b-96d8-e2bda46f7864",
+      "sourceName": "Jessi E",
+      "name": "Jessi E"
+    },
+    {
+      "sourceId": "4ef01065-1aa3-486c-ab8f-f8b3be3fe15d",
+      "sourceName": "Tomas T",
+      "name": "Tomas T"
+    },
+    {
+      "sourceId": "8099a445-322a-4f3b-8beb-325040c8ad5f",
+      "sourceName": "Herman S",
+      "name": "Herman S"
+    },
+    {
+      "sourceId": "d760129c-0bd4-43fc-b46e-cc3867cb1bbe",
+      "sourceName": "Patrik S",
+      "name": "Patrik S"
+    },
+    {
+      "sourceId": "ab386c84-0ff9-4bb9-833d-4b3223a22d8e",
+      "sourceName": "Robert S",
+      "name": "Robert S"
+    },
+    {
+      "sourceId": "f2a8dcad-2100-485f-b697-225be3b968cf",
+      "sourceName": "Stefan T",
+      "name": "Stefan T"
+    }
+  ],
+  "matches": [
+    {
+      "round": 1,
+      "sourceId": "r1c0",
+      "team1": [
+        "Tomas T",
+        "Patrik S"
+      ],
+      "team2": [
+        "Jessi E",
+        "Andreas H"
+      ],
+      "score1": 11,
+      "score2": 1
+    },
+    {
+      "round": 1,
+      "sourceId": "r1c1",
+      "team1": [
+        "Suda T",
+        "Herman S"
+      ],
+      "team2": [
+        "Robert S",
+        "Lasse T"
+      ],
+      "score1": 11,
+      "score2": 10
+    },
+    {
+      "round": 1,
+      "sourceId": "r1c2",
+      "team1": [
+        "Peter E",
+        "Stewe W"
+      ],
+      "team2": [
+        "Isabelle E",
+        "Stefan T"
+      ],
+      "score1": 11,
+      "score2": 4
+    },
+    {
+      "round": 2,
+      "sourceId": "r0c0",
+      "team1": [
+        "Suda T",
+        "Patrik S"
+      ],
+      "team2": [
+        "Herman S",
+        "Stewe W"
+      ],
+      "score1": 9,
+      "score2": 11
+    },
+    {
+      "round": 2,
+      "sourceId": "r0c1",
+      "team1": [
+        "Tomas T",
+        "Lasse T"
+      ],
+      "team2": [
+        "Peter E",
+        "Stefan T"
+      ],
+      "score1": 11,
+      "score2": 5
+    },
+    {
+      "round": 2,
+      "sourceId": "r0c2",
+      "team1": [
+        "Robert S",
+        "Andreas H"
+      ],
+      "team2": [
+        "Isabelle E",
+        "Jessi E"
+      ],
+      "score1": 7,
+      "score2": 11
+    },
+    {
+      "round": 3,
+      "sourceId": "r2c0",
+      "team1": [
+        "Peter E",
+        "Herman S"
+      ],
+      "team2": [
+        "Andreas H",
+        "Stefan T"
+      ],
+      "score1": 11,
+      "score2": 6
+    },
+    {
+      "round": 3,
+      "sourceId": "r2c1",
+      "team1": [
+        "Suda T",
+        "Tomas T"
+      ],
+      "team2": [
+        "Robert S",
+        "Patrik S"
+      ],
+      "score1": 7,
+      "score2": 11
+    },
+    {
+      "round": 3,
+      "sourceId": "r2c2",
+      "team1": [
+        "Isabelle E",
+        "Stewe W"
+      ],
+      "team2": [
+        "Jessi E",
+        "Lasse T"
+      ],
+      "score1": 11,
+      "score2": 7
+    },
+    {
+      "round": 4,
+      "sourceId": "r3c0",
+      "team1": [
+        "Jessi E",
+        "Patrik S"
+      ],
+      "team2": [
+        "Stefan T",
+        "Lasse T"
+      ],
+      "score1": 11,
+      "score2": 6
+    },
+    {
+      "round": 4,
+      "sourceId": "r3c1",
+      "team1": [
+        "Robert S",
+        "Tomas T"
+      ],
+      "team2": [
+        "Andreas H",
+        "Stewe W"
+      ],
+      "score1": 11,
+      "score2": 2
+    },
+    {
+      "round": 4,
+      "sourceId": "r3c2",
+      "team1": [
+        "Suda T",
+        "Peter E"
+      ],
+      "team2": [
+        "Isabelle E",
+        "Herman S"
+      ],
+      "score1": 11,
+      "score2": 3
+    },
+    {
+      "round": 5,
+      "sourceId": "r4c0",
+      "team1": [
+        "Andreas H",
+        "Herman S"
+      ],
+      "team2": [
+        "Lasse T",
+        "Stewe W"
+      ],
+      "score1": 11,
+      "score2": 9
+    },
+    {
+      "round": 5,
+      "sourceId": "r4c1",
+      "team1": [
+        "Isabelle E",
+        "Peter E"
+      ],
+      "team2": [
+        "Jessi E",
+        "Tomas T"
+      ],
+      "score1": 8,
+      "score2": 11
+    },
+    {
+      "round": 5,
+      "sourceId": "r4c2",
+      "team1": [
+        "Suda T",
+        "Robert S"
+      ],
+      "team2": [
+        "Stefan T",
+        "Patrik S"
+      ],
+      "score1": 1,
+      "score2": 11
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "id": "2026-11-29",
+  "date": "2026-11-29",
+  "name": "söndag 29 nov",
+  "league": "red",
+  "place": {
+    "name": "Rydbo 360",
+    "summary": "Rydbo 360, Åkersberga",
+    "lines": ["Brovallsvägen 21", "184 94 Åkersberga"]
+  },
+  "source": {
+    "provider": "picklerev",
+    "url": "https://picklerev.com/t/DLWB5",
+    "shareCode": "DLWB5"
+  },
+  "skipped": [],
+  "players": [
+    {
+      "sourceId": "bcacf68b-4018-4708-ac71-d7ca7c32484a",
+      "sourceName": "Peter E",
+      "name": "Peter E",
+      "pool": "d1"
+    },
+    {
+      "sourceId": "04a8a9cb-5dd4-480b-878a-a7140d33cd69",
+      "sourceName": "Isabelle E",
+      "name": "Isabelle E",
+      "pool": "d1"
+    },
+    {
+      "sourceId": "4ba91ce3-826d-4a9f-93ab-d00df46b5833",
+      "sourceName": "Fredrik",
+      "name": "Fredrik S",
+      "pool": "d1"
+    },
+    {
+      "sourceId": "85fc3b29-a3f3-4f1d-9ce0-fd2e3c37a903",
+      "sourceName": "Niklas S",
+      "name": "Niklas S",
+      "pool": "d1"
+    },
+    {
+      "sourceId": "e755bfe9-c44d-4077-8b69-bf54aa4c9fb1",
+      "sourceName": "Erik A",
+      "name": "Erik A",
+      "pool": "d2"
+    },
+    {
+      "sourceId": "20b2c8d3-081a-46bc-8898-66d45ba54703",
+      "sourceName": "Andreas H",
+      "name": "Andreas H",
+      "pool": "d2"
+    },
+    {
+      "sourceId": "6a239526-af84-4c48-9cf3-0c56422b1615",
+      "sourceName": "Filip T",
+      "name": "Filip T",
+      "pool": "d2"
+    },
+    {
+      "sourceId": "1b211512-6223-4754-abbd-037c97ef0b5c",
+      "sourceName": "Robert S",
+      "name": "Robert S",
+      "pool": "d1"
+    },
+    {
+      "sourceId": "5ee9e8eb-6327-4f34-a356-67d54c56600e",
+      "sourceName": "Suda T",
+      "name": "Suda T",
+      "pool": "d1"
+    },
+    {
+      "sourceId": "32b3137d-1869-4e52-bdac-b1fa827f8325",
+      "sourceName": "Herman S",
+      "name": "Herman S",
+      "pool": "d1"
+    },
+    {
+      "sourceId": "70101ee6-5242-44f3-8a9b-7e108b78e542",
+      "sourceName": "Igor W",
+      "name": "Igor W",
+      "pool": "d2"
+    },
+    {
+      "sourceId": "90debd79-0e84-40c2-a975-adad0da68955",
+      "sourceName": "Anders E",
+      "name": "Anders E",
+      "pool": "d2"
+    },
+    {
+      "sourceId": "cf2f7033-76c8-4824-9840-f40b8fe96b3d",
+      "sourceName": "Daniel G",
+      "name": "Daniel G",
+      "pool": "d1"
+    },
+    {
+      "sourceId": "538df7ff-ba65-4240-a79c-0561096251d8",
+      "sourceName": "Magnus S",
+      "name": "Magnus S",
+      "pool": "d2"
+    },
+    {
+      "sourceId": "0cd2a1d0-e29f-4e56-9840-86eef2ad8d59",
+      "sourceName": "Catharina S",
+      "name": "Catharina S",
+      "pool": "d2"
+    },
+    {
+      "sourceId": "e4fff733-37f6-436f-952b-d2f7c14ecc30",
+      "sourceName": "André A",
+      "name": "André A",
+      "pool": "d2"
+    }
+  ],
+  "matches": [
+    {
+      "round": 1,
+      "pool": "d1",
+      "sourceId": "r0c0",
+      "team1": [
+        "Isabelle E",
+        "Fredrik S"
+      ],
+      "team2": [
+        "Daniel G",
+        "Herman S"
+      ],
+      "score1": 11,
+      "score2": 6
+    },
+    {
+      "round": 1,
+      "pool": "d1",
+      "sourceId": "r0c1",
+      "team1": [
+        "Robert S",
+        "Peter E"
+      ],
+      "team2": [
+        "Suda T",
+        "Niklas S"
+      ],
+      "score1": 11,
+      "score2": 6
+    },
+    {
+      "round": 1,
+      "pool": "d2",
+      "sourceId": "r0c2",
+      "team1": [
+        "Erik A",
+        "Filip T"
+      ],
+      "team2": [
+        "André A",
+        "Catharina S"
+      ],
+      "score1": 6,
+      "score2": 11
+    },
+    {
+      "round": 1,
+      "pool": "d2",
+      "sourceId": "r0c3",
+      "team1": [
+        "Anders E",
+        "Andreas H"
+      ],
+      "team2": [
+        "Magnus S",
+        "Igor W"
+      ],
+      "score1": 5,
+      "score2": 11
+    },
+    {
+      "round": 2,
+      "pool": "d1",
+      "sourceId": "r1c0",
+      "team1": [
+        "Isabelle E",
+        "Peter E"
+      ],
+      "team2": [
+        "Herman S",
+        "Fredrik S"
+      ],
+      "score1": 1,
+      "score2": 11
+    },
+    {
+      "round": 2,
+      "pool": "d1",
+      "sourceId": "r1c1",
+      "team1": [
+        "Robert S",
+        "Suda T"
+      ],
+      "team2": [
+        "Daniel G",
+        "Niklas S"
+      ],
+      "score1": 4,
+      "score2": 11
+    },
+    {
+      "round": 2,
+      "pool": "d2",
+      "sourceId": "r1c2",
+      "team1": [
+        "Magnus S",
+        "Filip T"
+      ],
+      "team2": [
+        "Igor W",
+        "Catharina S"
+      ],
+      "score1": 11,
+      "score2": 6
+    },
+    {
+      "round": 2,
+      "pool": "d2",
+      "sourceId": "r1c3",
+      "team1": [
+        "Anders E",
+        "Erik A"
+      ],
+      "team2": [
+        "André A",
+        "Andreas H"
+      ],
+      "score1": 10,
+      "score2": 11
+    },
+    {
+      "round": 3,
+      "pool": "d1",
+      "sourceId": "r2c0",
+      "team1": [
+        "Robert S",
+        "Isabelle E"
+      ],
+      "team2": [
+        "Fredrik S",
+        "Niklas S"
+      ],
+      "score1": 0,
+      "score2": 11
+    },
+    {
+      "round": 3,
+      "pool": "d1",
+      "sourceId": "r2c1",
+      "team1": [
+        "Daniel G",
+        "Suda T"
+      ],
+      "team2": [
+        "Herman S",
+        "Peter E"
+      ],
+      "score1": 11,
+      "score2": 2
+    },
+    {
+      "round": 3,
+      "pool": "d2",
+      "sourceId": "r2c2",
+      "team1": [
+        "Anders E",
+        "André A"
+      ],
+      "team2": [
+        "Igor W",
+        "Andreas H"
+      ],
+      "score1": 11,
+      "score2": 10
+    },
+    {
+      "round": 3,
+      "pool": "d2",
+      "sourceId": "r2c3",
+      "team1": [
+        "Magnus S",
+        "Erik A"
+      ],
+      "team2": [
+        "Catharina S",
+        "Filip T"
+      ],
+      "score1": 7,
+      "score2": 11
+    },
+    {
+      "round": 4,
+      "pool": "d1",
+      "sourceId": "r3c0",
+      "team1": [
+        "Herman S",
+        "Isabelle E"
+      ],
+      "team2": [
+        "Niklas S",
+        "Peter E"
+      ],
+      "score1": 6,
+      "score2": 11
+    },
+    {
+      "round": 4,
+      "pool": "d1",
+      "sourceId": "r3c1",
+      "team1": [
+        "Robert S",
+        "Daniel G"
+      ],
+      "team2": [
+        "Fredrik S",
+        "Suda T"
+      ],
+      "score1": 3,
+      "score2": 11
+    },
+    {
+      "round": 4,
+      "pool": "d2",
+      "sourceId": "r3c2",
+      "team1": [
+        "Anders E",
+        "Magnus S"
+      ],
+      "team2": [
+        "Catharina S",
+        "Erik A"
+      ],
+      "score1": 11,
+      "score2": 1
+    },
+    {
+      "round": 4,
+      "pool": "d2",
+      "sourceId": "r3c3",
+      "team1": [
+        "Igor W",
+        "André A"
+      ],
+      "team2": [
+        "Filip T",
+        "Andreas H"
+      ],
+      "score1": 11,
+      "score2": 3
+    },
+    {
+      "round": 5,
+      "pool": "d1",
+      "sourceId": "r4c0",
+      "team1": [
+        "Fredrik S",
+        "Daniel G"
+      ],
+      "team2": [
+        "Niklas S",
+        "Isabelle E"
+      ],
+      "score1": 11,
+      "score2": 3
+    },
+    {
+      "round": 5,
+      "pool": "d1",
+      "sourceId": "r4c1",
+      "team1": [
+        "Robert S",
+        "Herman S"
+      ],
+      "team2": [
+        "Peter E",
+        "Suda T"
+      ],
+      "score1": 4,
+      "score2": 11
+    },
+    {
+      "round": 5,
+      "pool": "d2",
+      "sourceId": "r4c2",
+      "team1": [
+        "Filip T",
+        "André A"
+      ],
+      "team2": [
+        "Andreas H",
+        "Erik A"
+      ],
+      "score1": 8,
+      "score2": 11
+    },
+    {
+      "round": 5,
+      "pool": "d2",
+      "sourceId": "r4c3",
+      "team1": [
+        "Anders E",
+        "Igor W"
+      ],
+      "team2": [
+        "Catharina S",
+        "Magnus S"
+      ],
+      "score1": 11,
+      "score2": 6
+    },
+    {
+      "round": 6,
+      "pool": "d1",
+      "sourceId": "r5c0",
+      "team1": [
+        "Robert S",
+        "Fredrik S"
+      ],
+      "team2": [
+        "Peter E",
+        "Daniel G"
+      ],
+      "score1": 8,
+      "score2": 11
+    },
+    {
+      "round": 6,
+      "pool": "d1",
+      "sourceId": "r5c1",
+      "team1": [
+        "Niklas S",
+        "Herman S"
+      ],
+      "team2": [
+        "Suda T",
+        "Isabelle E"
+      ],
+      "score1": 11,
+      "score2": 5
+    },
+    {
+      "round": 6,
+      "pool": "d2",
+      "sourceId": "r5c2",
+      "team1": [
+        "Andreas H",
+        "Magnus S"
+      ],
+      "team2": [
+        "Erik A",
+        "André A"
+      ],
+      "score1": 11,
+      "score2": 9
+    },
+    {
+      "round": 6,
+      "pool": "d2",
+      "sourceId": "r5c3",
+      "team1": [
+        "Anders E",
+        "Catharina S"
+      ],
+      "team2": [
+        "Filip T",
+        "Igor W"
+      ],
+      "score1": 9,
+      "score2": 11
+    },
+    {
+      "round": 7,
+      "pool": "d1",
+      "sourceId": "r6c0",
+      "team1": [
+        "Robert S",
+        "Niklas S"
+      ],
+      "team2": [
+        "Peter E",
+        "Fredrik S"
+      ],
+      "score1": 8,
+      "score2": 11
+    },
+    {
+      "round": 7,
+      "pool": "d1",
+      "sourceId": "r6c1",
+      "team1": [
+        "Suda T",
+        "Herman S"
+      ],
+      "team2": [
+        "Isabelle E",
+        "Daniel G"
+      ],
+      "score1": 11,
+      "score2": 3
+    },
+    {
+      "round": 7,
+      "pool": "d2",
+      "sourceId": "r6c2",
+      "team1": [
+        "Anders E",
+        "Filip T"
+      ],
+      "team2": [
+        "André A",
+        "Magnus S"
+      ],
+      "score1": 4,
+      "score2": 11
+    },
+    {
+      "round": 7,
+      "pool": "d2",
+      "sourceId": "r6c3",
+      "team1": [
+        "Andreas H",
+        "Catharina S"
+      ],
+      "team2": [
+        "Erik A",
+        "Igor W"
+      ],
+      "score1": 4,
+      "score2": 11
+    }
+  ]
+}
