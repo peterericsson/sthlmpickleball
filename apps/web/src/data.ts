@@ -1,4 +1,4 @@
-import type { SeedPool, Sunday } from "@sthlm/ranking";
+import type { Sunday } from "@sthlm/ranking";
 
 export type EventPlace = {
   name: string;
@@ -8,7 +8,6 @@ export type EventPlace = {
 
 export type StoredSunday = Sunday & {
   place?: EventPlace;
-  seed?: { pools: SeedPool[] };
 };
 
 const loaded = import.meta.glob("../../../data/sundays/*.json", {
@@ -16,11 +15,6 @@ const loaded = import.meta.glob("../../../data/sundays/*.json", {
   import: "default",
 }) as Record<string, StoredSunday>;
 
-const seeded = import.meta.glob("../../../data/seed/*.json", {
-  eager: true,
-  import: "default",
-}) as Record<string, StoredSunday>;
-
 export function bundledSundays() {
-  return [...Object.values(loaded), ...Object.values(seeded)].sort((a, b) => a.date.localeCompare(b.date));
+  return Object.values(loaded).sort((a, b) => a.date.localeCompare(b.date));
 }

@@ -4,7 +4,7 @@ Ranking, seed och underlag för söndagsspel i Stockholm.
 
 | Mapp | Vad |
 | --- | --- |
-| [docs](docs/) | Regler, ranking, spelare, Messenger-mall, logotyper |
+| [docs](docs/) | Ranking, föreningen och SvPF Nivå i Rydbo |
 | [data/sundays](data/sundays/) | Poolresultat, en fil per söndag |
 | [data/players.json](data/players.json) | Spelartabellen: DUPR-id och nuvarande DUPR |
 | [apps/web](apps/web/) | Sajten |

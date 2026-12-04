@@ -21,7 +21,7 @@ const signedUp = [
   "Erik A",
   "Fredrik S",
   "Magnus S",
-  "Filip T",
+  "Peter K",
   "André A",
   "Daniel G",
   "Patrik S",
@@ -81,21 +81,21 @@ describe("seedPools", () => {
     expect(pools.map((pool) => pool.pool)).toEqual(["a", "b"]);
     expect(pools[0].players.map((player) => player.name)).toEqual([
       "Fredrik S",
+      "Peter K",
       "Gustaf G",
       "Peter E",
       "Lasse T",
       "Niklas S",
       "Daniel G",
       "Patrik S",
-      "Stefan T",
     ]);
     expect(pools[1].players.map((player) => player.name)).toEqual([
+      "Stefan T",
       "Igor W",
       "Robert S",
       "André A",
-      "Anders E",
-      "Filip T",
       "Magnus S",
+      "Anders E",
       "Mårre S",
       "Erik A",
     ]);

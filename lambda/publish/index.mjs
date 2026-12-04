@@ -3,7 +3,7 @@ import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { DynamoDBDocumentClient, PutCommand, ScanCommand } from "@aws-sdk/lib-dynamodb";
 
-const secret = new Set(["duprId", "duprRating", "duprUpdated", "fullName", "sthlm"]);
+const secret = new Set(["duprId", "duprRating", "duprUpdated", "fullName", "sthlm", "seed"]);
 const playersTable = process.env.PLAYERS_TABLE || "players";
 const eventsTable = process.env.EVENTS_TABLE || "events";
 const bucket = process.env.BUCKET;
@@ -42,6 +42,7 @@ async function publish() {
   if (!bucket) throw new Error("BUCKET is not set");
   const events = (await scan(eventsTable))
     .map(visible)
+    .filter((event) => Array.isArray(event.matches) && event.matches.length > 0)
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
   await s3.send(
     new PutObjectCommand({

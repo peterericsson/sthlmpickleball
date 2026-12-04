@@ -10,11 +10,19 @@ Ranking och seed för söndagsspel i Stockholm (Red 4+ Advanced).
 | [play-stats.md](play-stats.md) | Ranking, RED D1-garanti och seed t.o.m. 22 nov |
 | [players.md](players.md) | Huvudlista. Samma rader som `data/players.json`: DUPR-id och nuvarande DUPR |
 | [sunday-29-nov.md](sunday-29-nov.md) | Första splittten, 29 nov |
+| [sunday-6-dec.md](sunday-6-dec.md) | Utskrift av Red 6 dec. Pool A banor 5–6, pool B 7–8 |
 | [messenger-mall.md](messenger-mall.md) | Text att klistra in i Messenger-gruppen |
 | [players-seed.csv](players-seed.csv) | Tidig CSV, bara fyra spelare |
 | `*.pdf` | Utskrifter av tabellerna |
 
 Cursor-canvas för det här repot: `play-stats`, `sunday-29-nov`, `sunday-pools`.
+
+## Fler mappar
+
+| Mapp | Vad |
+| --- | --- |
+| [club](club/) | Föreningen STHLM PICKLEBALL CLUB |
+| [spt-rydbo-mars-2027](spt-rydbo-mars-2027/) | SvPF Nivå på Rydbo 360, 5–7 mars 2027 |
 
 ## Sajt
 

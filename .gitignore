@@ -2,5 +2,8 @@ node_modules
 dist
 lambda/publish/node_modules
 lambda/publish/function.zip
+lambda/seed/node_modules
+lambda/seed/function.zip
+.seed-code
 *.log
 .DS_Store

@@ -11,6 +11,10 @@ function handler(event) {
     return request;
   }
 
+  if (uri.indexOf("/events/") !== -1 && uri.indexOf("/seed") !== -1) {
+    request.headers["x-sthlm-seed"] = { value: "1" };
+  }
+
   if (uri.indexOf("/sthlm/") === 0 && uri.indexOf(".") === -1) {
     request.uri = "/sthlm/index.html";
   }

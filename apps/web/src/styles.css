@@ -751,6 +751,39 @@ main {
   color: var(--red);
 }
 
+.seed-gate {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 22rem;
+}
+
+.seed-gate label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.seed-gate input {
+  width: 7.5rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(5, 6, 8, 0.55);
+  color: var(--ink);
+  font-size: 1.35rem;
+  letter-spacing: 0.28rem;
+}
+
+.seed-gate button {
+  justify-self: start;
+  border: 0;
+  cursor: pointer;
+}
+
+.seed-wrong {
+  color: var(--red);
+  font-size: 0.85rem;
+}
+
 @media (min-width: 721px) {
   .seed-grid {
     grid-template-columns: 1fr 1fr;

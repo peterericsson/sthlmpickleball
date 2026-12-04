@@ -10,7 +10,12 @@ function_arn="arn:aws:cloudfront::${account}:function/${function_name}"
 
 cd "$root"
 
-docker compose exec -T web npm run build:site -w @sthlm/web
+seed_url="$(aws lambda get-function-url-config --function-name sthlm-seed --query FunctionUrl --output text)"
+if [[ -z "$seed_url" || "$seed_url" == "None" ]]; then
+  echo "Seed function URL is missing" >&2
+  exit 1
+fi
+docker compose exec -T -e VITE_SEED_URL="$seed_url" web npm run build:site -w @sthlm/web
 
 aws s3 sync apps/web/dist "s3://${bucket}/sthlm/" --delete \
   --cache-control "public,max-age=31536000,immutable" \
@@ -19,6 +24,9 @@ aws s3 sync apps/web/dist "s3://${bucket}/sthlm/" --delete \
 aws s3 cp apps/web/dist/index.html "s3://${bucket}/sthlm/index.html" \
   --cache-control "public,max-age=60" \
   --content-type "text/html; charset=utf-8"
+aws s3 cp "$root/scripts/robots.txt" "s3://${bucket}/robots.txt" \
+  --cache-control "public,max-age=300" \
+  --content-type "text/plain; charset=utf-8"
 
 aws s3 cp - "s3://${bucket}/index.html" \
   --cache-control "public,max-age=60" \
@@ -38,44 +46,55 @@ aws s3 cp - "s3://${bucket}/index.html" \
 </html>
 EOF
 
+publish_function() {
+  local name="$1"
+  local file="$2"
+  local comment="$3"
+  local tmpcode
+  tmpcode="$(mktemp)"
+  cp "$file" "$tmpcode"
+  if aws cloudfront describe-function --name "$name" >/dev/null 2>&1; then
+    local etag
+    etag="$(aws cloudfront describe-function --name "$name" --query ETag --output text)"
+    aws cloudfront update-function \
+      --name "$name" \
+      --if-match "$etag" \
+      --function-config "Comment=${comment},Runtime=cloudfront-js-2.0" \
+      --function-code "fileb://${tmpcode}" >/dev/null
+  else
+    aws cloudfront create-function \
+      --name "$name" \
+      --function-config "Comment=${comment},Runtime=cloudfront-js-2.0" \
+      --function-code "fileb://${tmpcode}" >/dev/null
+  fi
+  local etag
+  etag="$(aws cloudfront describe-function --name "$name" --query ETag --output text)"
+  aws cloudfront publish-function --name "$name" --if-match "$etag" >/dev/null
+  rm -f "$tmpcode"
+}
+
+publish_function "$function_name" "$root/scripts/cloudfront-routes.js" "Routes for pickleplay.se"
+publish_function "pickleplay-robots" "$root/scripts/cloudfront-robots.js" "noindex for the seed page"
+robots_arn="arn:aws:cloudfront::${account}:function/pickleplay-robots"
+
 tmp="$(mktemp)"
-code="$(mktemp)"
-cp "$root/scripts/cloudfront-routes.js" "$code"
-
-if aws cloudfront describe-function --name "$function_name" >/dev/null 2>&1; then
-  etag="$(aws cloudfront describe-function --name "$function_name" --query ETag --output text)"
-  aws cloudfront update-function \
-    --name "$function_name" \
-    --if-match "$etag" \
-    --function-config "Comment=Routes for pickleplay.se,Runtime=cloudfront-js-2.0" \
-    --function-code "fileb://${code}" >/dev/null
-else
-  aws cloudfront create-function \
-    --name "$function_name" \
-    --function-config "Comment=Routes for pickleplay.se,Runtime=cloudfront-js-2.0" \
-    --function-code "fileb://${code}" >/dev/null
-fi
-
-etag="$(aws cloudfront describe-function --name "$function_name" --query ETag --output text)"
-aws cloudfront publish-function --name "$function_name" --if-match "$etag" >/dev/null
-
 aws cloudfront get-distribution-config --id "$distribution" >"$tmp"
-etag="$(python3 - "$tmp" "$function_arn" <<'PY'
+etag="$(python3 - "$tmp" "$function_arn" "$robots_arn" <<'PY'
 import json
 import sys
 
-path, arn = sys.argv[1], sys.argv[2]
+path, request_arn, response_arn = sys.argv[1:]
 data = json.load(open(path))
 config = data["DistributionConfig"]
 behavior = config["DefaultCacheBehavior"]
 items = behavior.get("FunctionAssociations", {}).get("Items", [])
-current = next((item for item in items if item.get("EventType") == "viewer-request"), None)
-if current and current.get("FunctionARN") == arn:
+wanted = [
+    {"FunctionARN": request_arn, "EventType": "viewer-request"},
+    {"FunctionARN": response_arn, "EventType": "viewer-response"},
+]
+if items == wanted:
     raise SystemExit(0)
-behavior["FunctionAssociations"] = {
-    "Quantity": 1,
-    "Items": [{"FunctionARN": arn, "EventType": "viewer-request"}],
-}
+behavior["FunctionAssociations"] = {"Quantity": len(wanted), "Items": wanted}
 config["Comment"] = "pickleplay.se"
 json.dump(config, open(path + ".config", "w"))
 print(data["ETag"])
@@ -89,5 +108,5 @@ if [[ -f "${tmp}.config" ]]; then
 fi
 
 aws cloudfront create-invalidation --distribution-id "$distribution" --paths "/*" >/dev/null
-rm -f "$tmp" "$code" "${tmp}.config"
+rm -f "$tmp" "${tmp}.config"
 echo "Deployed https://pickleplay.se/sthlm/"

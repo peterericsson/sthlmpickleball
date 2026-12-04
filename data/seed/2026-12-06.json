@@ -10,6 +10,7 @@
   },
   "players": [
     { "name": "Fredrik S" },
+    { "name": "Peter K" },
     { "name": "Gustaf G" },
     { "name": "Peter E" },
     { "name": "Lasse T" },
@@ -20,9 +21,8 @@
     { "name": "Igor W" },
     { "name": "Robert S" },
     { "name": "André A" },
-    { "name": "Anders E" },
-    { "name": "Filip T" },
     { "name": "Magnus S" },
+    { "name": "Anders E" },
     { "name": "Mårre S" },
     { "name": "Erik A" }
   ],
@@ -33,24 +33,24 @@
         "pool": "a",
         "players": [
           { "name": "Fredrik S", "direct": true },
+          { "name": "Peter K", "direct": false },
           { "name": "Gustaf G", "direct": false },
           { "name": "Peter E", "direct": false },
           { "name": "Lasse T", "direct": false },
           { "name": "Niklas S", "direct": false },
           { "name": "Daniel G", "direct": false },
-          { "name": "Patrik S", "direct": false },
-          { "name": "Stefan T", "direct": false }
+          { "name": "Patrik S", "direct": false }
         ]
       },
       {
         "pool": "b",
         "players": [
+          { "name": "Stefan T", "direct": false },
           { "name": "Igor W", "direct": false },
           { "name": "Robert S", "direct": false },
           { "name": "André A", "direct": false },
-          { "name": "Anders E", "direct": false },
-          { "name": "Filip T", "direct": false },
           { "name": "Magnus S", "direct": false },
+          { "name": "Anders E", "direct": false },
           { "name": "Mårre S", "direct": false },
           { "name": "Erik A", "direct": false }
         ]

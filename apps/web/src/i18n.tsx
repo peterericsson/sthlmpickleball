@@ -86,6 +86,10 @@ const messages = {
     poolATitle: "Pool A",
     poolBTitle: "Pool B",
     seedMissing: "Hittar inte seedningen",
+    seedPrompt: "Skriv koden för att se seedningen.",
+    seedCodeLabel: "Kod",
+    seedOpen: "Visa",
+    seedWrong: "Fel kod.",
     poolA:
       "Vinnaren i senaste seedade Pool A, i den nivån, är direktkvalificerad nästa gång den poolen spelas, om de kommer. En omgång utan seedad Pool A byter inte ut vinnaren, och ger inte 1,4. Om vinnaren är borta ärver tvåan inte platsen. De övriga platserna seedas.",
     seedTitle: "Seed",
@@ -185,6 +189,10 @@ const messages = {
     poolATitle: "Pool A",
     poolBTitle: "Pool B",
     seedMissing: "Could not find the seed",
+    seedPrompt: "Enter the code to see the seed.",
+    seedCodeLabel: "Code",
+    seedOpen: "Show",
+    seedWrong: "Wrong code.",
     poolA:
       "The winner of the latest seeded Pool A, in that level, is directly qualified the next time that pool is played, if they show up. A session without a seeded Pool A does not replace the winner, and does not give 1.4. If the winner is away, second place does not inherit the spot. The other places are seeded.",
     seedTitle: "Seed",
