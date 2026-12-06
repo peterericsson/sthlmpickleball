@@ -1,14 +1,21 @@
+import { useNavigate } from "react-router-dom";
 import { LeagueJump } from "../LeagueJump";
 import { formatDay, useI18n } from "../i18n";
 import { leagues } from "../leagues";
+import { paths } from "../routes";
 import { useSiteData } from "../siteData";
 
 export function RankingPage() {
   const { t, lang } = useI18n();
+  const navigate = useNavigate();
   const { ranking, sessionNumber } = useSiteData();
   const league = leagues.find((item) => item.id === "red") ?? leagues[0];
   const winner = ranking.medalists[0];
   const nextDate = league.nextEvent?.date;
+
+  function openPlayer(name: string) {
+    navigate(`${paths.history}?spelare=${encodeURIComponent(name)}&fran=ranking`);
+  }
 
   return (
     <div className="stack">
@@ -56,7 +63,15 @@ export function RankingPage() {
           </thead>
           <tbody>
             {ranking.players.map((row) => (
-              <tr key={row.name}>
+              <tr
+                key={row.name}
+                className="player-row"
+                tabIndex={0}
+                onClick={() => openPlayer(row.name)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") openPlayer(row.name);
+                }}
+              >
                 <td>{row.rank}</td>
                 <td>{row.name}</td>
                 <td className="col-extra">{row.sundays}</td>

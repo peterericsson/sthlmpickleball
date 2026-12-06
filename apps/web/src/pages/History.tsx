@@ -85,13 +85,16 @@ export function HistoryPage() {
   if (!snapshot) return null;
 
   if (playerName) {
+    const fromRanking = params.get("fran") === "ranking";
     const worst = series.reduce((place, row) => Math.max(place, row.rank), 1);
     const best = series.reduce((place, row) => Math.min(place, row.rank), worst);
     const span = Math.max(1, worst - best);
     return (
       <div className="stack">
         <header className="page-head">
-          <BackLink to={date === latest ? paths.history : `${paths.history}?datum=${date}`}>{t("historyTitle")}</BackLink>
+          <BackLink to={fromRanking ? paths.ranking : date === latest ? paths.history : `${paths.history}?datum=${date}`}>
+            {fromRanking ? t("navRanking") : t("historyTitle")}
+          </BackLink>
           <h1>{series.length > 0 ? playerName : t("historyMissing")}</h1>
         </header>
         {series.length > 0 ? (
