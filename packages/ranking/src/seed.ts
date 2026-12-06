@@ -9,6 +9,17 @@ export type SeedCandidate = {
 export type SeededPlayer = {
   name: string;
   direct: boolean;
+  /** Lower is higher. Null when the player has neither STHLM nor DUPR. */
+  seed: number | null;
+  sessions: number;
+  /** min(sessions, 4) / 4. Null when the player has neither rank. */
+  weight: number | null;
+  /** STHLM rank among the attendees who have one. */
+  sthlmRank: number | null;
+  /** DUPR rank among the attendees. The field size when DUPR is missing and STHLM exists. */
+  duprRank: number | null;
+  duprMissing: boolean;
+  sthlmPoints: number | null;
 };
 
 export type SeedPool = {
@@ -16,7 +27,12 @@ export type SeedPool = {
   players: SeededPlayer[];
 };
 
-type Scored = SeedCandidate & { seed: number | null };
+type Scored = SeedCandidate & {
+  seed: number | null;
+  weight: number | null;
+  placeSthlm: number | null;
+  placeDupr: number | null;
+};
 
 function compare(a: Scored, b: Scored) {
   if (a.seed == null && b.seed == null) return a.name.localeCompare(b.name, "sv");
@@ -59,16 +75,16 @@ export function seedPools(candidates: SeedCandidate[], directName: string | null
   const missingDuprRank = candidates.length;
 
   const scored: Scored[] = candidates.map((candidate) => {
-    const sthlmRank = sthlm.get(candidate.name) ?? null;
-    const duprRank = dupr.get(candidate.name) ?? (sthlmRank != null ? missingDuprRank : null);
+    const placeSthlm = sthlm.get(candidate.name) ?? null;
+    const placeDupr = dupr.get(candidate.name) ?? (placeSthlm != null ? missingDuprRank : null);
+    const weight = placeSthlm != null || placeDupr != null ? Math.min(candidate.sessions, 4) / 4 : null;
     let seed: number | null = null;
-    if (sthlmRank != null && duprRank != null) {
-      const weight = Math.min(candidate.sessions, 4) / 4;
-      seed = weight * sthlmRank + (1 - weight) * duprRank;
-    } else if (duprRank != null) {
-      seed = duprRank;
+    if (placeSthlm != null && placeDupr != null && weight != null) {
+      seed = weight * placeSthlm + (1 - weight) * placeDupr;
+    } else if (placeDupr != null) {
+      seed = placeDupr;
     }
-    return { ...candidate, seed };
+    return { ...candidate, seed, weight, placeSthlm, placeDupr };
   });
   scored.sort(compare);
 
@@ -85,8 +101,23 @@ export function seedPools(candidates: SeedCandidate[], directName: string | null
   const slot = (candidate: Scored): SeededPlayer => ({
     name: candidate.name,
     direct: candidate.name === directName,
+    seed: candidate.seed,
+    sessions: candidate.sessions,
+    weight: candidate.weight,
+    sthlmRank: candidate.placeSthlm,
+    duprRank: candidate.placeDupr,
+    duprMissing: candidate.dupr == null,
+    sthlmPoints: candidate.sthlmPoints,
   });
   const pools: SeedPool[] = [{ pool: "a", players: poolA.map(slot) }];
   if (poolB.length) pools.push({ pool: "b", players: poolB.map(slot) });
   return pools;
+}
+
+/** Distance down to the next seed. Null on the last player, and when either number is missing. */
+export function seedGaps(seeds: Array<number | null>): Array<number | null> {
+  return seeds.map((seed, index) => {
+    const next = seeds[index + 1];
+    return seed != null && next != null ? next - seed : null;
+  });
 }

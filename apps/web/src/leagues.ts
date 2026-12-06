@@ -48,7 +48,7 @@ export const leagues: LeagueProfile[] = [
       summary: "Rydbo 360, Åkersberga",
     },
     nextEvent: {
-      date: "2026-12-06",
+      date: "2026-12-13",
       pool: "10.00–12.00",
       finals: "12.00–13.00",
       format: "Rotating Round Robin",

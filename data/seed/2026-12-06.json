@@ -6,25 +6,60 @@
   "place": {
     "name": "Rydbo 360",
     "summary": "Rydbo 360, Åkersberga",
-    "lines": ["Brovallsvägen 21", "184 94 Åkersberga"]
+    "lines": [
+      "Brovallsvägen 21",
+      "184 94 Åkersberga"
+    ]
   },
   "players": [
-    { "name": "Fredrik S" },
-    { "name": "Peter K" },
-    { "name": "Gustaf G" },
-    { "name": "Peter E" },
-    { "name": "Lasse T" },
-    { "name": "Niklas S" },
-    { "name": "Daniel G" },
-    { "name": "Patrik S" },
-    { "name": "Stefan T" },
-    { "name": "Igor W" },
-    { "name": "Robert S" },
-    { "name": "André A" },
-    { "name": "Magnus S" },
-    { "name": "Anders E" },
-    { "name": "Mårre S" },
-    { "name": "Erik A" }
+    {
+      "name": "Fredrik S"
+    },
+    {
+      "name": "Peter K"
+    },
+    {
+      "name": "Gustaf G"
+    },
+    {
+      "name": "Peter E"
+    },
+    {
+      "name": "Lasse T"
+    },
+    {
+      "name": "Niklas S"
+    },
+    {
+      "name": "Daniel G"
+    },
+    {
+      "name": "Patrik S"
+    },
+    {
+      "name": "Stefan T"
+    },
+    {
+      "name": "Igor W"
+    },
+    {
+      "name": "Robert S"
+    },
+    {
+      "name": "André A"
+    },
+    {
+      "name": "Magnus S"
+    },
+    {
+      "name": "Anders E"
+    },
+    {
+      "name": "Mårre S"
+    },
+    {
+      "name": "Erik A"
+    }
   ],
   "matches": [],
   "seed": {
@@ -32,27 +67,172 @@
       {
         "pool": "a",
         "players": [
-          { "name": "Fredrik S", "direct": true },
-          { "name": "Peter K", "direct": false },
-          { "name": "Gustaf G", "direct": false },
-          { "name": "Peter E", "direct": false },
-          { "name": "Lasse T", "direct": false },
-          { "name": "Niklas S", "direct": false },
-          { "name": "Daniel G", "direct": false },
-          { "name": "Patrik S", "direct": false }
+          {
+            "name": "Fredrik S",
+            "direct": true,
+            "seed": 1,
+            "sessions": 2,
+            "weight": 0.5,
+            "sthlmRank": 1,
+            "duprRank": 1,
+            "sthlmPoints": 89
+          },
+          {
+            "name": "Peter K",
+            "direct": false,
+            "seed": 2,
+            "sessions": 6,
+            "weight": 1,
+            "sthlmRank": 2,
+            "duprRank": 8,
+            "sthlmPoints": 71
+          },
+          {
+            "name": "Gustaf G",
+            "direct": false,
+            "seed": 2.25,
+            "sessions": 1,
+            "weight": 0.25,
+            "sthlmRank": 3,
+            "duprRank": 2,
+            "sthlmPoints": 70
+          },
+          {
+            "name": "Peter E",
+            "direct": false,
+            "seed": 4,
+            "sessions": 12,
+            "weight": 1,
+            "sthlmRank": 4,
+            "duprRank": 12,
+            "sthlmPoints": 70
+          },
+          {
+            "name": "Lasse T",
+            "direct": false,
+            "seed": 6,
+            "sessions": 8,
+            "weight": 1,
+            "sthlmRank": 6,
+            "duprRank": 4,
+            "sthlmPoints": 66
+          },
+          {
+            "name": "Niklas S",
+            "direct": false,
+            "seed": 8.75,
+            "sessions": 1,
+            "weight": 0.25,
+            "sthlmRank": 5,
+            "duprRank": 10,
+            "sthlmPoints": 67
+          },
+          {
+            "name": "Daniel G",
+            "direct": false,
+            "seed": 9,
+            "sessions": 9,
+            "weight": 1,
+            "sthlmRank": 9,
+            "duprRank": 6,
+            "sthlmPoints": 62
+          },
+          {
+            "name": "Patrik S",
+            "direct": false,
+            "seed": 10,
+            "sessions": 4,
+            "weight": 1,
+            "sthlmRank": 10,
+            "duprRank": 5,
+            "sthlmPoints": 61
+          }
         ]
       },
       {
         "pool": "b",
         "players": [
-          { "name": "Stefan T", "direct": false },
-          { "name": "Igor W", "direct": false },
-          { "name": "Robert S", "direct": false },
-          { "name": "André A", "direct": false },
-          { "name": "Magnus S", "direct": false },
-          { "name": "Anders E", "direct": false },
-          { "name": "Mårre S", "direct": false },
-          { "name": "Erik A", "direct": false }
+          {
+            "name": "Stefan T",
+            "direct": false,
+            "seed": 10.5,
+            "sessions": 3,
+            "weight": 0.75,
+            "sthlmRank": 13,
+            "duprRank": 3,
+            "sthlmPoints": 55
+          },
+          {
+            "name": "Igor W",
+            "direct": false,
+            "seed": 11,
+            "sessions": 7,
+            "weight": 1,
+            "sthlmRank": 11,
+            "duprRank": 7,
+            "sthlmPoints": 58
+          },
+          {
+            "name": "Robert S",
+            "direct": false,
+            "seed": 12,
+            "sessions": 9,
+            "weight": 1,
+            "sthlmRank": 12,
+            "duprRank": 9,
+            "sthlmPoints": 57
+          },
+          {
+            "name": "André A",
+            "direct": false,
+            "seed": 12.5,
+            "sessions": 1,
+            "weight": 0.25,
+            "sthlmRank": 8,
+            "duprRank": 14,
+            "sthlmPoints": 63
+          },
+          {
+            "name": "Magnus S",
+            "direct": false,
+            "seed": 13.75,
+            "sessions": 1,
+            "weight": 0.25,
+            "sthlmRank": 7,
+            "duprRank": 16,
+            "sthlmPoints": 63,
+            "duprMissing": true
+          },
+          {
+            "name": "Anders E",
+            "direct": false,
+            "seed": 14,
+            "sessions": 4,
+            "weight": 1,
+            "sthlmRank": 14,
+            "duprRank": 15,
+            "sthlmPoints": 49
+          },
+          {
+            "name": "Mårre S",
+            "direct": false,
+            "seed": 14,
+            "sessions": 3,
+            "weight": 0.75,
+            "sthlmRank": 15,
+            "duprRank": 11,
+            "sthlmPoints": 35
+          },
+          {
+            "name": "Erik A",
+            "direct": false,
+            "seed": 16,
+            "sessions": 5,
+            "weight": 1,
+            "sthlmRank": 16,
+            "duprRank": 13,
+            "sthlmPoints": 33
+          }
         ]
       }
     ]

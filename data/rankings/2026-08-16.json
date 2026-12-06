@@ -1,0 +1,107 @@
+{
+  "date": "2026-08-16",
+  "name": "söndag 16 aug",
+  "league": "red",
+  "sundayCount": 1,
+  "playerMatchCount": 40,
+  "matchCap": 5,
+  "qualified": null,
+  "players": [
+    {
+      "rank": 1,
+      "name": "Michael J",
+      "sundays": 1,
+      "showedUp": 100,
+      "played": 5,
+      "wins": 4,
+      "losses": 1,
+      "winPct": 80,
+      "pointsWonPct": 64,
+      "points": 65
+    },
+    {
+      "rank": 2,
+      "name": "Peter E",
+      "sundays": 1,
+      "showedUp": 100,
+      "played": 5,
+      "wins": 3,
+      "losses": 2,
+      "winPct": 60,
+      "pointsWonPct": 62,
+      "points": 56
+    },
+    {
+      "rank": 3,
+      "name": "Isabelle E",
+      "sundays": 1,
+      "showedUp": 100,
+      "played": 5,
+      "wins": 3,
+      "losses": 2,
+      "winPct": 60,
+      "pointsWonPct": 52,
+      "points": 56
+    },
+    {
+      "rank": 4,
+      "name": "Cuong T",
+      "sundays": 1,
+      "showedUp": 100,
+      "played": 5,
+      "wins": 3,
+      "losses": 2,
+      "winPct": 60,
+      "pointsWonPct": 51,
+      "points": 56
+    },
+    {
+      "rank": 5,
+      "name": "Igor W",
+      "sundays": 1,
+      "showedUp": 100,
+      "played": 5,
+      "wins": 3,
+      "losses": 2,
+      "winPct": 60,
+      "pointsWonPct": 51,
+      "points": 56
+    },
+    {
+      "rank": 6,
+      "name": "Anders E",
+      "sundays": 1,
+      "showedUp": 100,
+      "played": 5,
+      "wins": 2,
+      "losses": 3,
+      "winPct": 40,
+      "pointsWonPct": 47,
+      "points": 46
+    },
+    {
+      "rank": 7,
+      "name": "Andreas H",
+      "sundays": 1,
+      "showedUp": 100,
+      "played": 5,
+      "wins": 2,
+      "losses": 3,
+      "winPct": 40,
+      "pointsWonPct": 42,
+      "points": 46
+    },
+    {
+      "rank": 8,
+      "name": "Hanna T",
+      "sundays": 1,
+      "showedUp": 100,
+      "played": 5,
+      "wins": 0,
+      "losses": 5,
+      "winPct": 0,
+      "pointsWonPct": 29,
+      "points": 28
+    }
+  ]
+}

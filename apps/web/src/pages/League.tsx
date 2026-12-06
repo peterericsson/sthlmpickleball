@@ -27,6 +27,7 @@ export function LeaguePage() {
   }
 
   const rows = events.filter((event) => event.sunday.league === league.id);
+  const nextPlayed = rows.some((event) => event.sunday.date === league.nextEvent?.date);
   const back = paths.league(league.id);
   const lead = organizerById(league.lead);
 
@@ -49,9 +50,9 @@ export function LeaguePage() {
         )}
       </section>
 
-      {league.nextEvent || league.place ? (
+      {(league.nextEvent && !nextPlayed) || league.place ? (
         <div className="facts">
-          {league.nextEvent && (
+          {league.nextEvent && !nextPlayed && (
             <article className="panel next-event">
               <UpcomingEvent
                 league={league}

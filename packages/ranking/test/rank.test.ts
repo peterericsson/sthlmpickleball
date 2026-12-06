@@ -14,38 +14,38 @@ function loadSundays(): Sunday[] {
 }
 
 const expected: Array<[string, number, number, number]> = [
-  ["Fredrik S", 89, 12, 2],
+  ["Fredrik S", 99, 18, 3],
   ["Tomas T", 79, 27, 8],
-  ["Peter K", 71, 27, 13],
-  ["Gustaf G", 70, 6, 1],
-  ["Peter E", 70, 41, 33],
-  ["Niklas S", 67, 4, 3],
+  ["Niklas S", 73, 8, 6],
+  ["Peter E", 72, 45, 36],
+  ["Patrik S", 71, 18, 11],
+  ["Gustaf G", 68, 9, 5],
+  ["Lasse T", 67, 32, 24],
+  ["Magnus S", 67, 10, 4],
   ["Per-Axel G", 67, 8, 3],
-  ["Lasse T", 66, 29, 20],
+  ["Peter K", 66, 28, 19],
   ["Michael J", 64, 15, 9],
   ["Suda T", 64, 10, 8],
   ["Björn G", 63, 5, 2],
-  ["Magnus S", 63, 5, 2],
-  ["André A", 63, 5, 2],
   ["Johan B", 63, 5, 2],
-  ["Daniel G", 62, 29, 28],
   ["Martin H", 62, 9, 5],
-  ["Patrik S", 61, 13, 9],
+  ["Daniel G", 62, 31, 33],
   ["Stewe W", 61, 7, 4],
+  ["Stefan T", 61, 14, 10],
+  ["Robert S", 58, 31, 34],
   ["Herman S", 58, 21, 22],
-  ["Igor W", 58, 22, 21],
-  ["Robert S", 57, 27, 31],
+  ["Igor W", 58, 25, 25],
   ["Cuong T", 56, 3, 2],
-  ["Stefan T", 55, 9, 8],
   ["Jessi E", 55, 6, 5],
+  ["André A", 52, 7, 7],
   ["Isabelle E", 52, 18, 24],
-  ["Anders E", 49, 11, 14],
+  ["Anders E", 50, 14, 18],
   ["Filip T", 47, 3, 4],
   ["Peter H", 45, 7, 11],
+  ["Mårre S", 42, 9, 17],
   ["Andreas H", 41, 20, 54],
   ["Catharina S", 39, 2, 5],
-  ["Mårre S", 35, 5, 14],
-  ["Erik A", 33, 8, 25],
+  ["Erik A", 34, 10, 30],
   ["Robert K", 32, 1, 6],
   ["Jonatan S", 32, 1, 6],
   ["Hildo S", 32, 1, 6],
@@ -56,10 +56,10 @@ describe("red ranking from stored Sundays", () => {
   const ranking = rankSundays(loadSundays());
 
   it("keeps the published season totals", () => {
-    expect(ranking.sundayCount).toBe(12);
+    expect(ranking.sundayCount).toBe(13);
     expect(ranking.players).toHaveLength(36);
-    expect(ranking.playerMatchCount).toBe(839);
-    expect(ranking.matchCap).toBe(74);
+    expect(ranking.playerMatchCount).toBe(951);
+    expect(ranking.matchCap).toBe(81);
   });
 
   it("matches the published order, points and win–loss", () => {
@@ -69,11 +69,11 @@ describe("red ranking from stored Sundays", () => {
   it("rounds Michael J's win rate half up", () => {
     const michael = ranking.players.find((row) => row.name === "Michael J");
     expect(michael?.winPct).toBe(63);
-    expect(michael?.showedUp).toBe(32);
+    expect(michael?.showedUp).toBe(30);
   });
 
-  it("keeps the Pool A winner from 29 nov", () => {
-    expect(ranking.medalists).toEqual([{ place: 1, name: "Fredrik S", date: "2026-11-29" }]);
+  it("keeps the Pool A winner from 6 dec", () => {
+    expect(ranking.medalists).toEqual([{ place: 1, name: "Fredrik S", date: "2026-12-06" }]);
   });
 
   it("leaves Jonas O off the list", () => {
@@ -117,5 +117,21 @@ describe("sunday box scores", () => {
     expect(d2.rows).toHaveLength(8);
     expect(d1.matches).toHaveLength(14);
     expect(d2.matches).toHaveLength(14);
+  });
+
+  it("records 6 dec, with Fredrik winning Pool A and Magnus winning Pool B", () => {
+    const [d1, d2] = sundayReport(byDate.get("2026-12-06")!);
+    expect(d1.label).toBe("Pool A");
+    expect(d2.label).toBe("Pool B");
+    expect(d1.rows[0]).toMatchObject({ name: "Fredrik S", wins: 6, losses: 1 });
+    expect(d2.rows[0]).toMatchObject({ name: "Magnus S", wins: 5, losses: 2 });
+    expect(d1.matches).toHaveLength(14);
+    expect(d2.matches).toHaveLength(14);
+    expect(d1.matches[0]).toMatchObject({
+      score1: 11,
+      score2: 6,
+      team1: ["Fredrik S", "Patrik S"],
+      team2: ["Peter E", "Lasse T"],
+    });
   });
 });

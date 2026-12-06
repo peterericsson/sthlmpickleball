@@ -26,10 +26,17 @@ export function publicSeed(item) {
     seed: {
       pools: pools.map((pool) => ({
         pool: pool.pool,
-        players: (pool.players || []).map((player) => ({
-          name: String(player.name),
-          direct: Boolean(player.direct),
-        })),
+        players: (pool.players || []).map((player) => {
+          const slot = {
+            name: String(player.name),
+            direct: Boolean(player.direct),
+          };
+          for (const field of ["seed", "sessions", "weight", "sthlmRank", "duprRank", "sthlmPoints"]) {
+            if (typeof player[field] === "number") slot[field] = player[field];
+          }
+          if (player.duprMissing === true) slot.duprMissing = true;
+          return slot;
+        }),
       })),
     },
   };

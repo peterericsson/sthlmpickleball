@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { drawFor } from "./draws";
 import { formatDay, formatWeekday, useI18n } from "./i18n";
 import { useSiteData } from "./siteData";
 import type { LeagueProfile } from "./leagues";
@@ -18,6 +19,7 @@ export function UpcomingEvent({
   const { sessionNumber } = useSiteData();
   const event = league.nextEvent;
   if (!event) return null;
+  const draw = drawFor(event.date);
   const priceCopy = {
     guest: { label: t("priceGuest"), note: t("priceGuestNote") },
     member: { label: t("priceMember"), note: t("priceMemberNote") },
@@ -79,6 +81,11 @@ export function UpcomingEvent({
       </dl>
       <p className="note">{t("finalsNote")}</p>
       <div className="actions">
+        {draw ? (
+          <Link className="button" to={paths.draw(draw.id)}>
+            {t("drawLink")}
+          </Link>
+        ) : null}
         <Link className="button" to={paths.signup}>
           {t("signupButton")}
         </Link>

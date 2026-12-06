@@ -6,6 +6,8 @@ import { HomePage } from "./pages/Home";
 import { LeaguePage } from "./pages/League";
 import { RankingPage } from "./pages/Ranking";
 import { ResultEventPage, ResultsPage } from "./pages/Results";
+import { DrawPage } from "./pages/Draw";
+import { HistoryPage } from "./pages/History";
 import { SeedPage } from "./pages/Seed";
 import { publicUrl } from "./publicUrl";
 import { paths } from "./routes";
@@ -84,10 +86,12 @@ export function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/leagues/:id" element={<LeaguePage />} />
           <Route path="/ranking" element={<RankingPage />} />
+          <Route path="/historik" element={<HistoryPage />} />
           <Route path="/results" element={<ResultsPage />} />
           <Route path="/results/:id" element={<ResultEventPage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/events/:id/seed" element={<SeedPage />} />
+          <Route path="/events/seed/:stamp" element={<SeedPage />} />
+          <Route path="/events/:id" element={<DrawPage />} />
           <Route path="/ligor" element={<Navigate to={paths.home} replace />} />
           <Route path="/ligor/:id" element={<LegacyLeagueRedirect />} />
           <Route path="/resultat" element={<Navigate to={paths.results} replace />} />

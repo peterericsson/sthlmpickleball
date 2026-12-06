@@ -9,7 +9,9 @@ export {
   rankSundays,
   sundayReport,
 } from "./rank.js";
-export { seedPools } from "./seed.js";
+export { rankingHistory } from "./history.js";
+export type { RankingSnapshot } from "./history.js";
+export { seedGaps, seedPools } from "./seed.js";
 export type { SeedCandidate, SeededPlayer, SeedPool } from "./seed.js";
 export type {
   EventPool,

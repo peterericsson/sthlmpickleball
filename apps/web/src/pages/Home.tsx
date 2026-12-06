@@ -7,11 +7,15 @@ import { publicUrl } from "../publicUrl";
 import { paths } from "../routes";
 import { UpcomingEvent } from "../UpcomingEvent";
 
-const upcoming = leagues.filter((league) => league.nextEvent);
+function isUpcoming(league: (typeof leagues)[number], playedDates: Set<string>) {
+  return Boolean(league.nextEvent) && !playedDates.has(`${league.id}:${league.nextEvent?.date}`);
+}
 
 export function HomePage() {
   const { t, lang } = useI18n();
   const { events, played, sessionNumber } = useSiteData();
+  const playedDates = new Set(events.map(({ sunday }) => `${sunday.league}:${sunday.date}`));
+  const upcoming = leagues.filter((league) => isUpcoming(league, playedDates));
 
   return (
     <div className="stack">
