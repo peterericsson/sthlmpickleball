@@ -34,6 +34,17 @@ describe("cloudfront routes", () => {
     expect(result.statusCode).toBeUndefined();
   });
 
+  it("serves the public club page from the domain root", () => {
+    for (const uri of ["/sthlm-pickleball-club", "/sthlm-pickleball-club/"]) {
+      const result = route(uri);
+      expect(result.uri).toBe("/sthlm/index.html");
+      expect(result.statusCode).toBeUndefined();
+      expect(result.headers["x-sthlm-seed"]).toBeUndefined();
+      expect(result.headers["x-sthlm-hidden"]).toBeUndefined();
+      expect(result.headers["x-robots-tag"]).toBeUndefined();
+    }
+  });
+
   it("leaves a played event page alone", () => {
     const result = route("/sthlm/events/2026-12-06");
     expect(result.uri).toBe("/sthlm/index.html");
