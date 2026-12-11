@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1830" />
+    <meta
+      name="description"
+      content="STHLM Pickleball Club i Stockholm. Red Doubles spelas nu. Red Singles startar nästa år. Turneringar kommer."
+    />
+    <title>STHLM Pickleball Club</title>
+    <link rel="icon" href="/sthlm-pickleball-club/logo.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --canvas: #0b1830;
+        --surface: #142844;
+        --elevated: #1a3254;
+        --ink: #e7eef7;
+        --muted: #9aadc6;
+        --faint: #6d82a0;
+        --line: #2c4a72;
+        --chip: #1e3a60;
+        color: var(--ink);
+        background: var(--canvas);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: var(--canvas); }
+      a { color: inherit; text-decoration: none; }
+      button, input { font: inherit; }
+      h1, h2, h3, p { margin: 0; }
+      .shell { width: min(720px, 100%); margin: 0 auto; padding: 12px 0 48px; }
+      .dock { display: flex; justify-content: center; padding: 8px 16px 4px; }
+      .pill {
+        display: flex;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 999px;
+        background: rgba(20, 40, 68, 0.92);
+        border: 1px solid var(--line);
+      }
+      .pill a {
+        padding: 6px 12px;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+      .pill a.on { background: var(--elevated); color: var(--ink); font-weight: 700; }
+      .hero { position: relative; margin-bottom: 8px; }
+      .cover {
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-start;
+        aspect-ratio: 16 / 9;
+        background: linear-gradient(160deg, #1a3254 0%, #0b1830 100%);
+      }
+      .flag {
+        margin: 12px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(9, 20, 38, 0.72);
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .logo {
+        position: absolute;
+        left: 20px;
+        bottom: -42px;
+        width: 84px;
+        height: 84px;
+        padding: 3px;
+        border-radius: 19px;
+        background: var(--canvas);
+      }
+      .logo img { width: 100%; height: 100%; border-radius: 16px; display: block; }
+      .name { margin: 56px 20px 0; font-size: 24px; font-weight: 700; }
+      .about {
+        display: block;
+        margin: 12px 20px 0;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        font-size: 15px;
+        line-height: 20px;
+      }
+      .note { margin: 8px 20px 0; color: var(--muted); font-size: 13px; }
+      .section { margin-top: 28px; }
+      .section h2 { margin: 0 20px 12px; font-size: 18px; }
+      .event-row, .stack { display: flex; gap: 10px; margin: 0 20px; }
+      .event-row { align-items: stretch; }
+      .event-card { flex: 1; min-width: 0; }
+      .event-art {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        border-radius: 14px;
+        background: linear-gradient(160deg, #e7eef7 0%, #2a4468 100%);
+        color: #0b1830;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        padding: 8px;
+      }
+      .event-card.is-soon .event-art { background: var(--elevated); color: var(--muted); }
+      .event-title { margin-top: 8px; font-size: 13px; line-height: 17px; font-weight: 600; }
+      .event-when { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--muted); }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 20px 8px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: #2a4468;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+        flex: none;
+      }
+      .row strong { display: block; font-size: 16px; font-weight: 600; }
+      .row span, .muted { color: var(--muted); font-size: 13px; }
+      .back {
+        display: inline-flex;
+        margin: 8px 20px 0;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .kicker { margin: 18px 20px 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+      .page-title { margin: 4px 20px 0; font-size: 24px; font-weight: 700; }
+      .lede { margin: 8px 20px 0; color: var(--muted); font-size: 15px; line-height: 21px; }
+      .panel {
+        margin: 16px 20px 0;
+        padding: 14px;
+        border-radius: 14px;
+        background: #091426;
+        border: 1px solid var(--line);
+      }
+      .panel h3 { font-size: 17px; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 10px; }
+      .facts b { display: block; font-size: 12px; color: var(--faint); font-weight: 600; }
+      .qualify { margin: 16px 20px 0; color: var(--ink); font-size: 15px; line-height: 21px; }
+      .table-wrap { margin: 12px 20px 0; overflow-x: auto; border-radius: 14px; background: var(--surface); }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      th, td { padding: 10px 8px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+      th { color: var(--faint); font-size: 12px; font-weight: 600; }
+      td.name, th.name { white-space: normal; }
+      .tabs { display: flex; gap: 8px; margin: 16px 20px 0; }
+      .tabs button {
+        border: 0;
+        border-radius: 999px;
+        padding: 6px 12px;
+        background: var(--surface);
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .tabs button.on { background: var(--ink); color: var(--canvas); }
+      ol.names { margin: 12px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 16px; }
+      ol.names li { break-inside: avoid; display: flex; gap: 8px; padding: 4px 0; }
+      ol.names span { width: 1.4rem; color: var(--faint); }
+      .match { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+      .score { float: right; font-weight: 700; }
+      .status { margin: 24px 20px; color: var(--muted); }
+      @media (max-width: 640px) {
+        .event-row { flex-direction: column; }
+        .event-art { aspect-ratio: 2.4 / 1; }
+        ol.names { columns: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" class="shell"></div>
+    <script type="module" src="/sthlm-pickleball-club/app.js"></script>
+  </body>
+</html>

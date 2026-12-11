@@ -11,11 +11,6 @@ function handler(event) {
     return request;
   }
 
-  if (uri === "/sthlm-pickleball-club" || uri === "/sthlm-pickleball-club/") {
-    request.uri = "/sthlm/index.html";
-    return request;
-  }
-
   if (isRetiredSeed(uri)) {
     return {
       statusCode: 404,

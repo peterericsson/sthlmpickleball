@@ -73,6 +73,24 @@ publish_function() {
   rm -f "$tmpcode"
 }
 
+# The club page is a separate object and cache behavior. Publishing the ranking
+# routes must not happen unless that behavior is already live, because main's
+# route file does not mention the club address.
+python3 - "$distribution" <<'PY'
+import json
+import subprocess
+import sys
+
+distribution = sys.argv[1]
+raw = subprocess.check_output([
+    "aws", "cloudfront", "get-distribution-config", "--id", distribution,
+])
+config = json.loads(raw)["DistributionConfig"]
+behaviors = (config.get("CacheBehaviors") or {}).get("Items") or []
+if not any("sthlm-pickleball-club" in (item.get("PathPattern") or "") for item in behaviors):
+    raise SystemExit("Club cache behavior is missing. Refusing to publish ranking routes.")
+PY
+
 publish_function "$function_name" "$root/scripts/cloudfront-routes.js" "Routes for pickleplay.se"
 publish_function "pickleplay-robots" "$root/scripts/cloudfront-robots.js" "noindex for the seed page"
 robots_arn="arn:aws:cloudfront::${account}:function/pickleplay-robots"
@@ -86,6 +104,9 @@ import sys
 path, request_arn, response_arn = sys.argv[1:]
 data = json.load(open(path))
 config = data["DistributionConfig"]
+behaviors = (config.get("CacheBehaviors") or {}).get("Items") or []
+if not any("sthlm-pickleball-club" in (item.get("PathPattern") or "") for item in behaviors):
+    raise SystemExit("Club cache behavior is missing. Refusing to update CloudFront.")
 behavior = config["DefaultCacheBehavior"]
 items = behavior.get("FunctionAssociations", {}).get("Items", [])
 wanted = [
@@ -107,6 +128,7 @@ if [[ -f "${tmp}.config" ]]; then
     --distribution-config "file://${tmp}.config" >/dev/null
 fi
 
+aws s3api head-object --bucket "$bucket" --key "sthlm-pickleball-club/index.html" >/dev/null
 aws cloudfront create-invalidation --distribution-id "$distribution" --paths "/*" >/dev/null
 rm -f "$tmp" "${tmp}.config"
 echo "Deployed https://pickleplay.se/sthlm/"

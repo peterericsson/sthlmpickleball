@@ -1,0 +1,47 @@
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+import { describe, expect, it } from "vitest";
+
+const source = readFileSync(new URL("./cloudfront-club.js", import.meta.url), "utf8");
+const routes = readFileSync(new URL("./cloudfront-routes.js", import.meta.url), "utf8");
+const deployClub = readFileSync(new URL("./deploy-club.sh", import.meta.url), "utf8");
+const deployWeb = readFileSync(new URL("./deploy-web.sh", import.meta.url), "utf8");
+
+function route(uri) {
+  const context = { event: { request: { uri, headers: {} } }, result: undefined };
+  vm.createContext(context);
+  vm.runInContext(`${source}\nresult = handler(event);`, context);
+  return context.result;
+}
+
+describe("club cloudfront function", () => {
+  it("serves the standalone club page and leaves its files alone", () => {
+    for (const uri of ["/sthlm-pickleball-club", "/sthlm-pickleball-club/"]) {
+      const result = route(uri);
+      expect(result.uri).toBe("/sthlm-pickleball-club/index.html");
+      expect(result.statusCode).toBeUndefined();
+      expect(result.headers["x-sthlm-seed"]).toBeUndefined();
+      expect(result.headers["x-sthlm-hidden"]).toBeUndefined();
+      expect(result.headers["x-robots-tag"]).toBeUndefined();
+    }
+    expect(route("/sthlm-pickleball-club/fonts/courier-prime-latin-400-normal.woff2").uri).toBe(
+      "/sthlm-pickleball-club/fonts/courier-prime-latin-400-normal.woff2",
+    );
+  });
+
+  it("keeps the ranking routes and the two deploy scripts apart", () => {
+    expect(routes).not.toContain("sthlm-pickleball-club");
+    expect(deployClub).toContain('s3://${bucket}/sthlm-pickleball-club/');
+    expect(deployClub).not.toContain("events.json");
+    expect(deployClub).not.toContain('s3://${bucket}/sthlm/');
+    expect(deployWeb).toContain('s3://${bucket}/sthlm/');
+    expect(deployWeb).not.toContain('s3://${bucket}/sthlm-pickleball-club/');
+    expect(deployWeb).toContain("Club cache behavior is missing");
+    const page = readFileSync(new URL("../apps/club/app.js", import.meta.url), "utf8");
+    const html = readFileSync(new URL("../apps/club/index.html", import.meta.url), "utf8");
+    expect(page).not.toContain('href="/sthlm"');
+    expect(page).not.toContain("noindex");
+    expect(html).not.toContain("noindex");
+    expect(page + html).not.toContain("SvPF");
+  });
+});
