@@ -19,7 +19,7 @@ Backup sheet if the app is down. Balanced, two pools, seven rounds. Pool A plays
 2. Igor Wolf
 3. Robert Spång
 4. Andre Attar
-5. Magnus Stjärn
+5. Magnus Stjern
 6. Anders Eriksson
 7. Mårre Skånman
 8. Erik Andersson
@@ -30,7 +30,7 @@ Backup sheet if the app is down. Balanced, two pools, seven rounds. Pool A plays
 | --- | --- | --- | --- | --- |
 | A | 5 | Fredrik Sidfalk / Patrik Söderlund | ____ – ____ | Peter Ericsson / Lars Tonneman |
 | A | 6 | Peter Kihlgren / Daniel Gustafsson | ____ – ____ | Gustaf Geterud / Niklas Sidfalk |
-| B | 7 | Stefan Törn / Erik Andersson | ____ – ____ | Andre Attar / Magnus Stjärn |
+| B | 7 | Stefan Törn / Erik Andersson | ____ – ____ | Andre Attar / Magnus Stjern |
 | B | 8 | Igor Wolf / Mårre Skånman | ____ – ____ | Robert Spång / Anders Eriksson |
 
 ## Round 2
@@ -39,7 +39,7 @@ Backup sheet if the app is down. Balanced, two pools, seven rounds. Pool A plays
 | --- | --- | --- | --- | --- |
 | A | 5 | Fredrik Sidfalk / Niklas Sidfalk | ____ – ____ | Peter Kihlgren / Lars Tonneman |
 | A | 6 | Gustaf Geterud / Patrik Söderlund | ____ – ____ | Peter Ericsson / Daniel Gustafsson |
-| B | 7 | Stefan Törn / Anders Eriksson | ____ – ____ | Igor Wolf / Magnus Stjärn |
+| B | 7 | Stefan Törn / Anders Eriksson | ____ – ____ | Igor Wolf / Magnus Stjern |
 | B | 8 | Robert Spång / Erik Andersson | ____ – ____ | Andre Attar / Mårre Skånman |
 
 ## Round 3
@@ -49,7 +49,7 @@ Backup sheet if the app is down. Balanced, two pools, seven rounds. Pool A plays
 | A | 5 | Fredrik Sidfalk / Gustaf Geterud | ____ – ____ | Peter Kihlgren / Peter Ericsson |
 | A | 6 | Lars Tonneman / Daniel Gustafsson | ____ – ____ | Niklas Sidfalk / Patrik Söderlund |
 | B | 7 | Stefan Törn / Robert Spång | ____ – ____ | Igor Wolf / Andre Attar |
-| B | 8 | Magnus Stjärn / Mårre Skånman | ____ – ____ | Anders Eriksson / Erik Andersson |
+| B | 8 | Magnus Stjern / Mårre Skånman | ____ – ____ | Anders Eriksson / Erik Andersson |
 
 ## Round 4
 
@@ -57,7 +57,7 @@ Backup sheet if the app is down. Balanced, two pools, seven rounds. Pool A plays
 | --- | --- | --- | --- | --- |
 | A | 5 | Fredrik Sidfalk / Daniel Gustafsson | ____ – ____ | Gustaf Geterud / Lars Tonneman |
 | A | 6 | Peter Kihlgren / Patrik Söderlund | ____ – ____ | Peter Ericsson / Niklas Sidfalk |
-| B | 7 | Stefan Törn / Mårre Skånman | ____ – ____ | Robert Spång / Magnus Stjärn |
+| B | 7 | Stefan Törn / Mårre Skånman | ____ – ____ | Robert Spång / Magnus Stjern |
 | B | 8 | Igor Wolf / Erik Andersson | ____ – ____ | Andre Attar / Anders Eriksson |
 
 ## Round 5
@@ -67,7 +67,7 @@ Backup sheet if the app is down. Balanced, two pools, seven rounds. Pool A plays
 | A | 5 | Fredrik Sidfalk / Peter Kihlgren | ____ – ____ | Gustaf Geterud / Peter Ericsson |
 | A | 6 | Lars Tonneman / Niklas Sidfalk | ____ – ____ | Daniel Gustafsson / Patrik Söderlund |
 | B | 7 | Stefan Törn / Igor Wolf | ____ – ____ | Robert Spång / Andre Attar |
-| B | 8 | Magnus Stjärn / Anders Eriksson | ____ – ____ | Mårre Skånman / Erik Andersson |
+| B | 8 | Magnus Stjern / Anders Eriksson | ____ – ____ | Mårre Skånman / Erik Andersson |
 
 ## Round 6
 
@@ -75,7 +75,7 @@ Backup sheet if the app is down. Balanced, two pools, seven rounds. Pool A plays
 | --- | --- | --- | --- | --- |
 | A | 5 | Fredrik Sidfalk / Lars Tonneman | ____ – ____ | Peter Kihlgren / Niklas Sidfalk |
 | A | 6 | Gustaf Geterud / Daniel Gustafsson | ____ – ____ | Peter Ericsson / Patrik Söderlund |
-| B | 7 | Stefan Törn / Magnus Stjärn | ____ – ____ | Igor Wolf / Anders Eriksson |
+| B | 7 | Stefan Törn / Magnus Stjern | ____ – ____ | Igor Wolf / Anders Eriksson |
 | B | 8 | Robert Spång / Mårre Skånman | ____ – ____ | Andre Attar / Erik Andersson |
 
 ## Round 7
@@ -85,4 +85,4 @@ Backup sheet if the app is down. Balanced, two pools, seven rounds. Pool A plays
 | A | 5 | Fredrik Sidfalk / Peter Ericsson | ____ – ____ | Peter Kihlgren / Gustaf Geterud |
 | A | 6 | Lars Tonneman / Patrik Söderlund | ____ – ____ | Niklas Sidfalk / Daniel Gustafsson |
 | B | 7 | Stefan Törn / Andre Attar | ____ – ____ | Igor Wolf / Robert Spång |
-| B | 8 | Magnus Stjärn / Erik Andersson | ____ – ____ | Anders Eriksson / Mårre Skånman |
+| B | 8 | Magnus Stjern / Erik Andersson | ____ – ____ | Anders Eriksson / Mårre Skånman |

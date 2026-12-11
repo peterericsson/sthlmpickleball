@@ -23,7 +23,7 @@ Sorterat efter veckans seed (lägre = högre upp). Sthlm = rankingpoäng efter 2
 | 13 | Erik Andersson       |    32 | 3.801 | X2VDE5 | 11.00 |
 | 14 | Filip Tallhamn       |     - | 3.798 | JPN24J | 11.00 |
 | 15 | Andre Attar          |     - | 3.687 | MPZN5V | 13.00 |
-| 16 | Magnus Stjärn        |     - |     - | -      | -     |
+| 16 | Magnus Stjern        |     - |     - | -      | -     |
 
 RED D1 = #1–8. RED D2 = #9–16. Magnus saknar STHLM och DUPR → D2.
 

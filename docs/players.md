@@ -27,7 +27,7 @@ Huvudlistan. Samma rader som `data/players.json`. Inför varje spelomgång skriv
 | Jonas O     | Jonas Olsson       |     — | 2Z99L7  |          3.415 | 30 nov     |
 | Jonatan S   | Jonatan Sandberg   |     — | O69XLW  |          4.298 | 30 nov     |
 | Lasse T     | Lars Tonneman      |     — | N7G0JZ  |          4.499 | 30 nov     |
-| Magnus S    | Magnus Stjärn      |     — | —       |              — | —          |
+| Magnus S    | Magnus Stjern      |     — | —       |              — | —          |
 | Mårre S     | Mårre Skånman      |     — | PKY74Z  |          4.298 | 30 nov     |
 | Martin H    | Martin Hansson     |     — | RZNRED  |          4.712 | 30 nov     |
 | Michael J   | Michael Johansson  |     — | NXY5Y7  |          3.972 | 30 nov     |
