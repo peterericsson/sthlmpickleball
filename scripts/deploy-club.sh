@@ -25,9 +25,18 @@ aws s3 cp apps/club/app.js "${dest}app.js" \
 aws s3 cp apps/club/rank.js "${dest}rank.js" \
   --cache-control "public,max-age=60" \
   --content-type "text/javascript; charset=utf-8"
-aws s3 cp apps/club/logo.svg "${dest}logo.svg" \
+aws s3 cp apps/club/brand.svg "${dest}brand.svg" \
   --cache-control "public,max-age=300" \
   --content-type "image/svg+xml"
+aws s3 cp apps/club/mark.svg "${dest}mark.svg" \
+  --cache-control "public,max-age=300" \
+  --content-type "image/svg+xml"
+aws s3 cp apps/club/logo.png "${dest}logo.png" \
+  --cache-control "public,max-age=300" \
+  --content-type "image/png"
+aws s3 cp apps/club/feature.jpg "${dest}feature.jpg" \
+  --cache-control "public,max-age=300" \
+  --content-type "image/jpeg"
 
 tmpcode="$(mktemp)"
 cp "$root/scripts/cloudfront-club.js" "$tmpcode"
