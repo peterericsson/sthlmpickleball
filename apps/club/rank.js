@@ -2,6 +2,7 @@
 
 const D1_WIN_WEIGHT = 1.4;
 const SHRINK_MATCHES = 6;
+const DIRECT_QUALIFIER_RULE_DATE = "2026-12-13";
 const EXCLUDED = new Set(["Jonas O"]);
 const POOL_LABELS = {
   d1: "Pool A",
@@ -96,6 +97,25 @@ function compareBox(a, b) {
   return a.name.localeCompare(b.name, "sv");
 }
 
+function comparePools(a, b) {
+  const ai = POOL_ORDER.indexOf(a);
+  const bi = POOL_ORDER.indexOf(b);
+  return (ai === -1 ? POOL_ORDER.length : ai) - (bi === -1 ? POOL_ORDER.length : bi);
+}
+
+function topPool(sunday) {
+  const pools = new Set();
+  if (sunday.pool) pools.add(sunday.pool);
+  for (const match of sunday.matches) pools.add(poolOf(sunday, match));
+  return [...pools].sort(comparePools)[0] ?? "group";
+}
+
+function latestPlayedSunday(sundays) {
+  return [...sundays]
+    .filter((sunday) => sunday.matches.length > 0)
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
+}
+
 function pct(part, whole) {
   if (whole === 0) return 0;
   return Math.round((part / whole) * 100);
@@ -141,11 +161,7 @@ export function reportSunday(sunday) {
   if (sunday.pool) pools.add(sunday.pool);
   for (const match of sunday.matches) pools.add(poolOf(sunday, match));
   return [...pools]
-    .sort((a, b) => {
-      const ai = POOL_ORDER.indexOf(a);
-      const bi = POOL_ORDER.indexOf(b);
-      return (ai === -1 ? POOL_ORDER.length : ai) - (bi === -1 ? POOL_ORDER.length : bi);
-    })
+    .sort(comparePools)
     .map((pool) => ({
       pool,
       label: poolLabel(pool),
@@ -164,6 +180,11 @@ export function reportSunday(sunday) {
 }
 
 export function directQualifier(sundays) {
+  const latestOverall = latestPlayedSunday(sundays);
+  if (latestOverall && latestOverall.date >= DIRECT_QUALIFIER_RULE_DATE) {
+    const winner = [...collect([latestOverall], topPool(latestOverall)).values()].sort(compareFinish)[0];
+    return winner ? { name: winner.name, date: latestOverall.date } : null;
+  }
   const dated = sundays
     .filter((sunday) => sunday.matches.some((match) => poolOf(sunday, match) === "d1"))
     .sort((a, b) => b.date.localeCompare(a.date));

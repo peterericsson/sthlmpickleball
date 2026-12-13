@@ -31,10 +31,14 @@ describe("saved ranking history", () => {
     expect(saved).toEqual(fresh);
   });
 
-  it("ends on 6 dec with Fredrik qualified", () => {
+  it("ends on 13 dec with Peter K qualified", () => {
     expect(saved.at(-1)).toMatchObject({
-      date: "2026-12-06",
-      qualified: { name: "Fredrik S", date: "2026-12-06" },
+      date: "2026-12-13",
+      qualified: { name: "Peter K", date: "2026-12-13" },
     });
+  });
+
+  it("keeps the qualifier from before the rule change", () => {
+    expect(saved.find((snapshot) => snapshot.date === "2026-11-15")?.qualified).toBeNull();
   });
 });

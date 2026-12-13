@@ -19,33 +19,34 @@ const expected: Array<[string, number, number, number]> = [
   ["Niklas S", 73, 8, 6],
   ["Peter E", 72, 45, 36],
   ["Patrik S", 71, 18, 11],
+  ["Peter K", 69, 33, 21],
   ["Gustaf G", 68, 9, 5],
-  ["Lasse T", 67, 32, 24],
   ["Magnus S", 67, 10, 4],
+  ["Lasse T", 67, 35, 28],
   ["Per-Axel G", 67, 8, 3],
-  ["Peter K", 66, 28, 19],
   ["Michael J", 64, 15, 9],
-  ["Suda T", 64, 10, 8],
+  ["Suda T", 64, 14, 11],
   ["Björn G", 63, 5, 2],
   ["Johan B", 63, 5, 2],
-  ["Martin H", 62, 9, 5],
   ["Daniel G", 62, 31, 33],
   ["Stewe W", 61, 7, 4],
   ["Stefan T", 61, 14, 10],
-  ["Robert S", 58, 31, 34],
+  ["Robert S", 59, 34, 38],
   ["Herman S", 58, 21, 22],
   ["Igor W", 58, 25, 25],
   ["Cuong T", 56, 3, 2],
   ["Jessi E", 55, 6, 5],
-  ["André A", 52, 7, 7],
+  ["Martin H", 55, 11, 10],
+  ["Fredrik T", 55, 4, 3],
   ["Isabelle E", 52, 18, 24],
   ["Anders E", 50, 14, 18],
+  ["André A", 47, 9, 12],
   ["Filip T", 47, 3, 4],
   ["Peter H", 45, 7, 11],
   ["Mårre S", 42, 9, 17],
+  ["Erik A", 41, 15, 32],
   ["Andreas H", 41, 20, 54],
   ["Catharina S", 39, 2, 5],
-  ["Erik A", 34, 10, 30],
   ["Robert K", 32, 1, 6],
   ["Jonatan S", 32, 1, 6],
   ["Hildo S", 32, 1, 6],
@@ -56,10 +57,10 @@ describe("red ranking from stored Sundays", () => {
   const ranking = rankSundays(loadSundays());
 
   it("keeps the published season totals", () => {
-    expect(ranking.sundayCount).toBe(13);
-    expect(ranking.players).toHaveLength(36);
-    expect(ranking.playerMatchCount).toBe(951);
-    expect(ranking.matchCap).toBe(81);
+    expect(ranking.sundayCount).toBe(14);
+    expect(ranking.players).toHaveLength(37);
+    expect(ranking.playerMatchCount).toBe(1007);
+    expect(ranking.matchCap).toBe(88);
   });
 
   it("matches the published order, points and win–loss", () => {
@@ -69,11 +70,11 @@ describe("red ranking from stored Sundays", () => {
   it("rounds Michael J's win rate half up", () => {
     const michael = ranking.players.find((row) => row.name === "Michael J");
     expect(michael?.winPct).toBe(63);
-    expect(michael?.showedUp).toBe(30);
+    expect(michael?.showedUp).toBe(27);
   });
 
-  it("keeps the Pool A winner from 6 dec", () => {
-    expect(ranking.medalists).toEqual([{ place: 1, name: "Fredrik S", date: "2026-12-06" }]);
+  it("keeps the latest winner from 13 dec", () => {
+    expect(ranking.medalists).toEqual([{ place: 1, name: "Peter K", date: "2026-12-13" }]);
   });
 
   it("leaves Jonas O off the list", () => {

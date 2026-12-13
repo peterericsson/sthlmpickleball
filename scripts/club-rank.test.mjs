@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { rankSundays } from "@sthlm/ranking";
-import { rankPlayed } from "../apps/club/rank.js";
+import { directQualifier, rankPlayed } from "../apps/club/rank.js";
 
 const sundays = readdirSync(new URL("../data/sundays/", import.meta.url))
   .filter((name) => name.endsWith(".json"))
@@ -30,5 +30,10 @@ describe("club ranking", () => {
     const source = readFileSync(new URL("../apps/club/rank.js", import.meta.url), "utf8");
     expect(source).not.toContain("seed");
     expect(source).not.toContain("dupr");
+    expect(directQualifier(sundays)).toEqual(
+      expected.medalists[0]
+        ? { name: expected.medalists[0].name, date: expected.medalists[0].date }
+        : null,
+    );
   });
 });

@@ -19,6 +19,9 @@ export const SHRINK_MATCHES = 6;
 /** Played, but left out of the published ranking. */
 export const EXCLUDED_FROM_RANKING = ["Jonas O"] as const;
 
+/** From this date the latest Sunday's winner qualifies, even when the Sunday was one group. */
+export const DIRECT_QUALIFIER_RULE_DATE = "2026-12-13";
+
 const excluded = new Set<string>(EXCLUDED_FROM_RANKING);
 
 const POOL_LABELS: Record<string, string> = {
@@ -210,7 +213,25 @@ export function boardsForSunday(sunday: Sunday): PoolBoard[] {
   return [...pools].map((pool) => poolBoard(sunday, pool));
 }
 
+function topPool(sunday: Sunday) {
+  const pools = new Set<string>();
+  if (sunday.pool) pools.add(sunday.pool);
+  for (const match of sunday.matches) pools.add(poolOf(sunday, match));
+  return [...pools].sort(comparePools)[0] ?? "group";
+}
+
+function latestPlayedSunday(sundays: Sunday[]) {
+  return [...sundays]
+    .filter((sunday) => sunday.matches.length > 0)
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
+}
+
 export function d1Medalists(sundays: Sunday[]): Medalist[] {
+  const latestOverall = latestPlayedSunday(sundays);
+  if (latestOverall && latestOverall.date >= DIRECT_QUALIFIER_RULE_DATE) {
+    const winner = poolBoard(latestOverall, topPool(latestOverall)).rows[0];
+    return winner ? [{ place: 1, name: winner.name, date: latestOverall.date }] : [];
+  }
   const dated = sundays
     .filter((sunday) => sunday.matches.some((match) => poolOf(sunday, match) === "d1"))
     .sort((a, b) => b.date.localeCompare(a.date));

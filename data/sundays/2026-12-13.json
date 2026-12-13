@@ -1,0 +1,240 @@
+{
+  "id": "2026-12-13",
+  "date": "2026-12-13",
+  "name": "söndag 13 dec",
+  "league": "red",
+  "place": {
+    "name": "Rydbo 360",
+    "summary": "Rydbo 360, Åkersberga",
+    "lines": [
+      "Brovallsvägen 21",
+      "184 94 Åkersberga"
+    ]
+  },
+  "pool": "group",
+  "skipped": [],
+  "players": [
+    {
+      "name": "Martin H"
+    },
+    {
+      "name": "Lasse T"
+    },
+    {
+      "name": "Peter K"
+    },
+    {
+      "name": "Suda T"
+    },
+    {
+      "name": "Robert S"
+    },
+    {
+      "name": "Fredrik T"
+    },
+    {
+      "name": "André A"
+    },
+    {
+      "name": "Erik A"
+    }
+  ],
+  "matches": [
+    {
+      "round": 1,
+      "sourceId": "r1-c1",
+      "team1": [
+        "Martin H",
+        "Erik A"
+      ],
+      "team2": [
+        "Suda T",
+        "Robert S"
+      ],
+      "score1": 11,
+      "score2": 8
+    },
+    {
+      "round": 1,
+      "sourceId": "r1-c2",
+      "team1": [
+        "Lasse T",
+        "André A"
+      ],
+      "team2": [
+        "Peter K",
+        "Fredrik T"
+      ],
+      "score1": 6,
+      "score2": 11
+    },
+    {
+      "round": 2,
+      "sourceId": "r2-c1",
+      "team1": [
+        "Martin H",
+        "Fredrik T"
+      ],
+      "team2": [
+        "Lasse T",
+        "Robert S"
+      ],
+      "score1": 0,
+      "score2": 11
+    },
+    {
+      "round": 2,
+      "sourceId": "r2-c2",
+      "team1": [
+        "Peter K",
+        "Erik A"
+      ],
+      "team2": [
+        "Suda T",
+        "André A"
+      ],
+      "score1": 11,
+      "score2": 10
+    },
+    {
+      "round": 3,
+      "sourceId": "r3-c1",
+      "team1": [
+        "Martin H",
+        "Peter K"
+      ],
+      "team2": [
+        "Lasse T",
+        "Suda T"
+      ],
+      "score1": 3,
+      "score2": 11
+    },
+    {
+      "round": 3,
+      "sourceId": "r3-c2",
+      "team1": [
+        "Robert S",
+        "André A"
+      ],
+      "team2": [
+        "Fredrik T",
+        "Erik A"
+      ],
+      "score1": 9,
+      "score2": 11
+    },
+    {
+      "round": 4,
+      "sourceId": "r4-c1",
+      "team1": [
+        "Martin H",
+        "André A"
+      ],
+      "team2": [
+        "Peter K",
+        "Robert S"
+      ],
+      "score1": 1,
+      "score2": 11
+    },
+    {
+      "round": 4,
+      "sourceId": "r4-c2",
+      "team1": [
+        "Lasse T",
+        "Erik A"
+      ],
+      "team2": [
+        "Suda T",
+        "Fredrik T"
+      ],
+      "score1": 8,
+      "score2": 11
+    },
+    {
+      "round": 5,
+      "sourceId": "r5-c1",
+      "team1": [
+        "Martin H",
+        "Lasse T"
+      ],
+      "team2": [
+        "Peter K",
+        "Suda T"
+      ],
+      "score1": 6,
+      "score2": 11
+    },
+    {
+      "round": 5,
+      "sourceId": "r5-c2",
+      "team1": [
+        "Robert S",
+        "Fredrik T"
+      ],
+      "team2": [
+        "André A",
+        "Erik A"
+      ],
+      "score1": 9,
+      "score2": 11
+    },
+    {
+      "round": 6,
+      "sourceId": "r6-c1",
+      "team1": [
+        "Martin H",
+        "Robert S"
+      ],
+      "team2": [
+        "Lasse T",
+        "Fredrik T"
+      ],
+      "score1": 10,
+      "score2": 11
+    },
+    {
+      "round": 6,
+      "sourceId": "r6-c2",
+      "team1": [
+        "Peter K",
+        "André A"
+      ],
+      "team2": [
+        "Suda T",
+        "Erik A"
+      ],
+      "score1": 11,
+      "score2": 3
+    },
+    {
+      "round": 7,
+      "sourceId": "r7-c1",
+      "team1": [
+        "Martin H",
+        "Suda T"
+      ],
+      "team2": [
+        "Lasse T",
+        "Peter K"
+      ],
+      "score1": 11,
+      "score2": 8
+    },
+    {
+      "round": 7,
+      "sourceId": "r7-c2",
+      "team1": [
+        "Robert S",
+        "Erik A"
+      ],
+      "team2": [
+        "Fredrik T",
+        "André A"
+      ],
+      "score1": 11,
+      "score2": 6
+    }
+  ]
+}

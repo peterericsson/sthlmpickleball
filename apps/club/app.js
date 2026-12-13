@@ -4,7 +4,7 @@ const BASE = "/sthlm-pickleball-club";
 const DATA = "/sthlm/data/events.json";
 const STORAGE = "sthlm-lang";
 const NEXT = {
-  date: "2026-12-13",
+  date: "2026-12-20",
   place: "Rydbo 360, Åkersberga",
   pool: "10.00–12.00",
   finals: "12.00–13.00",
@@ -96,7 +96,7 @@ const COPY = {
     courts: "Pool A spelar bana 5 och 6. Pool B spelar bana 7 och 8.",
     pace: "High pace · Red 4+",
     qualified:
-      "{name} vann omgång {from}, {fromDate}, och är direktkvalificerad till omgång {to}{next}.",
+      "{name} vann omgång {from}, {fromDate}, och är direktkvalificerad till seedad Pool A om ni blir 16 spelare{next}.",
     qualifiedNext: ", {date}",
     aboutLead:
       "STHLM Pickleball är en hybridförening i pickleball för alla spelare, även om du tillhör en annan förening. Den finns för att skapa tävlingsinriktade sociala event.",
@@ -112,6 +112,7 @@ const COPY = {
     head: "Huvudansvarig",
     notAssigned: "Inte tillsatt",
     register: "Registrera",
+    registerMessenger: "Anmälan sker i STHLM Red Doubles Messenger-grupp.",
     registerAt: "Court 22",
     registerSoon: "Anmälan görs i Court 22. Länken läggs här när den finns.",
     registerGroup:
@@ -132,7 +133,7 @@ const COPY = {
     pointsTie: "Lika poäng: högst andel vunna bollar, sedan flest matcher.",
     poolATitle: "Pool A",
     poolA:
-      "Vinnaren i senaste seedade Pool A, i den nivån, är direktkvalificerad nästa gång den poolen spelas, om de kommer. En omgång utan seedad Pool A byter inte ut vinnaren, och ger inte 1,4. Om vinnaren är borta ärver tvåan inte platsen. De övriga platserna seedas.",
+      "Vinnaren i den senaste omgången, i den nivån, är direktkvalificerad nästa gång, om de kommer. Det gäller även en omgång med 4, 8 eller 12, som spelas som en grupp. Om vinnaren är borta ärver tvåan inte platsen. De övriga platserna seedas. Regeln gäller från 13 dec 2026.",
     seedTitle: "Seed",
     seedIntro: "Bland de som faktiskt kommer den omgången. Stockholm väger tyngre ju fler omgångar du spelat hos oss.",
     seedFormula: "w = min(omgångar, 4) / 4\nseed = w × STHLM-rang + (1 − w) × DUPR-rang",
@@ -205,7 +206,8 @@ const COPY = {
     table: "Table",
     courts: "Pool A plays court 5 and 6. Pool B plays court 7 and 8.",
     pace: "High pace · Red 4+",
-    qualified: "{name} won round {from}, {fromDate}, and is directly qualified for round {to}{next}.",
+    qualified:
+      "{name} won round {from}, {fromDate}, and is directly qualified for the seeded Pool A if you reach 16 players{next}.",
     qualifiedNext: ", {date}",
     aboutLead:
       "STHLM Pickleball is a hybrid pickleball association for all players, even if you belong to another association. It is meant to create competitive social events.",
@@ -221,6 +223,7 @@ const COPY = {
     head: "Head",
     notAssigned: "Not assigned",
     register: "Register",
+    registerMessenger: "Signup is in the STHLM Red Doubles Messenger group.",
     registerAt: "Court 22",
     registerSoon: "You register in Court 22. The link is posted here when it is ready.",
     registerGroup:
@@ -241,7 +244,7 @@ const COPY = {
     pointsTie: "Tied points: highest share of balls won, then most matches.",
     poolATitle: "Pool A",
     poolA:
-      "The winner of the latest seeded Pool A, in that level, is directly qualified the next time that pool is played, if they show up. A session without a seeded Pool A does not replace the winner, and does not give 1.4. If the winner is away, second place does not inherit the spot. The other places are seeded.",
+      "The winner of the latest session, in that level, is directly qualified next time, if they show up. This also applies to a 4, 8 or 12 session played as one group. If the winner is away, second place does not inherit the spot. The other places are seeded. The rule applies from 13 December 2026.",
     seedTitle: "Seed",
     seedIntro: "Among the people who actually show up that session. Stockholm weighs more the more sessions you have played with us.",
     seedFormula: "w = min(sessions, 4) / 4\nseed = w × STHLM rank + (1 − w) × DUPR rank",
@@ -570,14 +573,19 @@ function seriesIntro() {
   return `<p class="detail-kicker">${esc(t("pace"))}</p><p class="detail-note">${esc(t("organiser"))}: Peter\u00a0E</p>`;
 }
 
-function eventDetailCard({ title, date, time, place, tournament, extra, intro, results }) {
-  const button = results
+function eventDetailCard({ title, date, time, place, tournament, extra, intro, results, register }) {
+  const resultButton = results
     ? `<a class="result-button" href="${esc(results)}">${esc(t("results"))}</a>`
+    : "";
+  const registerHref = safeHttp(register);
+  const registerButton = registerHref
+    ? `<a class="result-button register-button" href="${esc(registerHref)}" target="_blank" rel="noopener noreferrer">${esc(t("register"))}</a>`
     : "";
   return `<section class="event-detail">
     <div class="event-side">
       <div class="event-art${tournament ? " is-tournament" : ""}" aria-hidden="true"><span class="event-day">${esc(String(Number(date.slice(8))))}</span><span class="event-month">${esc(shortMonth(date))}</span></div>
-      ${button}
+      ${resultButton}
+      ${registerButton}
     </div>
     <div class="event-detail-copy">
       <h2>${esc(title)}</h2>
@@ -614,6 +622,7 @@ function eventDetail(date, sundays) {
     [t("member"), NEXT.member],
   ];
   let card;
+  const register = isNext ? NEXT.register : tournament ? tournament.register : "";
   if (sunday) {
     card = eventDetailCard({
       title: t("redDoubles"),
@@ -633,6 +642,7 @@ function eventDetail(date, sundays) {
       place,
       intro: seriesIntro(),
       extra: sundayFacts,
+      register,
     });
   } else {
     card = eventDetailCard({
@@ -642,13 +652,14 @@ function eventDetail(date, sundays) {
       place: null,
       tournament: true,
       extra: [],
+      register,
     });
   }
   document.title = dayLabel(date);
   paint(view("events", `
     ${pageHead(back, t("events"), dayLabel(date))}
     ${card}
-    ${isNext || tournament ? registerBlock(isNext ? NEXT.register : tournament.register) : ""}`));
+    ${isNext ? `<section class="panel register"><p>${esc(t("registerMessenger"))}</p></section>` : tournament ? registerBlock(tournament.register) : ""}`));
 }
 
 function leaguesPage() {
@@ -826,7 +837,10 @@ function resultRows(sundays) {
 
 function nextEventPanel(playedNext, note) {
   if (playedNext) return "";
-  return `<section class="panel"><h3>${esc(t("nextRound"))} · ${esc(dayLabel(NEXT.date))}</h3><div class="facts"><div><b>${esc(t("pool"))}</b>${esc(NEXT.pool)}</div><div><b>${esc(t("finals"))}</b>${esc(NEXT.finals)}</div><div><b>${esc(t("format"))}</b>${esc(NEXT.format)}</div><div><b>${esc(t("max"))}</b>${esc(t("playersCount", { n: NEXT.max }))}</div><div><b>${esc(t("guest"))}</b>${esc(NEXT.guest)}</div><div><b>${esc(t("member"))}</b>${esc(NEXT.member)}</div></div>${note}</section>`;
+  const register = NEXT.register
+    ? `<p class="register"><a href="${esc(NEXT.register)}" target="_blank" rel="noopener noreferrer">${esc(t("register"))}</a></p>`
+    : `<p class="register">${esc(t("registerMessenger"))}</p>`;
+  return `<section class="panel"><h3>${esc(t("nextRound"))} · ${esc(dayLabel(NEXT.date))}</h3><div class="facts"><div><b>${esc(t("pool"))}</b>${esc(NEXT.pool)}</div><div><b>${esc(t("finals"))}</b>${esc(NEXT.finals)}</div><div><b>${esc(t("format"))}</b>${esc(NEXT.format)}</div><div><b>${esc(t("max"))}</b>${esc(t("playersCount", { n: NEXT.max }))}</div><div><b>${esc(t("guest"))}</b>${esc(NEXT.guest)}</div><div><b>${esc(t("member"))}</b>${esc(NEXT.member)}</div></div>${register}${note}</section>`;
 }
 
 function singles(tab) {

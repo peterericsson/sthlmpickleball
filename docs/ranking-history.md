@@ -8,7 +8,7 @@ Samma siffror ligger i `data/rankings/`, en fil per datum. `docs/play-stats.md` 
 
 1 söndag · 8 spelare · 40 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -25,7 +25,7 @@ Direktkval: ingen seedad Pool A ännu.
 
 2 söndagar · 15 spelare · 95 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -49,7 +49,7 @@ Direktkval: ingen seedad Pool A ännu.
 
 3 söndagar · 20 spelare · 155 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -78,7 +78,7 @@ Direktkval: ingen seedad Pool A ännu.
 
 4 söndagar · 20 spelare · 203 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -107,7 +107,7 @@ Direktkval: ingen seedad Pool A ännu.
 
 5 söndagar · 20 spelare · 275 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -136,7 +136,7 @@ Direktkval: ingen seedad Pool A ännu.
 
 6 söndagar · 23 spelare · 323 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -168,7 +168,7 @@ Direktkval: ingen seedad Pool A ännu.
 
 7 söndagar · 24 spelare · 379 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -201,7 +201,7 @@ Direktkval: ingen seedad Pool A ännu.
 
 8 söndagar · 25 spelare · 435 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -235,7 +235,7 @@ Direktkval: ingen seedad Pool A ännu.
 
 9 söndagar · 25 spelare · 531 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -269,7 +269,7 @@ Direktkval: ingen seedad Pool A ännu.
 
 10 söndagar · 27 spelare · 615 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -305,7 +305,7 @@ Direktkval: ingen seedad Pool A ännu.
 
 11 söndagar · 31 spelare · 727 matcher
 
-Direktkval: ingen seedad Pool A ännu.
+Direktkval: ingen vinnare ännu.
 
 | # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -430,3 +430,49 @@ Direktkval: Fredrik S, från 2026-12-06.
 | 34 | Jonatan S | 1 | 9% | 7 | 1–6 | 14% | 33% | 32 |
 | 35 | Hildo S | 1 | 9% | 7 | 1–6 | 14% | 31% | 32 |
 | 36 | Hanna T | 1 | 6% | 5 | 0–5 | 0% | 29% | 28 |
+
+## söndag 13 dec
+
+14 söndagar · 37 spelare · 1007 matcher
+
+Direktkval: Peter K, från 2026-12-13.
+
+| # | Spelare | Omgångar | Närvaro | Matcher | W–L | Vinst% | Bollar | Poäng |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | Fredrik S | 3 | 24% | 21 | 18–3 | 86% | 65% | 99 |
+| 2 | Tomas T | 6 | 40% | 35 | 27–8 | 77% | 61% | 79 |
+| 3 | Niklas S | 2 | 16% | 14 | 8–6 | 57% | 54% | 73 |
+| 4 | Peter E | 13 | 92% | 81 | 45–36 | 56% | 52% | 72 |
+| 5 | Patrik S | 5 | 33% | 29 | 18–11 | 62% | 55% | 71 |
+| 6 | Peter K | 8 | 61% | 54 | 33–21 | 61% | 53% | 69 |
+| 7 | Gustaf G | 2 | 16% | 14 | 9–5 | 64% | 58% | 68 |
+| 8 | Magnus S | 2 | 16% | 14 | 10–4 | 71% | 59% | 67 |
+| 9 | Lasse T | 10 | 72% | 63 | 35–28 | 56% | 54% | 67 |
+| 10 | Per-Axel G | 2 | 13% | 11 | 8–3 | 73% | 61% | 67 |
+| 11 | Michael J | 4 | 27% | 24 | 15–9 | 63% | 60% | 64 |
+| 12 | Suda T | 4 | 28% | 25 | 14–11 | 56% | 53% | 64 |
+| 13 | Björn G | 1 | 8% | 7 | 5–2 | 71% | 62% | 63 |
+| 14 | Johan B | 1 | 8% | 7 | 5–2 | 71% | 56% | 63 |
+| 15 | Daniel G | 10 | 73% | 64 | 31–33 | 48% | 50% | 62 |
+| 16 | Stewe W | 2 | 13% | 11 | 7–4 | 64% | 56% | 61 |
+| 17 | Stefan T | 4 | 27% | 24 | 14–10 | 58% | 53% | 61 |
+| 18 | Robert S | 11 | 82% | 72 | 34–38 | 47% | 49% | 59 |
+| 19 | Herman S | 7 | 49% | 43 | 21–22 | 49% | 49% | 58 |
+| 20 | Igor W | 8 | 57% | 50 | 25–25 | 50% | 51% | 58 |
+| 21 | Cuong T | 1 | 6% | 5 | 3–2 | 60% | 51% | 56 |
+| 22 | Jessi E | 2 | 13% | 11 | 6–5 | 55% | 49% | 55 |
+| 23 | Martin H | 3 | 24% | 21 | 11–10 | 52% | 51% | 55 |
+| 24 | Fredrik T | 1 | 8% | 7 | 4–3 | 57% | 47% | 55 |
+| 25 | Isabelle E | 7 | 48% | 42 | 18–24 | 43% | 45% | 52 |
+| 26 | Anders E | 5 | 36% | 32 | 14–18 | 44% | 50% | 50 |
+| 27 | André A | 3 | 24% | 21 | 9–12 | 43% | 48% | 47 |
+| 28 | Filip T | 1 | 8% | 7 | 3–4 | 43% | 45% | 47 |
+| 29 | Peter H | 3 | 20% | 18 | 7–11 | 39% | 48% | 45 |
+| 30 | Mårre S | 4 | 30% | 26 | 9–17 | 35% | 43% | 42 |
+| 31 | Erik A | 7 | 53% | 47 | 15–32 | 32% | 42% | 41 |
+| 32 | Andreas H | 12 | 84% | 74 | 20–54 | 27% | 39% | 41 |
+| 33 | Catharina S | 1 | 8% | 7 | 2–5 | 29% | 41% | 39 |
+| 34 | Robert K | 1 | 8% | 7 | 1–6 | 14% | 34% | 32 |
+| 35 | Jonatan S | 1 | 8% | 7 | 1–6 | 14% | 33% | 32 |
+| 36 | Hildo S | 1 | 8% | 7 | 1–6 | 14% | 31% | 32 |
+| 37 | Hanna T | 1 | 6% | 5 | 0–5 | 0% | 29% | 28 |

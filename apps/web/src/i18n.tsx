@@ -29,6 +29,7 @@ const messages = {
     max: "Max",
     playersCount: "{n} spelare",
     signupButton: "Anmälan till gruppen",
+    registerMessenger: "Anmälan sker i STHLM Red Doubles Messenger-grupp.",
     drawLink: "Seedning och matcher",
     drawCourts: "Pool A spelar bana 5 och 6. Pool B spelar bana 7 och 8.",
     court: "Bana {n}",
@@ -47,7 +48,7 @@ const messages = {
     session: "Omgång {n}",
     qualified: "Direktkvalificerad",
     qualifiedLine:
-      "Vinnaren från Omgång {fromRound}, {fromDate}, är direktkvalificerad till nästa omgång {toRound}, {toDate}.",
+      "Vinnaren från Omgång {fromRound}, {fromDate}, är direktkvalificerad till seedad Pool A när ni är 16 spelare (Omgång {toRound}, {toDate}).",
     player: "Spelare",
     sundays: "Omgångar",
     attendance: "Närvaro",
@@ -112,7 +113,7 @@ const messages = {
     seedUnranked: "Ingen STHLM och ingen DUPR.",
     seedTie: "Samma tal som {name}, {points} poäng mot {other}.",
     poolA:
-      "Vinnaren i senaste seedade Pool A, i den nivån, är direktkvalificerad nästa gång den poolen spelas, om de kommer. En omgång utan seedad Pool A byter inte ut vinnaren, och ger inte 1,4. Om vinnaren är borta ärver tvåan inte platsen. De övriga platserna seedas.",
+      "Vinnaren i den senaste omgången, i den nivån, är direktkvalificerad nästa gång, om de kommer. Det gäller även en omgång med 4, 8 eller 12, som spelas som en grupp. Om vinnaren är borta ärver tvåan inte platsen. De övriga platserna seedas. Regeln gäller från 13 dec 2026.",
     seedTitle: "Seed",
     seedIntro: "Bland de som faktiskt kommer den omgången. Stockholm väger tyngre ju fler omgångar du spelat hos oss.",
     seedFormula: "w = min(omgångar, 4) / 4\nseed = w × STHLM-rang + (1 − w) × DUPR-rang",
@@ -153,6 +154,7 @@ const messages = {
     max: "Max",
     playersCount: "{n} players",
     signupButton: "Join the group",
+    registerMessenger: "Signup is in the STHLM Red Doubles Messenger group.",
     drawLink: "Seeding and matches",
     drawCourts: "Pool A plays court 5 and 6. Pool B plays court 7 and 8.",
     court: "Court {n}",
@@ -171,7 +173,7 @@ const messages = {
     session: "Round {n}",
     qualified: "Directly qualified",
     qualifiedLine:
-      "The winner from round {fromRound}, {fromDate}, is directly qualified for the next round {toRound}, {toDate}.",
+      "The winner from round {fromRound}, {fromDate}, is directly qualified for the seeded Pool A when you are 16 players (round {toRound}, {toDate}).",
     player: "Player",
     sundays: "Rounds",
     attendance: "Attendance",
@@ -236,7 +238,7 @@ const messages = {
     seedUnranked: "No STHLM and no DUPR.",
     seedTie: "Same number as {name}, {points} points against {other}.",
     poolA:
-      "The winner of the latest seeded Pool A, in that level, is directly qualified the next time that pool is played, if they show up. A session without a seeded Pool A does not replace the winner, and does not give 1.4. If the winner is away, second place does not inherit the spot. The other places are seeded.",
+      "The winner of the latest session, in that level, is directly qualified next time, if they show up. This also applies to a 4, 8 or 12 session played as one group. If the winner is away, second place does not inherit the spot. The other places are seeded. The rule applies from 13 December 2026.",
     seedTitle: "Seed",
     seedIntro: "Among the people who actually show up that session. Stockholm weighs more the more sessions you have played with us.",
     seedFormula: "w = min(sessions, 4) / 4\nseed = w × STHLM rank + (1 − w) × DUPR rank",

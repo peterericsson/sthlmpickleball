@@ -80,6 +80,7 @@ export function UpcomingEvent({
         ))}
       </dl>
       <p className="note">{t("finalsNote")}</p>
+      <p className="note">{t("registerMessenger")}</p>
       <div className="actions">
         {draw ? (
           <Link className="button" to={paths.draw(draw.id)}>

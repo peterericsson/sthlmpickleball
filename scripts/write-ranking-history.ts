@@ -40,7 +40,7 @@ function table(snapshot: RankingSnapshot) {
 }
 
 function qualifiedLine(snapshot: RankingSnapshot) {
-  if (!snapshot.qualified) return "Direktkval: ingen seedad Pool A ännu.";
+  if (!snapshot.qualified) return "Direktkval: ingen vinnare ännu.";
   return `Direktkval: ${snapshot.qualified.name}, från ${snapshot.qualified.date}.`;
 }
 

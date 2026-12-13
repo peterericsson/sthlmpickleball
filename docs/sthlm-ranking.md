@@ -26,7 +26,7 @@ Inom en färg: **D1** och **D2**. Exempel: **RED D1**, **RED D2**.
 | Lista | Vad den är |
 | --- | --- |
 | **Ranking** | Höstlistan, och alla söndagar efter det. Den här plus DUPR seedar. |
-| **Direktkval** | Ett namn. Vinnaren i senaste seedade poolen är direktkvalificerad nästa gång, om de kommer. |
+| **Direktkval** | Ett namn. Vinnaren i senaste omgången är direktkvalificerad nästa gång, om de kommer. |
 
 Du kan stå på båda. Rankingpoängen finns bara på den första listan.
 
@@ -36,14 +36,14 @@ En vinst i D1-poolen, när ni är 16, räknas som **1,4**. Allt annat räknas so
 
 8 platser i RED D1-poolen.
 
-1. **1 garanterad** — vinnaren från förra seedade poolen, om de kommer. Platsen följer inte med nedåt. Är vinnaren borta ärver tvåan den inte.
+1. **1 garanterad** — vinnaren från förra omgången, om de kommer. Platsen följer inte med nedåt. Är vinnaren borta ärver tvåan den inte.
 2. **7 övriga** — seed med ranking och DUPR, bland alla andra som kommer.
 
-Efter en omgång med seedad pool är vinnaren direktkvalificerad nästa gång. En omgång utan seedad pool byter inte ut vinnaren.
+Efter varje omgång är vinnaren direktkvalificerad nästa gång. Det gäller även en omgång med 4, 8 eller 12 som spelas som en grupp. Regeln gäller från 13 dec 2026; dessförinnan krävdes en seedad pool.
 
 Ingen STHLM och ingen DUPR går alltid till **RED D2**.
 
-Spelar ni 4, 8 eller 12 är det en grupp. Vinsterna räknas som 1. Det blir ingen ny vinnare att kvala in. Fredrik S är kvar tills nästa omgång med en seedad pool.
+Spelar ni 4, 8 eller 12 är det en grupp. Vinsterna räknas som 1. Vinnaren blir direktkvalificerad till nästa omgång, precis som på en seedad söndag.
 
 ## Nya spelare
 
@@ -75,8 +75,8 @@ Lägre seed = högre upp. När vi är 16 fylls platserna under vinnaren med form
 
 ## Exempel
 
-**Nästa omgång, 8 spelare.** En grupp. Vinsterna räknas som 1. Vinnaren från den seedade poolen rörs inte. Saknar du både STHLM och DUPR står du lägst den dagen.
+**Nästa omgång, 8 spelare.** En grupp. Vinsterna räknas som 1. Vinnaren blir direktkvalificerad till nästa omgång. Saknar du både STHLM och DUPR står du lägst den dagen.
 
-**Nästa omgång, 16 spelare.** Fredrik S är direktkvalificerad om han kommer. De andra seedas. Är han borta seedas platsen. Tvåan ärver den inte.
+**Nästa omgång, 16 spelare.** Vinnaren från förra omgången är direktkvalificerad om de kommer. De andra seedas. Är vinnaren borta seedas platsen. Tvåan ärver den inte.
 
 **Du vann RED D2 i dag.** Vinsterna räknas som 1 och läggs in i rankingen. Du är med i seedet nästa gång.
