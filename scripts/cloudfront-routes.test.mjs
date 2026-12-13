@@ -11,33 +11,44 @@ function route(uri) {
   return context.result;
 }
 
+function expectRedirect(result, location = "/sthlm-pickleball-club") {
+  expect(result.statusCode).toBe(301);
+  expect(result.headers.location.value).toBe(location);
+}
+
 describe("cloudfront routes", () => {
-  it("keeps the compact seed URL private", () => {
-    const result = route("/sthlm/events/seed/20261206");
-    expect(result.uri).toBe("/sthlm/index.html");
-    expect(result.headers["x-sthlm-seed"].value).toBe("1");
-    expect(result.statusCode).toBeUndefined();
+  it("sends the root to the club page", () => {
+    for (const uri of ["/", "/index.html"]) {
+      expectRedirect(route(uri));
+    }
   });
 
-  it("answers the old seed URL with an empty 404", () => {
-    const result = route("/sthlm/events/2026-12-06/seed");
-    expect(result.statusCode).toBe(404);
+  it("sends the old ranking URL and everything under it to the club page", () => {
+    for (const uri of [
+      "/sthlm",
+      "/sthlm/",
+      "/sthlm/ranking",
+      "/sthlm/leagues/red",
+      "/sthlm/results",
+      "/sthlm/historik",
+      "/sthlm/events/2026-12-06",
+      "/sthlm/events/seed/20261206",
+    ]) {
+      expectRedirect(route(uri));
+    }
+  });
+
+  it("leaves unrelated paths alone", () => {
+    const result = route("/robots.txt");
+    expect(result.uri).toBe("/robots.txt");
+    expect(result.statusCode).toBeUndefined();
     expect(result.headers.location).toBeUndefined();
-    expect(result.headers["x-robots-tag"].value).toBe("noindex, nofollow");
-    expect(result.body).toBeUndefined();
   });
 
-  it("hides the ranking history page from search engines", () => {
-    const result = route("/sthlm/historik");
-    expect(result.uri).toBe("/sthlm/index.html");
-    expect(result.headers["x-sthlm-hidden"].value).toBe("1");
+  it("keeps the club page data reachable", () => {
+    const result = route("/sthlm/data/events.json");
+    expect(result.uri).toBe("/sthlm/data/events.json");
     expect(result.statusCode).toBeUndefined();
-  });
-
-  it("leaves a played event page alone", () => {
-    const result = route("/sthlm/events/2026-12-06");
-    expect(result.uri).toBe("/sthlm/index.html");
-    expect(result.headers["x-sthlm-seed"]).toBeUndefined();
-    expect(result.statusCode).toBeUndefined();
+    expect(result.headers.location).toBeUndefined();
   });
 });

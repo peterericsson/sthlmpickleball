@@ -34,6 +34,18 @@ aws s3 cp apps/club/mark.svg "${dest}mark.svg" \
 aws s3 cp apps/club/logo.png "${dest}logo.png" \
   --cache-control "public,max-age=300" \
   --content-type "image/png"
+aws s3 cp apps/club/icon-192.png "${dest}icon-192.png" \
+  --cache-control "public,max-age=300" \
+  --content-type "image/png"
+aws s3 cp apps/club/icon-512.png "${dest}icon-512.png" \
+  --cache-control "public,max-age=300" \
+  --content-type "image/png"
+aws s3 cp apps/club/icon-maskable-512.png "${dest}icon-maskable-512.png" \
+  --cache-control "public,max-age=300" \
+  --content-type "image/png"
+aws s3 cp apps/club/manifest.webmanifest "${dest}manifest.webmanifest" \
+  --cache-control "public,max-age=300" \
+  --content-type "application/manifest+json; charset=utf-8"
 aws s3 cp apps/club/feature.jpg "${dest}feature.jpg" \
   --cache-control "public,max-age=300" \
   --content-type "image/jpeg"

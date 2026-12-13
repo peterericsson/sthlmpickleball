@@ -30,7 +30,7 @@ describe("club cloudfront function", () => {
   });
 
   it("keeps the ranking routes and the two deploy scripts apart", () => {
-    expect(routes).not.toContain("sthlm-pickleball-club");
+    expect(routes).toContain('"/sthlm-pickleball-club"');
     expect(deployClub).toContain('s3://${bucket}/sthlm-pickleball-club/');
     expect(deployClub).not.toContain("events.json");
     expect(deployClub).not.toContain('s3://${bucket}/sthlm/');
@@ -43,5 +43,31 @@ describe("club cloudfront function", () => {
     expect(page).not.toContain("noindex");
     expect(html).not.toContain("noindex");
     expect(page + html).not.toContain("SvPF");
+  });
+
+  it("ships a home screen manifest with icons", () => {
+    const manifest = JSON.parse(
+      readFileSync(new URL("../apps/club/manifest.webmanifest", import.meta.url), "utf8"),
+    );
+    expect(manifest.start_url).toBe("/sthlm-pickleball-club/");
+    expect(manifest.scope).toBe("/sthlm-pickleball-club/");
+    expect(manifest.display).toBe("standalone");
+    expect(manifest.icons.map((icon) => icon.sizes)).toEqual(
+      expect.arrayContaining(["192x192", "512x512"]),
+    );
+    expect(manifest.icons.some((icon) => icon.purpose === "maskable")).toBe(true);
+    for (const icon of manifest.icons) {
+      const file = readFileSync(
+        new URL(`../apps/club/${icon.src.split("/").pop()}`, import.meta.url),
+      );
+      expect(file.length).toBeGreaterThan(1000);
+    }
+    const html = readFileSync(new URL("../apps/club/index.html", import.meta.url), "utf8");
+    expect(html).toContain('rel="manifest"');
+    expect(html).toContain('rel="apple-touch-icon"');
+    expect(deployClub).toContain("manifest.webmanifest");
+    for (const name of ["icon-192.png", "icon-512.png", "icon-maskable-512.png"]) {
+      expect(deployClub).toContain(name);
+    }
   });
 });

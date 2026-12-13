@@ -35,13 +35,13 @@ aws s3 cp - "s3://${bucket}/index.html" \
 <html lang="sv">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="0; url=/sthlm/" />
-    <link rel="canonical" href="https://pickleplay.se/sthlm/" />
+    <meta http-equiv="refresh" content="0; url=/sthlm-pickleball-club" />
+    <link rel="canonical" href="https://pickleplay.se/sthlm-pickleball-club" />
     <title>Pickleplay</title>
-    <script>location.replace("/sthlm/")</script>
+    <script>location.replace("/sthlm-pickleball-club")</script>
   </head>
   <body>
-    <p><a href="/sthlm/">STHLM Pickleball</a></p>
+    <p><a href="/sthlm-pickleball-club">STHLM Pickleball Club</a></p>
   </body>
 </html>
 EOF

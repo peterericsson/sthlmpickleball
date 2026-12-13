@@ -27,9 +27,50 @@ const WEEKDAYS = {
   sv: "söndag måndag tisdag onsdag torsdag fredag lördag".split(" "),
   en: "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" "),
 };
+const RYDBO = {
+  name: "Rydbo 360",
+  lines: ["Brovallsvägen 21", "184 94 Åkersberga"],
+  summary: "Rydbo 360, Åkersberga",
+};
 const TOURNAMENTS = [
-  { date: "2027-01-02", title: "eventSingles", time: "", register: "" },
-  { date: "2027-01-09", title: "eventDoubles", time: "9.00–13.00", register: "" },
+  {
+    date: "2027-01-02",
+    kind: "eventSingles",
+    title: "Mange & Johans Nyårssmäll",
+    time: "9.00–13.00",
+    place: RYDBO,
+    slots: 10,
+    entrants: [
+      "Johan B",
+      "Magnus A",
+      "Yash Revadekar",
+      "Per-Axel G",
+      "Mårre S",
+      "Lasse T",
+      "Peter F",
+      "Robert S",
+    ],
+  },
+  {
+    date: "2027-01-09",
+    kind: "eventDoubles",
+    title: "Mange & Johans Nyårssmäll",
+    time: "9.00–13.00",
+    place: RYDBO,
+    slots: 10,
+    teams: [
+      ["Stewe W", "Jessi E"],
+      ["Peter K", "Magnus A"],
+      ["Johan B", "Peter F"],
+      ["Lasse T", "Tomas T"],
+      ["Robert S", "Herman S"],
+      ["Suda T", "Alma T-L"],
+      ["Daniel G", "Peter E"],
+      ["Marcus L", "Martin H"],
+      ["Igor W", "Anders E"],
+      ["Erik A", "Fredrik T"],
+    ],
+  },
 ];
 const COPY = {
   sv: {
@@ -56,12 +97,24 @@ const COPY = {
     location: "Plats",
     eventSingles: "Singles",
     eventDoubles: "Doubles",
+    freeSpot: "Ledig",
+    spotsLeft:
+      "{n} platser kvar. Anmäl dig i Messenger-gruppen. Betallänk skickas till anmälda spelare senare.",
+    eventFull:
+      "Eventet är fullt. Anmälan sker i Messenger-gruppen. Betallänk skickas till anmälda spelare senare.",
     club: "Klubb",
     about:
       "Vi spelar pickleball i Stockholm. På söndagar kör vi dubbel, nästa år startar singel, och turneringar samlas här när klubben eller en samarbetspartner arrangerar dem.",
     noEvents: "Inga kommande events.",
     redDoubles: "STHLM Red Doubles",
     redSingles: "STHLM Red Singles",
+    tournaments: "Tävlingar",
+    roster: "Anmälda",
+    standings: "Ställning",
+    noStandings: "Ingen lottning än. Pooler och slutspel visas när tävlingen är lottad.",
+    spotsLeftShort: "{n} platser kvar",
+    eventFullShort: "Fullt",
+    noTournamentMatches: "Inga matcher är spelade än.",
     playing: "Pågår · ranking och resultat",
     startsNextYear: "Startar nästa år",
     ranking: "Ranking",
@@ -75,7 +128,6 @@ const COPY = {
     loadFailed: "Kunde inte läsa omgångarna.",
     missing: "Sidan finns inte",
     dayMissing: "Hittar inte den dagen",
-    nextRound: "Nästa omgång",
     pool: "Pool",
     finals: "Finaler",
     format: "Format",
@@ -91,6 +143,10 @@ const COPY = {
     balls: "Bollar",
     points: "Poäng",
     round: "Omgång {n}",
+    pointsPerRound: "Poäng per omgång",
+    played: "Spelad",
+    missed: "Missad",
+    playerMissing: "Hittar inte spelaren",
     gameRound: "Runda {n}",
     table: "Tabell",
     courts: "Pool A spelar bana 5 och 6. Pool B spelar bana 7 och 8.",
@@ -113,10 +169,6 @@ const COPY = {
     notAssigned: "Inte tillsatt",
     register: "Registrera",
     registerMessenger: "Anmälan sker i STHLM Red Doubles Messenger-grupp.",
-    registerAt: "Court 22",
-    registerSoon: "Anmälan görs i Court 22. Länken läggs här när den finns.",
-    registerGroup:
-      "Tills dess anmäler du dig i den privata Messenger-gruppen. Bara inbjudna spelare med rätt nivå är med. Be om att få gå med genom att maila",
     signupTitle: "Anmälan",
     signup1: "Anmälan sker i en privat Messenger-grupp.",
     signup2: "Bara inbjudna spelare med rätt kunskapsnivå kan vara med i gruppen.",
@@ -167,12 +219,24 @@ const COPY = {
     location: "Location",
     eventSingles: "Singles",
     eventDoubles: "Doubles",
+    freeSpot: "Free",
+    spotsLeft:
+      "{n} spots left. Sign up in the Messenger group. The payment link is sent to registered players later.",
+    eventFull:
+      "The event is full. Sign up in the Messenger group. The payment link is sent to registered players later.",
     club: "Club",
     about:
       "We play pickleball in Stockholm. On Sundays we play doubles, singles starts next year, and tournaments are listed here when the club or a partner runs them.",
     noEvents: "No upcoming events.",
     redDoubles: "STHLM Red Doubles",
     redSingles: "STHLM Red Singles",
+    tournaments: "Tournaments",
+    roster: "Roster",
+    standings: "Standings",
+    noStandings: "No draw yet. Pools and the bracket appear once the tournament is drawn.",
+    spotsLeftShort: "{n} spots left",
+    eventFullShort: "Full",
+    noTournamentMatches: "No matches played yet.",
     playing: "Playing · ranking and results",
     startsNextYear: "Starts next year",
     ranking: "Ranking",
@@ -186,7 +250,6 @@ const COPY = {
     loadFailed: "Could not load the rounds.",
     missing: "Page not found",
     dayMissing: "That day was not found",
-    nextRound: "Next round",
     pool: "Pool",
     finals: "Finals",
     format: "Format",
@@ -202,6 +265,10 @@ const COPY = {
     balls: "Balls",
     points: "Points",
     round: "Round {n}",
+    pointsPerRound: "Points by round",
+    played: "Played",
+    missed: "Missed",
+    playerMissing: "Player not found",
     gameRound: "Round {n}",
     table: "Table",
     courts: "Pool A plays court 5 and 6. Pool B plays court 7 and 8.",
@@ -224,10 +291,6 @@ const COPY = {
     notAssigned: "Not assigned",
     register: "Register",
     registerMessenger: "Signup is in the STHLM Red Doubles Messenger group.",
-    registerAt: "Court 22",
-    registerSoon: "You register in Court 22. The link is posted here when it is ready.",
-    registerGroup:
-      "Until then, sign up in the private Messenger group. Only invited players of the right level are in the group. Ask to join by emailing",
     signupTitle: "Signup",
     signup1: "Signup is in a private Messenger group.",
     signup2: "Only invited players of the right level can be in the group.",
@@ -307,10 +370,15 @@ function route() {
   const eventDated = path.match(new RegExp(`^${BASE}/events/(\\d{4}-\\d{2}-\\d{2})$`));
   if (eventDated) return { name: "event", date: eventDated[1] };
   if (path === `${BASE}/leagues`) return { name: "leagues" };
+  if (path === `${BASE}/tournaments`) return { name: "tournaments" };
+  const tournamentDated = path.match(new RegExp(`^${BASE}/tournaments/(\\d{4}-\\d{2}-\\d{2})$`));
+  if (tournamentDated) return { name: "tournament", date: tournamentDated[1] };
   if (path === `${BASE}/about`) return { name: "about" };
   if (path === `${BASE}/red-doubles`) return { name: "doubles" };
   if (path === `${BASE}/red-doubles/ranking`) return { name: "doubles-ranking" };
   if (path === `${BASE}/red-doubles/results`) return { name: "doubles-results" };
+  const player = path.match(new RegExp(`^${BASE}/red-doubles/player/(.+)$`));
+  if (player) return { name: "player", player: decodeURIComponent(player[1]) };
   const dated = path.match(new RegExp(`^${BASE}/red-doubles/(\\d{4}-\\d{2}-\\d{2})$`));
   if (dated) return { name: "day", date: dated[1] };
   if (path === `${BASE}/red-singles`) return { name: "singles" };
@@ -346,6 +414,15 @@ function paint(html) {
       link.addEventListener("click", () => setMenu(false));
     });
   }
+  root.querySelectorAll("[data-href]").forEach((element) => {
+    const open = () => {
+      location.href = element.dataset.href;
+    };
+    element.addEventListener("click", open);
+    element.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") open();
+    });
+  });
 }
 
 function header(active) {
@@ -357,6 +434,7 @@ function header(active) {
       ${link("home", BASE, t("navHome"))}
       ${link("events", `${BASE}/events`, t("events"))}
       ${link("leagues", `${BASE}/leagues`, t("leagues"))}
+      ${link("tournaments", `${BASE}/tournaments`, t("tournaments"))}
       ${link("about", `${BASE}/about`, t("navAbout"))}
     </nav>
     <div class="header-end">
@@ -425,24 +503,20 @@ function sundayCard(date) {
   };
 }
 
-function tournamentCard(event, linked) {
+function tournamentCard(event) {
   return {
-    href: linked ? `${BASE}/events/${event.date}` : "",
+    href: `${BASE}/tournaments/${event.date}`,
     tournament: true,
     day: String(Number(event.date.slice(8))),
     month: shortMonth(event.date),
-    lines: [
-      t(event.title),
-      event.time ? `${t("kindTournament")} · ${event.time}` : t("kindTournament"),
-      dayLabel(event.date),
-    ],
+    lines: [t(event.kind), event.title, `${t("kindTournament")} · ${event.time}`],
   };
 }
 
 function upcomingEvents(playedNext, compact = false, linked = false) {
   const items = [];
   if (!playedNext) items.push({ ...sundayCard(NEXT.date), href: linked ? `${BASE}/events/${NEXT.date}` : `${BASE}/red-doubles` });
-  for (const event of TOURNAMENTS) items.push(tournamentCard(event, linked));
+  for (const event of TOURNAMENTS) items.push(tournamentCard(event));
   if (!items.length) return `<p class="empty">${esc(t("noEvents"))}</p>`;
   return `<div class="event-row${compact ? " is-compact" : ""}">${items.map(eventCard).join("")}</div>`;
 }
@@ -548,14 +622,6 @@ function safeHttp(value) {
   }
 }
 
-function registerBlock(url) {
-  const href = safeHttp(url);
-  const body = href
-    ? `<p><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t("registerAt"))}</a></p>`
-    : `<p>${esc(t("registerSoon"))}</p><p>${esc(t("registerGroup"))} <a href="mailto:sthlm@pickleplay.se">sthlm@pickleplay.se</a>.</p>`;
-  return `<section class="panel register"><h3>${esc(t("register"))}</h3>${body}</section>`;
-}
-
 function detailValue(value) {
   return String(value ?? "")
     .split("\n")
@@ -600,6 +666,45 @@ function eventDetailCard({ title, date, time, place, tournament, extra, intro, r
   </section>`;
 }
 
+function tournamentTitle(tournament) {
+  return `${tournament.title} – ${t(tournament.kind)}`;
+}
+
+function entrantsLeft(tournament) {
+  if (!tournament.slots) return 0;
+  const taken = tournament.teams ? tournament.teams.length : (tournament.entrants ?? []).length;
+  return Math.max(0, tournament.slots - taken);
+}
+
+function tournamentStatus(tournament) {
+  const left = entrantsLeft(tournament);
+  return left > 0 ? t("spotsLeft", { n: left }) : t("eventFull");
+}
+
+function tournamentStatusShort(tournament) {
+  const left = entrantsLeft(tournament);
+  return left > 0 ? t("spotsLeftShort", { n: left }) : t("eventFullShort");
+}
+
+function entrantRows(tournament) {
+  const rows = tournament.teams
+    ? tournament.teams.map((team) => team.join(" & "))
+    : [...(tournament.entrants ?? [])];
+  if (tournament.slots) {
+    while (rows.length < tournament.slots) rows.push(null);
+  }
+  return `<ol class="entrants">${rows
+    .map(
+      (row, index) =>
+        `<li><span class="n">${index + 1}</span>${row ? esc(row) : `<span class="is-free">${esc(t("freeSpot"))}</span>`}</li>`,
+    )
+    .join("")}</ol>`;
+}
+
+function rosterPanel(tournament) {
+  return `<section class="panel">${entrantRows(tournament)}</section>`;
+}
+
 function knownPlace(summary, sundays) {
   if (!summary) return null;
   return sundays.find((sunday) => sunday.place?.summary === summary)?.place ?? { summary };
@@ -608,8 +713,13 @@ function knownPlace(summary, sundays) {
 function eventDetail(date, sundays) {
   const sunday = sundays.find((item) => item.date === date);
   const tournament = TOURNAMENTS.find((event) => event.date === date);
+  // A tournament has its own page with roster, standings and matches.
+  if (!sunday && tournament) {
+    location.replace(`${BASE}/tournaments/${date}`);
+    return;
+  }
   const isNext = date === NEXT.date && !sunday;
-  if (!sunday && !tournament && !isNext) {
+  if (!sunday && !isNext) {
     document.title = t("missing");
     paint(view("events", pageHead(`${BASE}/events`, t("events"), t("missing"))));
     return;
@@ -622,7 +732,7 @@ function eventDetail(date, sundays) {
     [t("member"), NEXT.member],
   ];
   let card;
-  const register = isNext ? NEXT.register : tournament ? tournament.register : "";
+  const register = isNext ? NEXT.register : "";
   if (sunday) {
     card = eventDetailCard({
       title: t("redDoubles"),
@@ -633,7 +743,7 @@ function eventDetail(date, sundays) {
       intro: seriesIntro(),
       results: `${BASE}/red-doubles/${date}`,
     });
-  } else if (isNext) {
+  } else {
     const place = knownPlace(NEXT.place, sundays);
     card = eventDetailCard({
       title: t("redDoubles"),
@@ -644,22 +754,12 @@ function eventDetail(date, sundays) {
       extra: sundayFacts,
       register,
     });
-  } else {
-    card = eventDetailCard({
-      title: t(tournament.title),
-      date,
-      time: tournament.time,
-      place: null,
-      tournament: true,
-      extra: [],
-      register,
-    });
   }
   document.title = dayLabel(date);
   paint(view("events", `
     ${pageHead(back, t("events"), dayLabel(date))}
     ${card}
-    ${isNext ? `<section class="panel register"><p>${esc(t("registerMessenger"))}</p></section>` : tournament ? registerBlock(tournament.register) : ""}`));
+    ${isNext ? `<section class="panel register"><p>${esc(t("registerMessenger"))}</p></section>` : ""}`));
 }
 
 function leaguesPage() {
@@ -769,7 +869,7 @@ function boxWinPct(row) {
   return Math.round((row.wins / played) * 100);
 }
 
-function bindLeagueTabs(initial, basePath) {
+function bindTabs(initial, basePath, first = "ranking") {
   const show = (tab) => {
     root.querySelectorAll("[data-tab]").forEach((button) => {
       const on = button.dataset.tab === tab;
@@ -785,32 +885,65 @@ function bindLeagueTabs(initial, basePath) {
     button.addEventListener("click", () => {
       const tab = button.dataset.tab;
       show(tab);
-      history.replaceState(null, "", tab === "results" ? `${basePath}#results` : basePath);
+      history.replaceState(null, "", tab === first ? basePath : `${basePath}#${tab}`);
     });
   });
 }
 
 function leagueTabs(rankingBody, resultsBody, initial) {
+  return tabsMarkup(
+    [
+      { id: "ranking", label: t("ranking"), body: rankingBody },
+      { id: "results", label: t("results"), body: resultsBody },
+    ],
+    initial,
+  );
+}
+
+function tabsMarkup(entries, initial) {
   return `<div class="switch" role="tablist">
-      <button type="button" data-tab="ranking" class="${initial === "ranking" ? "on" : ""}" aria-selected="${initial === "ranking"}">${esc(t("ranking"))}</button>
-      <button type="button" data-tab="results" class="${initial === "results" ? "on" : ""}" aria-selected="${initial === "results"}">${esc(t("results"))}</button>
+      ${entries
+        .map(
+          (entry) =>
+            `<button type="button" data-tab="${entry.id}" class="${initial === entry.id ? "on" : ""}" aria-selected="${initial === entry.id}">${esc(entry.label)}</button>`,
+        )
+        .join("")}
     </div>
-    <div data-panel="ranking" ${initial === "ranking" ? "" : "hidden"}>${rankingBody}</div>
-    <div data-panel="results" ${initial === "results" ? "" : "hidden"}>${resultsBody}</div>`;
+    ${entries
+      .map(
+        (entry) =>
+          `<div data-panel="${entry.id}" ${initial === entry.id ? "" : "hidden"}>${entry.body}</div>`,
+      )
+      .join("")}`;
 }
 
 function rankingTable(players) {
-  return `<div class="table-wrap"><table><thead><tr><th>#</th><th class="name">${esc(t("player"))}</th><th>${esc(t("rounds"))}</th><th>${esc(t("attendance"))}</th><th>${esc(t("matches"))}</th><th>W–L</th><th>${esc(t("winPct"))}</th><th>${esc(t("balls"))}</th><th>${esc(t("points"))}</th></tr></thead><tbody>
+  return `<div class="table-wrap"><table><thead><tr><th>#</th><th class="name">${esc(t("player"))}</th><th class="m-hide">${esc(t("rounds"))}</th><th class="m-hide">${esc(t("attendance"))}</th><th class="m-hide">${esc(t("matches"))}</th><th>W–L</th><th class="m-hide-narrow">${esc(t("winPct"))}</th><th class="m-hide">${esc(t("balls"))}</th><th>${esc(t("points"))}</th></tr></thead><tbody>
       ${players
         .map(
           (player) =>
-            `<tr><td>${player.rank}</td><td class="name">${esc(player.name)}</td><td>${player.sundays}</td><td>${player.showedUp}%</td><td>${player.played}</td><td>${player.wins}–${player.losses}</td><td>${player.winPct}%</td><td>${player.pointsWonPct}%</td><td>${player.points}</td></tr>`,
+            `<tr class="player-row" tabindex="0" data-href="${playerHref(player.name)}"><td>${player.rank}</td><td class="name">${esc(player.name)}</td><td class="m-hide">${player.sundays}</td><td class="m-hide">${player.showedUp}%</td><td class="m-hide">${player.played}</td><td>${player.wins}–${player.losses}</td><td class="m-hide-narrow">${player.winPct}%</td><td class="m-hide">${player.pointsWonPct}%</td><td>${player.points}</td></tr>`,
         )
         .join("")}
       </tbody></table></div>`;
 }
 
-function topThree(players) {
+function playerHref(name) {
+  return `${BASE}/red-doubles/player/${encodeURIComponent(name)}`;
+}
+
+function playedOn(sunday, name) {
+  return (sunday.players ?? []).some((player) => player.name === name);
+}
+
+function shortDay(date) {
+  return `${Number(date.slice(8))}/${Number(date.slice(5, 7))}`;
+}
+
+function topThree(players, empty = t("notStarted")) {
+  if (players.length === 0) {
+    return `<section class="panel"><h3>${esc(t("top3"))}</h3><p class="qualify">${esc(empty)}</p></section>`;
+  }
   const rows = players
     .slice(0, 3)
     .map(
@@ -835,25 +968,58 @@ function resultRows(sundays) {
     .join("");
 }
 
-function nextEventPanel(playedNext, note) {
-  if (playedNext) return "";
-  const register = NEXT.register
-    ? `<p class="register"><a href="${esc(NEXT.register)}" target="_blank" rel="noopener noreferrer">${esc(t("register"))}</a></p>`
-    : `<p class="register">${esc(t("registerMessenger"))}</p>`;
-  return `<section class="panel"><h3>${esc(t("nextRound"))} · ${esc(dayLabel(NEXT.date))}</h3><div class="facts"><div><b>${esc(t("pool"))}</b>${esc(NEXT.pool)}</div><div><b>${esc(t("finals"))}</b>${esc(NEXT.finals)}</div><div><b>${esc(t("format"))}</b>${esc(NEXT.format)}</div><div><b>${esc(t("max"))}</b>${esc(t("playersCount", { n: NEXT.max }))}</div><div><b>${esc(t("guest"))}</b>${esc(NEXT.guest)}</div><div><b>${esc(t("member"))}</b>${esc(NEXT.member)}</div></div>${register}${note}</section>`;
-}
-
 function singles(tab) {
   document.title = t("redSingles");
   paint(view("leagues", `
     ${pageHead(`${BASE}/leagues`, t("leagues"), t("redSingles"))}
     <p class="kicker">${esc(t("startsNextYear"))}</p>
-    <div class="league-top">
-      <section class="panel"><h3>${esc(t("redSingles"))}</h3><p class="qualify">${esc(t("notStarted"))}</p></section>
-      <section class="panel"><h3>${esc(t("top3"))}</h3><p class="qualify">${esc(t("notStarted"))}</p></section>
-    </div>
+    ${topThree([], t("notStarted"))}
     ${leagueTabs(`<p class="lede">${esc(t("notStarted"))}</p>`, `<p class="lede">${esc(t("noResults"))}</p>`, tab)}`));
-  bindLeagueTabs(tab, `${BASE}/red-singles`);
+  bindTabs(tab, `${BASE}/red-singles`);
+}
+
+function tournamentRows() {
+  return TOURNAMENTS.map(
+    (event) =>
+      `<a class="row" href="${BASE}/tournaments/${event.date}"><div class="mark">${Number(event.date.slice(8))}</div><div><strong>${esc(tournamentTitle(event))}</strong><span>${esc(`${dayLabel(event.date)} · ${event.place.summary} · ${event.time} · ${tournamentStatusShort(event)}`)}</span></div></a>`,
+  ).join("");
+}
+
+function tournamentsPage() {
+  document.title = t("tournaments");
+  paint(view("tournaments", `
+    ${pageHead(BASE, t("navHome"), t("tournaments"))}
+    <div class="section">${tournamentRows()}</div>`));
+}
+
+function tournamentPage(date, tab) {
+  const tournament = TOURNAMENTS.find((event) => event.date === date);
+  if (!tournament) {
+    document.title = t("missing");
+    paint(view("tournaments", pageHead(`${BASE}/tournaments`, t("tournaments"), t("missing"))));
+    return;
+  }
+  document.title = tournamentTitle(tournament);
+  paint(view("tournaments", `
+    ${pageHead(`${BASE}/tournaments`, t("tournaments"), dayLabel(date))}
+    ${eventDetailCard({
+      title: tournamentTitle(tournament),
+      date,
+      time: tournament.time,
+      place: tournament.place,
+      tournament: true,
+      extra: [],
+      intro: `<p class="detail-note">${esc(tournamentStatus(tournament))}</p>`,
+    })}
+    ${tabsMarkup(
+      [
+        { id: "roster", label: t("roster"), body: rosterPanel(tournament) },
+        { id: "standings", label: t("standings"), body: `<p class="lede">${esc(t("noStandings"))}</p>` },
+        { id: "matches", label: t("matches"), body: `<p class="lede">${esc(t("noTournamentMatches"))}</p>` },
+      ],
+      tab,
+    )}`));
+  bindTabs(tab, `${BASE}/tournaments/${date}`, "roster");
 }
 
 function doubles(sundays, tab) {
@@ -869,21 +1035,18 @@ function doubles(sundays, tab) {
     ${pageHead(`${BASE}/leagues`, t("leagues"), t("redDoubles"))}
     <p class="kicker">${esc(t("pace"))}</p>
     <p class="lede">${esc(t("organiser"))}: Peter&nbsp;E</p>
-    <div class="league-top">
-      ${nextEventPanel(
-        playedNext,
-        qualifier
-          ? `<p class="qualify">${esc(t("qualified", { name: qualifier.name, from: fromRound, fromDate: dayLabel(qualifier.date), to: nextRound, next: nextDate }))}</p>`
-          : "",
-      )}
-      ${topThree(ranking.players)}
-    </div>
+    ${topThree(ranking.players)}
+    ${
+      qualifier
+        ? `<p class="qualify">${esc(t("qualified", { name: qualifier.name, from: fromRound, fromDate: dayLabel(qualifier.date), to: nextRound, next: nextDate }))}</p>`
+        : ""
+    }
     ${leagueTabs(
       `<p class="lede">${esc(t("rankingLead", { players: ranking.players.length, sundays: ranking.sundayCount, matches: ranking.playerMatchCount }))}</p>${rankingTable(ranking.players)}`,
       `<p class="lede">${esc(t("resultsLead"))}</p>${resultRows(sundays)}`,
       tab,
     )}`));
-  bindLeagueTabs(tab, `${BASE}/red-doubles`);
+  bindTabs(tab, `${BASE}/red-doubles`);
 }
 
 function dayPage(sundays, date) {
@@ -944,6 +1107,65 @@ function dayPage(sundays, date) {
   });
 }
 
+function playerPage(sundays, name) {
+  const ordered = [...sundays].sort((a, b) => a.date.localeCompare(b.date));
+  const series = [];
+  let previousRank = null;
+  ordered.forEach((sunday, index) => {
+    const snapshot = rankPlayed(ordered.slice(0, index + 1));
+    const row = snapshot.players.find((player) => player.name === name);
+    if (!row) return;
+    series.push({
+      date: sunday.date,
+      round: index + 1,
+      rank: row.rank,
+      points: row.points,
+      wins: row.wins,
+      losses: row.losses,
+      played: playedOn(sunday, name),
+      change: previousRank == null ? null : previousRank - row.rank,
+    });
+    previousRank = row.rank;
+  });
+  document.title = name;
+  if (series.length === 0) {
+    paint(view("leagues", pageHead(`${BASE}/red-doubles/ranking`, t("ranking"), t("playerMissing"))));
+    return;
+  }
+  const points = series.map((row) => row.points);
+  const best = Math.max(...points);
+  const worst = Math.min(...points);
+  const span = Math.max(1, best - worst);
+  paint(view("leagues", `
+    ${pageHead(`${BASE}/red-doubles/ranking`, t("ranking"), name)}
+    <p class="kicker">${esc(t("pace"))}</p>
+    <section class="panel player-stats">
+      <h3>${esc(t("pointsPerRound"))}</h3>
+      <div class="player-chart">
+        ${series
+          .map((row) => {
+            const height = Math.round(((row.points - worst) / span) * 82 + 18);
+            return `<div class="player-bar${row.played ? "" : " is-missed"}">
+              <span class="player-bar-points">${row.points}</span>
+              <span class="player-bar-track"><span class="player-bar-fill" style="height:${height}%"></span></span>
+              <span class="player-bar-date">${esc(shortDay(row.date))}</span>
+            </div>`;
+          })
+          .join("")}
+      </div>
+      <p class="chart-key"><span class="key key-played"></span>${esc(t("played"))}<span class="key key-missed"></span>${esc(t("missed"))}</p>
+    </section>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>${esc(t("date"))}</th><th>${esc(t("points"))}</th><th>${esc(t("ranking"))}</th><th>W–L</th><th>${esc(t("played"))}</th></tr></thead><tbody>
+      ${[...series]
+        .reverse()
+        .map(
+          (row) =>
+            `<tr><td>${row.round}</td><td>${esc(dayLabel(row.date))}</td><td>${row.points}</td><td>${row.rank}</td><td>${row.wins}–${row.losses}</td><td>${esc(row.played ? t("played") : t("missed"))}</td></tr>`,
+        )
+        .join("")}
+      </tbody></table></div>`));
+}
+
 async function render() {
   const page = route();
   if (page.name === "home") {
@@ -972,6 +1194,14 @@ async function render() {
     leaguesPage();
     return;
   }
+  if (page.name === "tournaments") {
+    tournamentsPage();
+    return;
+  }
+  if (page.name === "tournament") {
+    tournamentPage(page.date, location.hash === "#matches" ? "matches" : location.hash === "#standings" ? "standings" : "roster");
+    return;
+  }
   if (page.name === "about") {
     aboutPage();
     return;
@@ -983,6 +1213,15 @@ async function render() {
   if (page.name === "missing") {
     document.title = t("missing");
     paint(view("", `<h1 class="page-title">${esc(t("missing"))}</h1>`));
+    return;
+  }
+  if (page.name === "player") {
+    paint(view("leagues", `<p class="status">${esc(t("loading"))}</p>`));
+    try {
+      playerPage(await loadRed(), page.player);
+    } catch {
+      paint(view("leagues", `<p class="status">${esc(t("loadFailed"))}</p>`));
+    }
     return;
   }
   paint(view("leagues", `<p class="status">${esc(t("loading"))}</p>`));

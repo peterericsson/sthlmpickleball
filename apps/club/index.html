@@ -10,6 +10,12 @@
     />
     <title>STHLM Pickleball Club</title>
     <link rel="icon" href="/sthlm-pickleball-club/mark.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/sthlm-pickleball-club/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/sthlm-pickleball-club/icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="STHLM Pickleball" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <style>
       :root {
         --canvas: #0b1830;
@@ -254,6 +260,12 @@
       .event-line:first-child { color: var(--ink); font-size: 14px; font-weight: 700; }
       .event-row.is-compact .event-line { height: 16px; font-size: 12px; line-height: 16px; }
       .event-row.is-compact .event-line:first-child { font-size: 13px; }
+      .event-row.is-compact .event-card.is-tournament .event-line:nth-child(2) {
+        white-space: normal;
+        height: 32px;
+        font-size: 12px;
+        line-height: 16px;
+      }
       .row {
         display: flex;
         align-items: center;
@@ -356,18 +368,6 @@
       .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 10px; }
       .facts b { display: block; font-size: 12px; color: var(--faint); font-weight: 600; }
       .qualify { margin: 16px 20px 0; color: var(--ink); font-size: 15px; line-height: 21px; }
-      .league-top {
-        display: grid;
-        grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.8fr);
-        gap: 16px;
-        margin: 16px 20px 0;
-        align-items: stretch;
-      }
-      .league-top > .panel {
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-      }
       .panel .qualify { margin: 14px 0 0; }
       .podium {
         flex: 1;
@@ -381,6 +381,34 @@
       .podium-row strong { display: block; font-size: 16px; font-weight: 600; }
       .podium-row span { color: var(--muted); font-size: 13px; }
       .table-wrap { margin: 12px 20px 0; overflow-x: auto; border-radius: 14px; background: var(--surface); }
+      .entrants-panel { margin: 10px 20px 0; }
+      .entrants-panel h3 { margin: 0 0 10px; font-size: 15px; }
+      .entrants { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+      .entrants li { display: flex; gap: 10px; font-size: 15px; line-height: 20px; }
+      .entrants .n { min-width: 1.15rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+      .entrants .is-free { color: var(--faint); }
+      .player-row { cursor: pointer; }
+      .player-row:hover td { background: rgba(231, 238, 247, 0.06); }
+      .player-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+      .player-stats { padding: 16px 20px; }
+      .player-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        margin-top: 14px;
+        padding: 0 2px 4px;
+        overflow-x: auto;
+      }
+      .player-bar { display: flex; flex: 1 0 34px; flex-direction: column; align-items: center; gap: 6px; min-width: 34px; }
+      .player-bar-points { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .player-bar-track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 140px; }
+      .player-bar-fill { width: 18px; min-height: 4px; border-radius: 6px 6px 2px 2px; background: var(--ink); }
+      .player-bar.is-missed .player-bar-fill { background: var(--line); }
+      .player-bar.is-missed .player-bar-points { color: var(--faint); }
+      .player-bar-date { color: var(--muted); font-size: 11px; }
+      .chart-key { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+      .chart-key .key { width: 10px; height: 10px; border-radius: 3px; background: var(--ink); }
+      .chart-key .key-missed { background: var(--line); margin-left: 10px; }
       .pool h3 { margin: 22px 20px 0; font-size: 17px; }
       .round-label {
         margin: 14px 20px 8px;
@@ -422,7 +450,8 @@
       tbody tr:last-child td { border-bottom: 0; }
       .switch {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
         gap: 4px;
         margin: 16px 20px 0;
         padding: 4px;
@@ -480,7 +509,6 @@
         .event-row.is-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .event-row.is-compact .event-card { display: block; }
         .event-row.is-compact .event-day { font-size: 22px; }
-        .league-top { grid-template-columns: 1fr; }
         .event-row.is-compact .event-line { height: 14px; font-size: 10px; line-height: 14px; }
         .event-row.is-compact .event-line:first-child { font-size: 11px; }
         .event-card {
@@ -492,7 +520,24 @@
         .event-art { aspect-ratio: 1; }
         .event-day { font-size: 28px; }
         .event-card .event-copy { margin-top: 0; }
+        .event-row.is-compact .event-card .event-copy { margin-top: 8px; }
         ol.names { columns: 1; }
+        /* Keep the ranking table inside the screen: rank, player, W–L, win% and points. */
+        .table-wrap .m-hide { display: none; }
+        .table-wrap th,
+        .table-wrap td {
+          padding: 10px 8px;
+          font-size: 13px;
+        }
+        .table-wrap th:first-child,
+        .table-wrap td:first-child { padding-left: 12px; }
+        .table-wrap th:last-child,
+        .table-wrap td:last-child { padding-right: 12px; }
+      }
+      @media (max-width: 360px) {
+        /* Below this width only the essentials fit: rank, player, W–L and points. */
+        .table-wrap .m-hide,
+        .table-wrap .m-hide-narrow { display: none; }
       }
     </style>
   </head>

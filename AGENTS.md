@@ -8,10 +8,12 @@ Node dependencies live in the Docker container, not on the host. Run npm and scr
 
 ```bash
 docker compose up --build                 # dev server at http://localhost:5173
+docker compose up club                    # club page at http://localhost:5174/sthlm-pickleball-club/
 docker compose run --rm web npm test      # vitest: packages/ranking, apps/web, scripts
 docker compose exec -T web node --test lambda/seed/gate.test.mjs
 ```
 
+- `docker compose up club` serves `apps/club` under `/sthlm-pickleball-club/` on port 5174 and builds `/sthlm/data/events.json` from `data/sundays`, so the club page can be checked without AWS. Port 5173 belongs to the old ranking app, which answers every path with its own SPA.
 - `lambda/seed/gate.test.mjs` is **not** in the Vitest config; run it with `node --test`.
 - No lint, typecheck, or CI scripts exist. Verify with tests and a dev-server check.
 - Regenerate the frozen ranking history (idempotent) with:
