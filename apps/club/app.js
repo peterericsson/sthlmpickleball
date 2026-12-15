@@ -36,9 +36,10 @@ const TOURNAMENTS = [
   {
     date: "2027-01-02",
     kind: "eventSingles",
-    title: "Mange & Johans Nyårssmäll",
+    title: "Mange & Jojje's Nyårssmäll",
     time: "9.00–13.00",
     place: RYDBO,
+    image: "tournament-2027-01-02.jpg",
     slots: 10,
     entrants: [
       "Johan B",
@@ -49,14 +50,16 @@ const TOURNAMENTS = [
       "Lasse T",
       "Peter F",
       "Robert S",
+      "Jessi E",
     ],
   },
   {
     date: "2027-01-09",
     kind: "eventDoubles",
-    title: "Mange & Johans Nyårssmäll",
+    title: "Mange & Jojje's Nyårssmäll",
     time: "9.00–13.00",
     place: RYDBO,
+    image: "tournament-2027-01-09.jpg",
     slots: 10,
     teams: [
       ["Stewe W", "Jessi E"],
@@ -113,6 +116,9 @@ const COPY = {
     standings: "Ställning",
     noStandings: "Ingen lottning än. Pooler och slutspel visas när tävlingen är lottad.",
     spotsLeftShort: "{n} platser kvar",
+    spotsLeftOne:
+      "1 plats kvar. Anmäl dig i Messenger-gruppen. Betallänk skickas till anmälda spelare senare.",
+    spotsLeftOneShort: "1 plats kvar",
     eventFullShort: "Fullt",
     noTournamentMatches: "Inga matcher är spelade än.",
     playing: "Pågår · ranking och resultat",
@@ -235,6 +241,9 @@ const COPY = {
     standings: "Standings",
     noStandings: "No draw yet. Pools and the bracket appear once the tournament is drawn.",
     spotsLeftShort: "{n} spots left",
+    spotsLeftOne:
+      "1 spot left. Sign up in the Messenger group. The payment link is sent to registered players later.",
+    spotsLeftOneShort: "1 spot left",
     eventFullShort: "Full",
     noTournamentMatches: "No matches played yet.",
     playing: "Playing · ranking and results",
@@ -639,7 +648,7 @@ function seriesIntro() {
   return `<p class="detail-kicker">${esc(t("pace"))}</p><p class="detail-note">${esc(t("organiser"))}: Peter\u00a0E</p>`;
 }
 
-function eventDetailCard({ title, date, time, place, tournament, extra, intro, results, register }) {
+function eventDetailCard({ title, date, time, place, tournament, extra, intro, results, register, art = true }) {
   const resultButton = results
     ? `<a class="result-button" href="${esc(results)}">${esc(t("results"))}</a>`
     : "";
@@ -647,12 +656,14 @@ function eventDetailCard({ title, date, time, place, tournament, extra, intro, r
   const registerButton = registerHref
     ? `<a class="result-button register-button" href="${esc(registerHref)}" target="_blank" rel="noopener noreferrer">${esc(t("register"))}</a>`
     : "";
-  return `<section class="event-detail">
-    <div class="event-side">
-      <div class="event-art${tournament ? " is-tournament" : ""}" aria-hidden="true"><span class="event-day">${esc(String(Number(date.slice(8))))}</span><span class="event-month">${esc(shortMonth(date))}</span></div>
-      ${resultButton}
-      ${registerButton}
-    </div>
+  const artBox = art
+    ? `<div class="event-art${tournament ? " is-tournament" : ""}" aria-hidden="true"><span class="event-day">${esc(String(Number(date.slice(8))))}</span><span class="event-month">${esc(shortMonth(date))}</span></div>`
+    : "";
+  const side = artBox || resultButton || registerButton
+    ? `<div class="event-side">${artBox}${resultButton}${registerButton}</div>`
+    : "";
+  return `<section class="event-detail${art ? "" : " is-plain"}">
+    ${side}
     <div class="event-detail-copy">
       <h2>${esc(title)}</h2>
       ${intro ?? ""}
@@ -678,12 +689,14 @@ function entrantsLeft(tournament) {
 
 function tournamentStatus(tournament) {
   const left = entrantsLeft(tournament);
-  return left > 0 ? t("spotsLeft", { n: left }) : t("eventFull");
+  if (left === 0) return t("eventFull");
+  return t(left === 1 ? "spotsLeftOne" : "spotsLeft", { n: left });
 }
 
 function tournamentStatusShort(tournament) {
   const left = entrantsLeft(tournament);
-  return left > 0 ? t("spotsLeftShort", { n: left }) : t("eventFullShort");
+  if (left === 0) return t("eventFullShort");
+  return t(left === 1 ? "spotsLeftOneShort" : "spotsLeftShort", { n: left });
 }
 
 function entrantRows(tournament) {
@@ -1002,6 +1015,7 @@ function tournamentPage(date, tab) {
   document.title = tournamentTitle(tournament);
   paint(view("tournaments", `
     ${pageHead(`${BASE}/tournaments`, t("tournaments"), dayLabel(date))}
+    ${tournament.image ? `<img class="tournament-poster" src="${BASE}/${esc(tournament.image)}" alt="${esc(tournamentTitle(tournament))}" width="1024" height="1024" />` : ""}
     ${eventDetailCard({
       title: tournamentTitle(tournament),
       date,
@@ -1009,6 +1023,7 @@ function tournamentPage(date, tab) {
       place: tournament.place,
       tournament: true,
       extra: [],
+      art: !tournament.image,
       intro: `<p class="detail-note">${esc(tournamentStatus(tournament))}</p>`,
     })}
     ${tabsMarkup(

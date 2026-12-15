@@ -46,6 +46,11 @@ aws s3 cp apps/club/icon-maskable-512.png "${dest}icon-maskable-512.png" \
 aws s3 cp apps/club/manifest.webmanifest "${dest}manifest.webmanifest" \
   --cache-control "public,max-age=300" \
   --content-type "application/manifest+json; charset=utf-8"
+for image in tournament-2027-01-02.jpg tournament-2027-01-09.jpg; do
+  aws s3 cp "apps/club/${image}" "${dest}${image}" \
+    --cache-control "public,max-age=300" \
+    --content-type "image/jpeg"
+done
 aws s3 cp apps/club/feature.jpg "${dest}feature.jpg" \
   --cache-control "public,max-age=300" \
   --content-type "image/jpeg"
