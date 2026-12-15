@@ -493,8 +493,15 @@ async function loadRed() {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-function eventCard({ href, tournament, day, month, lines }) {
-  const art = `<div class="event-art" aria-hidden="true"><span class="event-day">${esc(day)}</span><span class="event-month">${esc(month)}</span></div>`;
+function eventArt(day, month, image) {
+  if (image) {
+    return `<div class="event-art has-image" aria-hidden="true"><img src="${BASE}/${esc(image)}" alt="" width="1024" height="1024" /></div>`;
+  }
+  return `<div class="event-art" aria-hidden="true"><span class="event-day">${esc(day)}</span><span class="event-month">${esc(month)}</span></div>`;
+}
+
+function eventCard({ href, tournament, day, month, lines, image }) {
+  const art = eventArt(day, month, image);
   const copy = `<div class="event-copy">${lines
     .map((line) => `<p class="event-line">${line ? esc(line) : "&nbsp;"}</p>`)
     .join("")}</div>`;
@@ -516,6 +523,7 @@ function tournamentCard(event) {
   return {
     href: `${BASE}/tournaments/${event.date}`,
     tournament: true,
+    image: event.image,
     day: String(Number(event.date.slice(8))),
     month: shortMonth(event.date),
     lines: [t(event.kind), event.title, `${t("kindTournament")} · ${event.time}`],
@@ -994,7 +1002,7 @@ function singles(tab) {
 function tournamentRows() {
   return TOURNAMENTS.map(
     (event) =>
-      `<a class="row" href="${BASE}/tournaments/${event.date}"><div class="mark">${Number(event.date.slice(8))}</div><div><strong>${esc(tournamentTitle(event))}</strong><span>${esc(`${dayLabel(event.date)} · ${event.place.summary} · ${event.time} · ${tournamentStatusShort(event)}`)}</span></div></a>`,
+      `<a class="row" href="${BASE}/tournaments/${event.date}">${event.image ? `<div class="mark has-image"><img src="${BASE}/${esc(event.image)}" alt="" width="1024" height="1024" /></div>` : `<div class="mark">${Number(event.date.slice(8))}</div>`}<div><strong>${esc(tournamentTitle(event))}</strong><span>${esc(`${dayLabel(event.date)} · ${event.place.summary} · ${event.time} · ${tournamentStatusShort(event)}`)}</span></div></a>`,
   ).join("");
 }
 

@@ -204,6 +204,21 @@
         color: var(--ink);
         border: 1px solid var(--line);
       }
+      .event-art.has-image,
+      .mark.has-image {
+        padding: 0;
+        overflow: hidden;
+        background: #091426;
+        border: 1px solid var(--line);
+      }
+      .event-art.has-image img,
+      .mark.has-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .mark.has-image { width: 56px; height: 56px; border-radius: 14px; }
       .event-detail {
         display: grid;
         grid-template-columns: 148px minmax(0, 1fr);
@@ -242,6 +257,8 @@
         display: block;
         width: calc(100% - 40px);
         max-width: 420px;
+        height: auto;
+        aspect-ratio: 1;
         margin: 16px 20px 0;
         border-radius: 14px;
       }
