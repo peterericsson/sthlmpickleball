@@ -656,7 +656,7 @@ function seriesIntro() {
   return `<p class="detail-kicker">${esc(t("pace"))}</p><p class="detail-note">${esc(t("organiser"))}: Peter\u00a0E</p>`;
 }
 
-function eventDetailCard({ title, date, time, place, tournament, extra, intro, results, register, art = true }) {
+function eventDetailCard({ title, date, time, place, tournament, extra, intro, results, register, art = true, image }) {
   const resultButton = results
     ? `<a class="result-button" href="${esc(results)}">${esc(t("results"))}</a>`
     : "";
@@ -664,13 +664,15 @@ function eventDetailCard({ title, date, time, place, tournament, extra, intro, r
   const registerButton = registerHref
     ? `<a class="result-button register-button" href="${esc(registerHref)}" target="_blank" rel="noopener noreferrer">${esc(t("register"))}</a>`
     : "";
-  const artBox = art
-    ? `<div class="event-art${tournament ? " is-tournament" : ""}" aria-hidden="true"><span class="event-day">${esc(String(Number(date.slice(8))))}</span><span class="event-month">${esc(shortMonth(date))}</span></div>`
-    : "";
+  const artBox = image
+    ? `<div class="event-art has-image" aria-hidden="true"><img src="${BASE}/${esc(image)}" alt="" width="1024" height="1024" /></div>`
+    : art
+      ? `<div class="event-art${tournament ? " is-tournament" : ""}" aria-hidden="true"><span class="event-day">${esc(String(Number(date.slice(8))))}</span><span class="event-month">${esc(shortMonth(date))}</span></div>`
+      : "";
   const side = artBox || resultButton || registerButton
     ? `<div class="event-side">${artBox}${resultButton}${registerButton}</div>`
     : "";
-  return `<section class="event-detail${art ? "" : " is-plain"}">
+  return `<section class="event-detail${image ? " has-poster" : art ? "" : " is-plain"}">
     ${side}
     <div class="event-detail-copy">
       <h2>${esc(title)}</h2>
@@ -1023,7 +1025,6 @@ function tournamentPage(date, tab) {
   document.title = tournamentTitle(tournament);
   paint(view("tournaments", `
     ${pageHead(`${BASE}/tournaments`, t("tournaments"), dayLabel(date))}
-    ${tournament.image ? `<img class="tournament-poster" src="${BASE}/${esc(tournament.image)}" alt="${esc(tournamentTitle(tournament))}" width="1024" height="1024" />` : ""}
     ${eventDetailCard({
       title: tournamentTitle(tournament),
       date,
@@ -1031,7 +1032,7 @@ function tournamentPage(date, tab) {
       place: tournament.place,
       tournament: true,
       extra: [],
-      art: !tournament.image,
+      image: tournament.image,
       intro: `<p class="detail-note">${esc(tournamentStatus(tournament))}</p>`,
     })}
     ${tabsMarkup(

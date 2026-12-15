@@ -253,15 +253,7 @@
       .event-detail > .facts { grid-column: 2; grid-row: 2; margin-top: 0; }
       .event-detail.is-plain { grid-template-columns: minmax(0, 1fr); }
       .event-detail.is-plain > .facts { grid-column: 1; }
-      .tournament-poster {
-        display: block;
-        width: calc(100% - 40px);
-        max-width: 420px;
-        height: auto;
-        aspect-ratio: 1;
-        margin: 16px 20px 0;
-        border-radius: 14px;
-      }
+      .event-detail.has-poster { grid-template-columns: 200px minmax(0, 1fr); }
       .event-day { font-size: 36px; line-height: 1; font-weight: 700; }
       .event-month { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
       .event-row.is-compact {
@@ -528,6 +520,7 @@
         .logo { width: 64px; }
         .identity .name { font-size: 17px; line-height: 1.15; }
         .event-detail { grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; }
+        .event-detail.has-poster { grid-template-columns: 132px minmax(0, 1fr); }
         .event-side { grid-row: 1; }
         .event-detail > .facts { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
         .result-button { font-size: 13px; min-height: 32px; padding: 6px 8px; }
