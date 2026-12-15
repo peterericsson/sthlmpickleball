@@ -27,6 +27,7 @@ const WEEKDAYS = {
   sv: "söndag måndag tisdag onsdag torsdag fredag lördag".split(" "),
   en: "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" "),
 };
+const RED_DOUBLES_IMAGE = "red-doubles.jpg";
 const RYDBO = {
   name: "Rydbo 360",
   lines: ["Brovallsvägen 21", "184 94 Åkersberga"],
@@ -513,6 +514,7 @@ function eventCard({ href, tournament, day, month, lines, image }) {
 function sundayCard(date) {
   return {
     href: `${BASE}/events/${date}`,
+    image: RED_DOUBLES_IMAGE,
     day: String(Number(date.slice(8))),
     month: shortMonth(date),
     lines: [t("redDoubles"), `${t("kindPlay")} · ${NEXT.time}`, NEXT.place],
@@ -610,7 +612,7 @@ function pastList(sundays) {
         .map((pool) => (pool.rows[0] ? `${pool.label} ${pool.rows[0].name}` : pool.label))
         .join(" · ");
       const sub = [place, winners].filter(Boolean).join(" · ");
-      return `<a class="row" href="${BASE}/events/${sunday.date}"><div class="mark">${round}</div><div><strong>${esc(t("round", { n: round }))} · ${esc(dayLabel(sunday.date))}</strong><span>${esc(sub)}</span></div></a>`;
+      return `<a class="row" href="${BASE}/events/${sunday.date}"><div class="mark has-image"><img src="${BASE}/${RED_DOUBLES_IMAGE}" alt="" width="1024" height="1024" /></div><div><strong>${esc(t("round", { n: round }))} · ${esc(dayLabel(sunday.date))}</strong><span>${esc(sub)}</span></div></a>`;
     })
     .join("");
 }
@@ -763,6 +765,7 @@ function eventDetail(date, sundays) {
       time: NEXT.time,
       place: sunday.place,
       extra: sundayFacts,
+      image: RED_DOUBLES_IMAGE,
       intro: seriesIntro(),
       results: `${BASE}/red-doubles/${date}`,
     });
@@ -775,6 +778,7 @@ function eventDetail(date, sundays) {
       place,
       intro: seriesIntro(),
       extra: sundayFacts,
+      image: RED_DOUBLES_IMAGE,
       register,
     });
   }

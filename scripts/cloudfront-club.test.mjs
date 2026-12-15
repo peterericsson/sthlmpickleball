@@ -75,7 +75,8 @@ describe("club cloudfront function", () => {
     const page = readFileSync(new URL("../apps/club/app.js", import.meta.url), "utf8");
     const images = [...page.matchAll(/image: "([^"]+)"/g)].map((match) => match[1]);
     expect(images).toEqual(["tournament-2027-01-02.jpg", "tournament-2027-01-09.jpg"]);
-    for (const name of images) {
+    expect(deployClub).toContain("red-doubles.jpg");
+    for (const name of [...images, "red-doubles.jpg"]) {
       expect(deployClub).toContain(name);
       const file = readFileSync(new URL(`../apps/club/${name}`, import.meta.url));
       expect(file.length).toBeGreaterThan(1000);
