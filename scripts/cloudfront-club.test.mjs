@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 const source = readFileSync(new URL("./cloudfront-club.js", import.meta.url), "utf8");
 const routes = readFileSync(new URL("./cloudfront-routes.js", import.meta.url), "utf8");
 const deployClub = readFileSync(new URL("./deploy-club.sh", import.meta.url), "utf8");
+const deployClubWeb = readFileSync(new URL("./deploy-club-web.sh", import.meta.url), "utf8");
 const deployWeb = readFileSync(new URL("./deploy-web.sh", import.meta.url), "utf8");
 
 function route(uri) {
@@ -29,6 +30,21 @@ describe("club cloudfront function", () => {
     );
   });
 
+  it("serves the club-web SPA under /sthlm-pickleball-club/app", () => {
+    const bare = route("/sthlm-pickleball-club/app");
+    expect(bare.statusCode).toBe(301);
+    expect(bare.headers.location.value).toBe("/sthlm-pickleball-club/app/");
+    expect(route("/sthlm-pickleball-club/app/").uri).toBe(
+      "/sthlm-pickleball-club/app/index.html",
+    );
+    expect(route("/sthlm-pickleball-club/app/events/abc").uri).toBe(
+      "/sthlm-pickleball-club/app/index.html",
+    );
+    expect(route("/sthlm-pickleball-club/app/assets/index.js").uri).toBe(
+      "/sthlm-pickleball-club/app/assets/index.js",
+    );
+  });
+
   it("keeps the ranking routes and the two deploy scripts apart", () => {
     expect(routes).toContain('"/sthlm-pickleball-club"');
     expect(deployClub).toContain('s3://${bucket}/sthlm-pickleball-club/');
@@ -37,6 +53,8 @@ describe("club cloudfront function", () => {
     expect(deployWeb).toContain('s3://${bucket}/sthlm/');
     expect(deployWeb).not.toContain('s3://${bucket}/sthlm-pickleball-club/');
     expect(deployWeb).toContain("Club cache behavior is missing");
+    expect(deployClubWeb).toContain('s3://${bucket}/sthlm-pickleball-club/app/');
+    expect(deployClubWeb).not.toContain('s3://${bucket}/sthlm-pickleball-club/index.html');
     const page = readFileSync(new URL("../apps/club/app.js", import.meta.url), "utf8");
     const html = readFileSync(new URL("../apps/club/index.html", import.meta.url), "utf8");
     expect(page).not.toContain('href="/sthlm"');

@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "npm run dev -w @sthlm/web",
     "dev:club": "node scripts/club-dev.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "dev:club-web": "npm run dev -w @sthlm/club-web"
   },
   "devDependencies": {
     "vitest": "^3.2.4"
