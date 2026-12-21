@@ -104,7 +104,7 @@ export function EventsPage() {
               </div>
               <div className="card-grid">
                 {grouped.upcoming.map((event) => (
-                  <EventCard key={event.id} event={event} club={data.club} />
+                  <EventCard key={event.id} event={event} />
                 ))}
               </div>
             </>
@@ -117,7 +117,7 @@ export function EventsPage() {
               </div>
               <div className="card-grid">
                 {grouped.past.map((event) => (
-                  <EventCard key={event.id} event={event} club={data.club} />
+                  <EventCard key={event.id} event={event} />
                 ))}
               </div>
             </>

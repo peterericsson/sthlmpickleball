@@ -7,9 +7,9 @@ distribution="E1USNBQCCFMCP2"
 function_name="pickleplay-club"
 account="$(aws sts get-caller-identity --query Account --output text)"
 function_arn="arn:aws:cloudfront::${account}:function/${function_name}"
-dest="s3://${bucket}/sthlm-pickleball-club/app/"
+dest="s3://${bucket}/sthlm-pickleball-club/"
 
-if [[ "$dest" != "s3://${bucket}/sthlm-pickleball-club/app/" ]]; then
+if [[ "$dest" != "s3://${bucket}/sthlm-pickleball-club/" ]]; then
   echo "Refusing to upload the club web app outside its own prefix" >&2
   exit 1
 fi
@@ -23,6 +23,7 @@ docker compose run --rm --no-deps   -e VITE_CASPER_API_URL="$api_url"   -e VITE_
 
 aws s3 sync apps/club-web/dist "$dest" --delete \
   --cache-control "public,max-age=31536000,immutable" \
+  --exclude "legacy/*" \
   --exclude "index.html" \
   --exclude "manifest.webmanifest"
 aws s3 cp apps/club-web/dist/index.html "${dest}index.html" \
@@ -55,5 +56,5 @@ rm -f "$tmpcode"
 
 aws cloudfront create-invalidation \
   --distribution-id "$distribution" \
-  --paths "/sthlm-pickleball-club/app" "/sthlm-pickleball-club/app/*" >/dev/null
-echo "Deployed https://pickleplay.se/sthlm-pickleball-club/app/"
+  --paths "/sthlm-pickleball-club" "/sthlm-pickleball-club/*" >/dev/null
+echo "Deployed https://pickleplay.se/sthlm-pickleball-club/"

@@ -29,10 +29,10 @@ Miljövariabler:
 npm run build:app -w @sthlm/club-web
 ```
 
-Bygger för sökvägen `/sthlm-pickleball-club/app/`. Publicera med:
+Bygger för sökvägen `/sthlm-pickleball-club/`. Publicera med:
 
 ```bash
 scripts/deploy-club-web.sh
 ```
 
-Publiceras på https://pickleplay.se/sthlm-pickleball-club/app/.
+Publiceras på https://pickleplay.se/sthlm-pickleball-club/. Den gamla statiska klubbwebben ligger kvar på https://pickleplay.se/sthlm-pickleball-club/legacy/.

@@ -98,8 +98,14 @@ export function matchSides(match: PublicMatch): {
   labelB: string;
 } {
   return {
-    labelA: match.sideA.length > 0 ? match.sideA.join(" / ") : "",
-    labelB: match.sideB.length > 0 ? match.sideB.join(" / ") : "",
+    labelA:
+      match.sideA.length > 0
+        ? match.sideA.map(shortStandingName).join(" / ")
+        : "",
+    labelB:
+      match.sideB.length > 0
+        ? match.sideB.map(shortStandingName).join(" / ")
+        : "",
   };
 }
 

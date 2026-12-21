@@ -55,19 +55,15 @@ export function EventDetailPage() {
       <section className="page-hero event-detail-hero">
         <div className="event-detail-banner">
           {event.imageUrl ? (
-            <img
-              className="event-detail-banner-img"
-              src={event.imageUrl}
-              alt=""
-            />
-          ) : data.club.coverUrl ? (
-            <img
-              className="event-detail-banner-img"
-              src={data.club.coverUrl}
-              alt=""
-            />
+            <>
+              <img
+                className="event-detail-banner-img"
+                src={event.imageUrl}
+                alt=""
+              />
+              <div className="event-detail-banner-shade" />
+            </>
           ) : null}
-          <div className="event-detail-banner-shade" />
           <div className="event-detail-club-logo">
             <ClubLogo club={data.club} size="lg" />
           </div>

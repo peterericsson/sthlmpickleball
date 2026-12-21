@@ -137,7 +137,7 @@ export function ClubHome() {
       {upcoming.length > 0 ? (
         <div className="card-grid">
           {upcoming.map((event) => (
-            <EventCard key={event.id} event={event} club={club} />
+            <EventCard key={event.id} event={event} />
           ))}
         </div>
       ) : (

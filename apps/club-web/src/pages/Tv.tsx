@@ -6,6 +6,7 @@ import {
   type PublicClub,
   type PublicMatch,
   type PublicPlay,
+  type PublicPool,
 } from "../api";
 import { useApp } from "../app-context";
 import {
@@ -26,8 +27,13 @@ import {
 } from "../ui";
 import { useApi } from "../useApi";
 
-type TvViewKey = "matches" | "standings" | "playoff" | "medals";
-type TvView = { key: TvViewKey; label: string };
+type TvViewKind = "pool" | "playoff" | "medals";
+type TvView = {
+  key: string;
+  label: string;
+  kind: TvViewKind;
+  pool?: PublicPool;
+};
 
 export function TvScreen() {
   const { sessionId: routeSessionId } = useParams();
@@ -93,12 +99,10 @@ function TvContent({
   const [index, setIndex] = useState(0);
   const lockedView = useMemo(() => {
     const value = new URLSearchParams(window.location.search).get("view");
-    return value === "matches" ||
-      value === "standings" ||
-      value === "playoff" ||
-      value === "medals"
-      ? (value as TvViewKey)
-      : null;
+    if (!value) return null;
+    // Legacy links from the old separate matches/standings views.
+    if (value === "matches" || value === "standings") return "pool-1";
+    return value;
   }, []);
 
   useEffect(() => {
@@ -107,24 +111,31 @@ function TvContent({
   }, []);
 
   const views = useMemo<TvView[]>(() => {
-    const list: TvView[] = [
-      { key: "matches", label: t("matches") },
-      { key: "standings", label: t("standings") },
-    ];
-    if (play.playoff && play.playoff.stages.length > 0) {
-      list.push({ key: "playoff", label: t("playoffs") });
+    const hasPlayoff = Boolean(
+      play.playoff && play.playoff.stages.length > 0,
+    );
+    if (hasPlayoff) {
+      const list: TvView[] = [
+        { key: "playoff", label: t("playoffs"), kind: "playoff" },
+      ];
+      const medals = play.playoff?.medalists;
+      if (
+        play.playoff &&
+        (play.playoff.allComplete ||
+          medals?.gold ||
+          medals?.silver ||
+          medals?.bronze)
+      ) {
+        list.push({ key: "medals", label: t("medalists"), kind: "medals" });
+      }
+      return list;
     }
-    const medals = play.playoff?.medalists;
-    if (
-      play.playoff &&
-      (play.playoff.allComplete ||
-        medals?.gold ||
-        medals?.silver ||
-        medals?.bronze)
-    ) {
-      list.push({ key: "medals", label: t("medalists") });
-    }
-    return list;
+    return play.pools.map((pool) => ({
+      key: `pool-${pool.id}`,
+      label: pool.name,
+      kind: "pool" as const,
+      pool,
+    }));
   }, [play, t]);
 
   const viewKey = views.map((view) => view.key).join(",");
@@ -141,8 +152,8 @@ function TvContent({
   }, [viewKey, lockedView]);
 
   const activeView = lockedView
-    ? (views.find((view) => view.key === lockedView) ?? views[0]!)
-    : (views[index % views.length] ?? views[0]!);
+    ? (views.find((view) => view.key === lockedView) ?? views[0])
+    : (views[index % views.length] ?? views[0]);
 
   const clock = new Intl.DateTimeFormat(lang === "sv" ? "sv-SE" : "en-GB", {
     hour: "2-digit",
@@ -173,10 +184,11 @@ function TvContent({
       </header>
 
       <main className="tv-stage">
-        {activeView.key === "matches" ? <TvMatches play={play} /> : null}
-        {activeView.key === "standings" ? <TvStandings play={play} /> : null}
-        {activeView.key === "playoff" ? <TvPlayoff play={play} /> : null}
-        {activeView.key === "medals" && play.playoff ? (
+        {activeView?.kind === "pool" && activeView.pool ? (
+          <TvPoolView pool={activeView.pool} />
+        ) : null}
+        {activeView?.kind === "playoff" ? <TvPlayoff play={play} /> : null}
+        {activeView?.kind === "medals" && play.playoff ? (
           <section className="tv-view">
             <div className="tv-view-head">
               <h1>{t("medalists")}</h1>
@@ -189,167 +201,102 @@ function TvContent({
       </main>
 
       <footer className="tv-footer">
-        <div className="tv-dots">
-          {views.map((view) => (
+        {views.length > 1 ? (
+          <div className="tv-dots">
+            {views.map((view) => (
+              <span
+                key={view.key}
+                className={
+                  activeView?.key === view.key ? "tv-dot active" : "tv-dot"
+                }
+              >
+                <i />
+                {view.label}
+              </span>
+            ))}
+          </div>
+        ) : null}
+        {views.length > 1 ? (
+          <div className="tv-progress-track">
             <span
-              key={view.key}
-              className={
-                activeView.key === view.key ? "tv-dot active" : "tv-dot"
-              }
-            >
-              <i />
-              {view.label}
-            </span>
-          ))}
-        </div>
-        <div className="tv-progress-track">
-          <span
-            key={`${activeView.key}-${index}`}
-            className={lockedView ? "tv-progress locked" : "tv-progress"}
-          />
-        </div>
+              key={`${activeView?.key ?? ""}-${index}`}
+              className={lockedView ? "tv-progress locked" : "tv-progress"}
+            />
+          </div>
+        ) : null}
       </footer>
     </div>
   );
 }
 
-type TvMatchEntry = {
-  pool?: string;
-  poolId?: number;
+type TvUpcomingEntry = {
+  round: number;
   match: PublicMatch;
 };
 
-function tvRoundNumbers(play: PublicPlay): number[] {
-  const numbers = new Set<number>();
-  for (const pool of play.pools) {
-    for (const round of pool.rounds) {
-      numbers.add(round.round);
-    }
-  }
-  return [...numbers].sort((a, b) => a - b);
-}
-
-function tvMatchesInRound(play: PublicPlay, roundNumber: number): TvMatchEntry[] {
-  const entries: TvMatchEntry[] = [];
-  for (const pool of play.pools) {
+function tvUpcomingEntries(pool: PublicPool): TvUpcomingEntry[] {
+  const roundNumbers = [...new Set(pool.rounds.map((round) => round.round))].sort(
+    (first, second) => first - second,
+  );
+  const currentRound = roundNumbers.find((roundNumber) => {
     const round = pool.rounds.find((item) => item.round === roundNumber);
-    for (const match of round?.matches ?? []) {
-      entries.push({
-        pool: play.pools.length > 1 ? pool.name : undefined,
-        poolId: pool.id,
-        match,
-      });
-    }
+    return round?.matches.some((match) => match.status !== "complete") ?? false;
+  });
+  if (currentRound == null) {
+    return [];
   }
-  return entries;
+  const nextRound = roundNumbers.find((roundNumber) => roundNumber > currentRound);
+  const includedRounds = new Set(
+    nextRound == null ? [currentRound] : [currentRound, nextRound],
+  );
+  return pool.rounds
+    .filter((round) => includedRounds.has(round.round))
+    .flatMap((round) =>
+      round.matches
+        .filter((match) => match.status !== "complete")
+        .map((match) => ({ round: round.round, match })),
+    )
+    .sort(
+      (first, second) =>
+        first.round - second.round || first.match.court - second.match.court,
+    );
 }
 
-/** First round that still has any incomplete match in any pool. */
-function activeTvRoundNumber(play: PublicPlay): number | null {
-  const numbers = tvRoundNumbers(play);
-  if (numbers.length === 0) {
-    return null;
-  }
-  for (const roundNumber of numbers) {
-    const matches = tvMatchesInRound(play, roundNumber);
-    if (matches.some(({ match }) => match.status !== "complete")) {
-      return roundNumber;
-    }
-  }
-  return numbers[numbers.length - 1] ?? null;
-}
-
-function nextTvRoundNumber(
-  play: PublicPlay,
-  activeRound: number | null,
-): number | null {
-  const numbers = tvRoundNumbers(play);
-  if (activeRound == null) {
-    return numbers[0] ?? null;
-  }
-  return numbers.find((roundNumber) => roundNumber > activeRound) ?? null;
-}
-
-function TvMatches({ play }: { play: PublicPlay }) {
+function TvPoolView({ pool }: { pool: PublicPool }) {
   const { t, lang } = useI18n();
-  const activeRound = activeTvRoundNumber(play);
-  const matches = activeRound == null ? [] : tvMatchesInRound(play, activeRound);
-  const upcomingRound = nextTvRoundNumber(play, activeRound);
-  const upcomingMatches =
-    upcomingRound == null ? [] : tvMatchesInRound(play, upcomingRound);
-  const roundLabel = activeRound == null ? "" : `${t("round")} ${activeRound}`;
-  const denseMatches = matches.length > 2;
-  const poolGroups =
-    play.pools.length > 1
-      ? play.pools
-          .map((pool) => ({
-            pool,
-            matches: matches.filter((entry) => entry.poolId === pool.id),
-          }))
-          .filter((group) => group.matches.length > 0)
-      : null;
-
+  const upcoming = tvUpcomingEntries(pool);
+  const currentRound = upcoming[0]?.round;
+  const firstRound = upcoming[0]?.round;
+  const lastRound = upcoming[upcoming.length - 1]?.round;
+  const roundRange =
+    firstRound == null
+      ? t("noMoreRounds")
+      : lastRound == null || firstRound === lastRound
+        ? `${t("round")} ${firstRound}`
+        : `${t("round")} ${firstRound}–${lastRound}`;
   return (
     <section className="tv-view">
-      <div className="tv-matches-layout">
-        <div className="tv-matches-main">
+      <div className="tv-pool-layout">
+        <div className="tv-pool-column tv-pool-standings-column">
           <div className="tv-view-head">
-            <h1>{t("matches")}</h1>
-            <span>{roundLabel}</span>
+            <h1>{`${pool.name} - ${t("standings")}`}</h1>
           </div>
-          {matches.length > 0 ? (
-            poolGroups ? (
-              <div
-                className={`tv-match-grid tv-pool-grid${denseMatches ? " tv-match-grid-dense" : ""}`}
-                style={{
-                  gridTemplateColumns: `repeat(${poolGroups.length}, minmax(0, 1fr))`,
-                }}
-              >
-                {poolGroups.map((group) => (
-                  <div className="tv-pool-column" key={group.pool.id}>
-                    {group.matches.map(({ pool, poolId, match }) => (
-                      <TvMatchCard
-                        key={`${poolId ?? ""}-${match.matchId}`}
-                        match={match}
-                        pool={pool}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div
-                className={`tv-match-grid${matches.length === 1 ? " tv-match-grid-single" : ""}${denseMatches ? " tv-match-grid-dense" : ""}`}
-              >
-                {matches.map(({ pool, poolId, match }) => (
-                  <TvMatchCard
-                    key={`${poolId ?? ""}-${match.matchId}`}
-                    match={match}
-                    pool={pool}
-                  />
-                ))}
-              </div>
-            )
-          ) : (
-            <p className="empty-note">{t("noMatches")}</p>
-          )}
+          <div className="tv-pool-panel">
+            <StandingsTable rows={pool.standings} compact />
+          </div>
         </div>
 
-        <div className="tv-upcoming-column">
+        <div className="tv-pool-column tv-upcoming-column">
           <div className="tv-view-head tv-upcoming-head">
             <h1>{t("upcomingRound")}</h1>
-            <span>
-              {upcomingRound == null
-                ? t("noMoreRounds")
-                : `${t("round")} ${upcomingRound}`}
-            </span>
+            <span>{roundRange}</span>
           </div>
           <aside
-            className={`tv-upcoming${upcomingMatches.length > 3 ? " tv-upcoming-dense" : ""}`}
+            className={`tv-upcoming${upcoming.length > 3 ? " tv-upcoming-dense" : ""}${upcoming.length > 6 ? " tv-upcoming-compact" : ""}`}
           >
-            {upcomingMatches.length > 0 ? (
+            {upcoming.length > 0 ? (
               <ul className="tv-upcoming-list">
-                {upcomingMatches.map(({ pool, poolId, match }) => {
+                {upcoming.map(({ round, match }) => {
                   const { labelA, labelB } = matchSides(match);
                   const a =
                     match.sideA.length > 0
@@ -366,19 +313,9 @@ function TvMatches({ play }: { play: PublicPlay }) {
                   if (!a || !b) {
                     return null;
                   }
+                  const isCurrentRound = round === currentRound;
                   return (
-                    <li
-                      className="tv-upcoming-item"
-                      key={`${upcomingRound ?? ""}-${poolId ?? ""}-${match.matchId}`}
-                    >
-                      <div className="tv-upcoming-meta">
-                        {pool ? (
-                          <span className="tv-pool-pill">{pool}</span>
-                        ) : null}
-                        <span>
-                          {t("court")} {match.court}
-                        </span>
-                      </div>
+                    <li className="tv-upcoming-item" key={match.matchId}>
                       <div className="tv-upcoming-teams">
                         <span>{a}</span>
                         <span className="tv-upcoming-vs">
@@ -386,11 +323,27 @@ function TvMatches({ play }: { play: PublicPlay }) {
                         </span>
                         <span>{b}</span>
                       </div>
+                      <div className="tv-upcoming-meta">
+                        <span className="tv-upcoming-badge tv-upcoming-round">
+                          {t("round")} {round}
+                        </span>
+                        <span
+                          className={`tv-upcoming-status${isCurrentRound ? " is-open" : ""}`}
+                        >
+                          {isCurrentRound ? t("roundOpen") : t("setup")}
+                        </span>
+                        <span className="tv-upcoming-badge tv-upcoming-court">
+                          {match.courtName?.trim() ||
+                            `${t("court")} ${match.court}`}
+                        </span>
+                      </div>
                     </li>
                   );
                 })}
               </ul>
-            ) : null}
+            ) : (
+              <p className="empty-note">{t("noMoreRounds")}</p>
+            )}
           </aside>
         </div>
       </div>
@@ -398,80 +351,20 @@ function TvMatches({ play }: { play: PublicPlay }) {
   );
 }
 
-function TvMatchCard({
-  match,
-  pool,
-}: {
-  match: PublicMatch;
-  pool?: string;
-}) {
-  const { t, lang } = useI18n();
-  const { labelA, labelB } = matchSides(match);
-  const a =
-    match.sideA.length > 0
-      ? labelA
-      : match.placeholderA
-        ? placeholderText(match.placeholderA, lang)
-        : "";
-  const b =
-    match.sideB.length > 0
-      ? labelB
-      : match.placeholderB
-        ? placeholderText(match.placeholderB, lang)
-        : "";
-  const winner = match.winnerSide;
-  const complete = match.status === "complete";
-  if (!a || !b) {
-    return null;
+function tvBracketMark(match: PublicMatch, lang: "sv" | "en"): string | undefined {
+  if (match.isBronze || match.stage === "bronze") {
+    return lang === "sv" ? "Brons" : "Bronze";
   }
-  return (
-    <article className={`tv-match-card tv-match-${match.status}`}>
-      <header>
-        {pool ? <span className="tv-pool-pill">{pool}</span> : null}
-        <span>
-          {t("court")} {match.court}
-        </span>
-        {match.label ? (
-          <span>{localizeBracketLabel(match, lang)}</span>
-        ) : null}
-        <span className={`tv-match-status tv-match-status-${match.status}`}>
-          {match.status === "complete"
-            ? t("roundComplete")
-            : match.status === "open"
-              ? t("matchOpen")
-              : t("matchPending")}
-        </span>
-      </header>
-      <div className={`tv-match-side${winner === "A" ? " winner" : complete ? " loser" : ""}`}>
-        <span>{a}</span>
-        <strong>{match.scoreA ?? "–"}</strong>
-      </div>
-      <div className={`tv-match-side${winner === "B" ? " winner" : complete ? " loser" : ""}`}>
-        <span>{b}</span>
-        <strong>{match.scoreB ?? "–"}</strong>
-      </div>
-    </article>
-  );
-}
-
-function TvStandings({ play }: { play: PublicPlay }) {
-  const { t } = useI18n();
-  return (
-    <section className="tv-view">
-      <div className="tv-view-head">
-        <h1>{t("standings")}</h1>
-        <span>{t("poolPlay")}</span>
-      </div>
-      <div className={play.pools.length > 1 ? "tv-standings-grid" : "tv-standings-single"}>
-        {play.pools.map((pool) => (
-          <div className="tv-standings-pool" key={pool.id}>
-            <h2>{pool.name}</h2>
-            <StandingsTable rows={pool.standings} compact />
-          </div>
-        ))}
-      </div>
-    </section>
-  );
+  if (match.stage === "final") {
+    return lang === "sv" ? "Guld" : "Gold";
+  }
+  if (match.stage === "semifinal") {
+    return lang === "sv" ? "Semifinal" : "Semifinal";
+  }
+  if (match.stage === "quarterfinal") {
+    return lang === "sv" ? "Kvartsfinal" : "Quarterfinal";
+  }
+  return localizeBracketLabel(match, lang);
 }
 
 function TvPlayoff({ play }: { play: PublicPlay }) {
@@ -494,21 +387,39 @@ function TvPlayoff({ play }: { play: PublicPlay }) {
         <span>{playoff.stages.map((stage) => t(stage.titleKey)).join(" · ")}</span>
       </div>
       <div className="tv-bracket">
-        {playoff.stages.map((stage) => (
-          <div className="tv-bracket-column" key={stage.key}>
-            <h2>{t(stage.titleKey)}</h2>
-            <div className="tv-bracket-matches">
-              {stage.matches.map((match) => (
-                <MatchCard
-                  key={match.matchId}
-                  match={match}
-                  compact
-                  label={localizeBracketLabel(match, lang)}
-                />
-              ))}
+        {playoff.stages.map((stage, stageIndex) => {
+          const isFinalStage = stageIndex === playoff.stages.length - 1;
+          return (
+            <div
+              className={`tv-bracket-column${isFinalStage ? " tv-bracket-column-final" : ""}`}
+              key={stage.key}
+            >
+              <h2>{t(stage.titleKey)}</h2>
+              <div
+                className={`tv-bracket-matches${isFinalStage ? " tv-bracket-matches-final" : ""}`}
+              >
+                {stage.matches.map((match) => {
+                  const isBronze = match.isBronze || match.stage === "bronze";
+                  return (
+                    <MatchCard
+                      key={match.matchId}
+                      match={match}
+                      compact
+                      label={tvBracketMark(match, lang)}
+                      className={
+                        isFinalStage
+                          ? isBronze
+                            ? "tv-bracket-bronze"
+                            : "tv-bracket-final"
+                          : undefined
+                      }
+                    />
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

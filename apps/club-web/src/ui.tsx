@@ -239,6 +239,7 @@ const FORMAT_KIND: Record<
   { kind: "rotating" | "americano" | "mexicano" | "doubles" | "singles"; color: string }
 > = {
   round_robin_rotating: { kind: "rotating", color: "#3D6B9A" },
+  balanced_social: { kind: "rotating", color: "#3D6B9A" },
   fixed_partner_round_robin: { kind: "doubles", color: "#2F7D5B" },
   singles_round_robin: { kind: "singles", color: "#8A5A9E" },
   americano: { kind: "americano", color: "#C4622D" },
@@ -308,10 +309,12 @@ export function MatchCard({
   match,
   compact = false,
   label,
+  className,
 }: {
   match: PublicMatch;
   compact?: boolean;
   label?: string;
+  className?: string;
 }) {
   const { t, lang } = useI18n();
   const { labelA, labelB } = matchSides(match);
@@ -321,12 +324,22 @@ export function MatchCard({
     match.sideB.length > 0 ? labelB : sideText([], match.placeholderB, lang);
   const winner = match.winnerSide;
   const complete = match.status === "complete";
+  const games = match.games ?? [];
+  const scoreColumns = Math.max(1, games.length);
+  const scoreClass =
+    scoreColumns === 2
+      ? " match-card-cols-2"
+      : scoreColumns >= 3
+        ? " match-card-cols-3"
+        : "";
+  const scoresA = games.length > 0 ? games.map((game) => game.scoreA) : [match.scoreA];
+  const scoresB = games.length > 0 ? games.map((game) => game.scoreB) : [match.scoreB];
+  const courtLabel =
+    match.courtName?.trim() || `${t("court")} ${match.court}`;
   return (
-    <article className={`match-card${compact ? " match-card-compact" : ""} match-card-${match.status}`}>
+    <article className={`match-card${compact ? " match-card-compact" : ""} match-card-${match.status}${scoreClass}${className ? ` ${className}` : ""}`}>
       <header className="match-card-head">
-        <span className="court-pill">
-          {t("court")} {match.court}
-        </span>
+        <span className="court-pill">{courtLabel}</span>
         {label || match.label ? (
           <span className="match-label">{label ?? match.label}</span>
         ) : null}
@@ -335,26 +348,27 @@ export function MatchCard({
       <div className="match-sides">
         <div className={`match-side${winner === "A" ? " winner" : complete ? " loser" : ""}`}>
           <span className="side-name">{a}</span>
-          <span className={`side-score${match.scoreA == null ? " empty" : ""}`}>
-            {match.scoreA ?? "–"}
-          </span>
+          {scoresA.map((score, index) => (
+            <span
+              key={index}
+              className={`side-score${score == null ? " empty" : ""}`}
+            >
+              {score ?? "–"}
+            </span>
+          ))}
         </div>
         <div className={`match-side${winner === "B" ? " winner" : complete ? " loser" : ""}`}>
           <span className="side-name">{b}</span>
-          <span className={`side-score${match.scoreB == null ? " empty" : ""}`}>
-            {match.scoreB ?? "–"}
-          </span>
-        </div>
-      </div>
-      {match.games && match.games.length > 1 ? (
-        <footer className="match-games">
-          {match.games.map((game, index) => (
-            <span key={index}>
-              {game.scoreA}–{game.scoreB}
+          {scoresB.map((score, index) => (
+            <span
+              key={index}
+              className={`side-score${score == null ? " empty" : ""}`}
+            >
+              {score ?? "–"}
             </span>
           ))}
-        </footer>
-      ) : null}
+        </div>
+      </div>
     </article>
   );
 }

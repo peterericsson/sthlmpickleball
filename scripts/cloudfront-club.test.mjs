@@ -16,44 +16,64 @@ function route(uri) {
 }
 
 describe("club cloudfront function", () => {
-  it("serves the standalone club page and leaves its files alone", () => {
-    for (const uri of ["/sthlm-pickleball-club", "/sthlm-pickleball-club/"]) {
+  it("serves the archived static club page under /legacy and leaves its files alone", () => {
+    for (const uri of [
+      "/sthlm-pickleball-club/legacy",
+      "/sthlm-pickleball-club/legacy/",
+      "/sthlm-pickleball-club/legacy/events/2026-12-20",
+    ]) {
       const result = route(uri);
-      expect(result.uri).toBe("/sthlm-pickleball-club/index.html");
+      expect(result.uri).toBe("/sthlm-pickleball-club/legacy/index.html");
       expect(result.statusCode).toBeUndefined();
       expect(result.headers["x-sthlm-seed"]).toBeUndefined();
       expect(result.headers["x-sthlm-hidden"]).toBeUndefined();
       expect(result.headers["x-robots-tag"]).toBeUndefined();
     }
-    expect(route("/sthlm-pickleball-club/fonts/courier-prime-latin-400-normal.woff2").uri).toBe(
-      "/sthlm-pickleball-club/fonts/courier-prime-latin-400-normal.woff2",
+    expect(route("/sthlm-pickleball-club/legacy/fonts/courier-prime-latin-400-normal.woff2").uri).toBe(
+      "/sthlm-pickleball-club/legacy/fonts/courier-prime-latin-400-normal.woff2",
     );
   });
 
-  it("serves the club-web SPA under /sthlm-pickleball-club/app", () => {
+  it("serves the club-web SPA at /sthlm-pickleball-club", () => {
+    for (const uri of ["/sthlm-pickleball-club", "/sthlm-pickleball-club/"]) {
+      const result = route(uri);
+      expect(result.uri).toBe("/sthlm-pickleball-club/index.html");
+      expect(result.statusCode).toBeUndefined();
+    }
+    expect(route("/sthlm-pickleball-club/events/abc").uri).toBe(
+      "/sthlm-pickleball-club/index.html",
+    );
+    expect(route("/sthlm-pickleball-club/assets/index.js").uri).toBe(
+      "/sthlm-pickleball-club/assets/index.js",
+    );
+  });
+
+  it("redirects old /app links to the new club root", () => {
     const bare = route("/sthlm-pickleball-club/app");
     expect(bare.statusCode).toBe(301);
-    expect(bare.headers.location.value).toBe("/sthlm-pickleball-club/app/");
-    expect(route("/sthlm-pickleball-club/app/").uri).toBe(
-      "/sthlm-pickleball-club/app/index.html",
-    );
-    expect(route("/sthlm-pickleball-club/app/events/abc").uri).toBe(
-      "/sthlm-pickleball-club/app/index.html",
-    );
-    expect(route("/sthlm-pickleball-club/app/assets/index.js").uri).toBe(
-      "/sthlm-pickleball-club/app/assets/index.js",
+    expect(bare.headers.location.value).toBe("/sthlm-pickleball-club/");
+    const slash = route("/sthlm-pickleball-club/app/");
+    expect(slash.statusCode).toBe(301);
+    expect(slash.headers.location.value).toBe("/sthlm-pickleball-club/");
+    const nested = route("/sthlm-pickleball-club/app/events/abc");
+    expect(nested.statusCode).toBe(301);
+    expect(nested.headers.location.value).toBe(
+      "/sthlm-pickleball-club/events/abc",
     );
   });
 
   it("keeps the ranking routes and the two deploy scripts apart", () => {
     expect(routes).toContain('"/sthlm-pickleball-club"');
-    expect(deployClub).toContain('s3://${bucket}/sthlm-pickleball-club/');
+    expect(deployClub).toContain('s3://${bucket}/sthlm-pickleball-club/legacy/');
+    expect(deployClub).toContain('apps/club/.');
     expect(deployClub).not.toContain("events.json");
     expect(deployClub).not.toContain('s3://${bucket}/sthlm/');
     expect(deployWeb).toContain('s3://${bucket}/sthlm/');
     expect(deployWeb).not.toContain('s3://${bucket}/sthlm-pickleball-club/');
     expect(deployWeb).toContain("Club cache behavior is missing");
-    expect(deployClubWeb).toContain('s3://${bucket}/sthlm-pickleball-club/app/');
+    expect(deployClubWeb).toContain('s3://${bucket}/sthlm-pickleball-club/');
+    expect(deployClubWeb).not.toContain('s3://${bucket}/sthlm-pickleball-club/app/');
+    expect(deployClubWeb).toContain('--exclude "legacy/*"');
     expect(deployClubWeb).not.toContain('s3://${bucket}/sthlm-pickleball-club/index.html');
     const page = readFileSync(new URL("../apps/club/app.js", import.meta.url), "utf8");
     const html = readFileSync(new URL("../apps/club/index.html", import.meta.url), "utf8");
@@ -87,6 +107,21 @@ describe("club cloudfront function", () => {
     for (const name of ["icon-192.png", "icon-512.png", "icon-maskable-512.png"]) {
       expect(deployClub).toContain(name);
     }
+  });
+
+  it("ships the new club-web manifest at the club root", () => {
+    const manifest = JSON.parse(
+      readFileSync(new URL("../apps/club-web/public/manifest.webmanifest", import.meta.url), "utf8"),
+    );
+    expect(manifest.start_url).toBe("/sthlm-pickleball-club/");
+    expect(manifest.scope).toBe("/sthlm-pickleball-club/");
+    expect(manifest.icons.map((icon) => icon.src)).toEqual(
+      expect.arrayContaining([
+        "/sthlm-pickleball-club/icon-192.png",
+        "/sthlm-pickleball-club/icon-512.png",
+        "/sthlm-pickleball-club/icon-maskable-512.png",
+      ]),
+    );
   });
 
   it("uploads the tournament posters the page references", () => {

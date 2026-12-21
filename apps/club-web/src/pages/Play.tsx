@@ -61,10 +61,7 @@ function PlayContent({ play }: { play: PublicPlay }) {
   const { t, lang } = useI18n();
   const { withKey, tvPath } = useApp();
   const [primaryTab, setPrimaryTab] = useState<"pools" | "playoffs">("pools");
-  const showPlayoffTab =
-    play.playoff != null ||
-    play.formatId === "fixed_partner_round_robin" ||
-    play.formatId === "singles_round_robin";
+  const showPlayoffTab = play.formatId !== "single_elimination";
   const showTabRow =
     showPlayoffTab || (primaryTab === "pools" && play.pools.length > 1);
   const [poolId, setPoolId] = useState<number>(play.pools[0]?.id ?? 1);
@@ -212,20 +209,22 @@ function PlayContent({ play }: { play: PublicPlay }) {
         <div className="play-main">
           {primaryTab === "pools" ? (
             <>
-              <section className="panel">
-                <div className="panel-head">
-                  <h2>
-                    {t("standings")}
-                    {activePool && play.pools.length > 1 ? ` · ${activePool.name}` : ""}
-                  </h2>
-                  <small>{t("poolPlay")}</small>
-                </div>
-                {activePool ? (
-                  <StandingsTable rows={activePool.standings} />
-                ) : (
-                  <p className="empty-note">{t("noStandings")}</p>
-                )}
-              </section>
+              {play.status !== "setup" ? (
+                <section className="panel">
+                  <div className="panel-head">
+                    <h2>
+                      {t("standings")}
+                      {activePool && play.pools.length > 1 ? ` · ${activePool.name}` : ""}
+                    </h2>
+                    <small>{t("poolPlay")}</small>
+                  </div>
+                  {activePool ? (
+                    <StandingsTable rows={activePool.standings} />
+                  ) : (
+                    <p className="empty-note">{t("noStandings")}</p>
+                  )}
+                </section>
+              ) : null}
 
               <section className="panel">
                 <div className="panel-head">

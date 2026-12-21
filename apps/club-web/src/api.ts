@@ -86,6 +86,7 @@ export type PublicMatch = {
   matchId: string;
   round: number;
   court: number;
+  courtName?: string;
   pool?: number;
   status: "pending" | "open" | "complete";
   stage?: string;

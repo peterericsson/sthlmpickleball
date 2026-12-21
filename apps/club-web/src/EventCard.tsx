@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import type { PublicClub, PublicEventSummary } from "./api";
+import type { PublicEventSummary } from "./api";
 import { useApp } from "./app-context";
 import { formatEventTime, formatShortDate } from "./format";
 import { useI18n } from "./i18n";
-import { ClubLogo, FormatIcon, PlayStatusPill } from "./ui";
+import { FormatIcon, PlayStatusPill } from "./ui";
 
 type EventLabeler = (key: "tournament" | "eventKindLeague" | "eventKindSocial" | "eventKindClubNight" | "singlesLabel" | "doublesLabel") => string;
 
@@ -47,34 +47,48 @@ export function EventStatusBadge({ event }: { event: PublicEventSummary }) {
   if (!Number.isNaN(end) && end < Date.now()) {
     return <span className="status-pill status-finished">{t("past")}</span>;
   }
-  return <span className="status-pill status-setup">{t("upcoming")}</span>;
+  return <span className="status-pill status-upcoming">{t("upcoming")}</span>;
 }
 
 export function EventCard({
   event,
-  club,
 }: {
   event: PublicEventSummary;
-  club?: PublicClub | null;
 }) {
   const { t, lang } = useI18n();
   const { withKey, eventPath, playPath } = useApp();
-  const mediaUrl = event.imageUrl?.trim() || club?.coverUrl?.trim() || "";
+  const mediaUrl = event.imageUrl?.trim() || "";
   const showEntries =
     event.entriesCount != null &&
     (event.eventType === "tournament" ||
       event.eventType === "league" ||
       event.entriesCount > 0);
+  const facts = [
+    showEntries
+      ? `${event.entriesCount} ${
+          event.entryMode === "teams"
+            ? t("teams").toLowerCase()
+            : t("players").toLowerCase()
+        }`
+      : null,
+    event.courts
+      ? `${event.courts} ${lang === "sv" ? "banor" : "courts"}`
+      : null,
+    event.maxPlayers
+      ? `${event.maxPlayers} ${lang === "sv" ? "platser" : "spots"}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <article className="event-card">
       <div className="event-card-media">
         {mediaUrl ? (
-          <img className="event-card-media-img" src={mediaUrl} alt="" />
+          <>
+            <img className="event-card-media-img" src={mediaUrl} alt="" />
+            <div className="event-card-media-shade" />
+          </>
         ) : null}
-        <div className="event-card-media-shade" />
-        <div className="event-card-club-logo">
-          <ClubLogo club={club} size="sm" />
-        </div>
       </div>
       <div className="event-card-top">
         <span className="event-date">
@@ -90,46 +104,29 @@ export function EventCard({
       <h3>
         <Link to={withKey(eventPath(event.id))}>{event.title}</Link>
       </h3>
-      {event.description ? (
-        <p className="event-description">{event.description}</p>
-      ) : null}
       <div className="event-meta">
-        <span>{event.place}</span>
-        {showEntries ? (
-          <span>
-            {event.entriesCount}{" "}
-            {event.entryMode === "teams"
-              ? t("teams").toLowerCase()
-              : t("players").toLowerCase()}
-          </span>
-        ) : null}
-        {event.courts ? <span>{event.courts} {lang === "sv" ? "banor" : "courts"}</span> : null}
-        {event.maxPlayers ? (
-          <span>{event.maxPlayers} {lang === "sv" ? "platser" : "spots"}</span>
-        ) : null}
+        <span className="event-meta-place">{event.place}</span>
+        <span className="event-meta-facts">{facts || "\u00A0"}</span>
       </div>
       <div className="event-play-row">
-        {event.play ? (
-          <>
-            <span className="event-play-link">
+        <span className="event-play-link">
+          {event.play ? (
+            <>
               <FormatIcon formatId={event.play.formatId} />
               {event.play.formatLabel}
-            </span>
-            <Link
-              to={withKey(playPath(event.play.sessionId))}
-              className="btn btn-primary btn-sm"
-            >
-              {t("viewPlay")}
-            </Link>
-          </>
-        ) : (
-          <Link
-            to={withKey(eventPath(event.id))}
-            className="text-link"
-          >
-            {t("viewEvent")} →
-          </Link>
-        )}
+            </>
+          ) : null}
+        </span>
+        <Link
+          to={withKey(
+            event.play
+              ? playPath(event.play.sessionId)
+              : eventPath(event.id),
+          )}
+          className="text-link"
+        >
+          {event.play ? t("viewPlay") : t("viewEvent")} →
+        </Link>
       </div>
     </article>
   );
