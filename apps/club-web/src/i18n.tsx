@@ -122,6 +122,31 @@ const STRINGS: Record<string, { sv: string; en: string }> = {
   tvPaused: { sv: "TV-läge pausat", en: "TV mode paused" },
   retry: { sv: "Försök igen", en: "Retry" },
   notFound: { sv: "Sidan hittades inte", en: "Page not found" },
+  installTitle: { sv: "Lägg till på hemskärmen", en: "Add to Home Screen" },
+  installBody: {
+    sv: "Snabb åtkomst till event och resultat direkt från hemskärmen.",
+    en: "Quick access to events and results right from your home screen.",
+  },
+  installAdd: { sv: "Lägg till", en: "Add" },
+  installHow: { sv: "Visa hur", en: "Show me how" },
+  installSheetLead: {
+    sv: "Så lägger du till STHLM Pickleball på hemskärmen:",
+    en: "Here’s how to add STHLM Pickleball to your home screen:",
+  },
+  installIosBrowserNote: {
+    sv: "Öppna sidan i Safari om du inte ser Dela-knappen.",
+    en: "If you don’t see the Share button, open this page in Safari.",
+  },
+  installIosStep1: { sv: "Tryck på Dela-knappen.", en: "Tap the Share button." },
+  installIosStep2: {
+    sv: "Välj ”Lägg till på hemskärmen”.",
+    en: "Choose “Add to Home Screen”.",
+  },
+  installIosStep3: { sv: "Tryck på ”Lägg till”.", en: "Tap “Add”." },
+  installAndroidMenu: {
+    sv: "Öppna meny (⋮) och välj ”Lägg till på hemskärmen” eller ”Installera app”.",
+    en: "Open the menu (⋮) and choose “Add to Home screen” or “Install app”.",
+  },
 };
 
 type I18nValue = {

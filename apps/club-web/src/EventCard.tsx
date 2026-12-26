@@ -81,7 +81,14 @@ export function EventCard({
     .filter(Boolean)
     .join(" · ");
   return (
-    <article className="event-card">
+    <Link
+      to={withKey(
+        event.play
+          ? playPath(event.play.sessionId)
+          : eventPath(event.id),
+      )}
+      className="event-card"
+    >
       <div className="event-card-media">
         {mediaUrl ? (
           <>
@@ -101,9 +108,7 @@ export function EventCard({
           <EventStatusBadge event={event} />
         </span>
       </div>
-      <h3>
-        <Link to={withKey(eventPath(event.id))}>{event.title}</Link>
-      </h3>
+      <h3>{event.title}</h3>
       <div className="event-meta">
         <span className="event-meta-place">{event.place}</span>
         <span className="event-meta-facts">{facts || "\u00A0"}</span>
@@ -117,17 +122,10 @@ export function EventCard({
             </>
           ) : null}
         </span>
-        <Link
-          to={withKey(
-            event.play
-              ? playPath(event.play.sessionId)
-              : eventPath(event.id),
-          )}
-          className="text-link"
-        >
+        <span className="text-link">
           {event.play ? t("viewPlay") : t("viewEvent")} →
-        </Link>
+        </span>
       </div>
-    </article>
+    </Link>
   );
 }

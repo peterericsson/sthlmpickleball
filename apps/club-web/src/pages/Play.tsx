@@ -7,6 +7,7 @@ import {
   formatUpdated,
   isTeamFormat,
   localizeBracketLabel,
+  shortStandingName,
 } from "../format";
 import { useI18n } from "../i18n";
 import {
@@ -60,10 +61,8 @@ export function PlayPage() {
 function PlayContent({ play }: { play: PublicPlay }) {
   const { t, lang } = useI18n();
   const { withKey, tvPath } = useApp();
-  const [primaryTab, setPrimaryTab] = useState<"pools" | "playoffs">("pools");
-  const showPlayoffTab = play.formatId !== "single_elimination";
-  const showTabRow =
-    showPlayoffTab || (primaryTab === "pools" && play.pools.length > 1);
+  type PlayTab = "players" | "play" | "standings" | "playoff";
+  const [tab, setTab] = useState<PlayTab>("players");
   const [poolId, setPoolId] = useState<number>(play.pools[0]?.id ?? 1);
   const [selectedRound, setSelectedRound] = useState<number | null>(null);
 
@@ -80,50 +79,27 @@ function PlayContent({ play }: { play: PublicPlay }) {
   const activeRoundData =
     activePool?.rounds.find((round) => round.round === activeRound) ?? null;
 
+  const isTeamPlay = isTeamFormat(play.formatId);
+  const activePoolNames = activePool
+    ? new Set(activePool.standings.map((row) => row.name))
+    : null;
+  const poolTeams = activePoolNames
+    ? play.teams.filter((team) => activePoolNames.has(team.name))
+    : play.teams;
+  const poolLabel =
+    activePool && play.pools.length > 1 ? ` · ${activePool.name}` : "";
+  const mainTabs: { key: PlayTab; label: string }[] = [
+    { key: "players", label: isTeamPlay ? t("teams") : t("players") },
+    { key: "play", label: t("poolPlay") },
+    { key: "standings", label: t("standings") },
+    { key: "playoff", label: t("playoffs") },
+  ];
+  const showPoolSlider = play.pools.length > 1 && tab !== "playoff";
+
   function choosePool(id: number) {
     setPoolId(id);
     setSelectedRound(null);
   }
-
-  const isTeamPlay = isTeamFormat(play.formatId);
-  const rosterPanel = (
-    <section className="panel play-roster-panel">
-      <div className="panel-head">
-        <h2>{isTeamPlay ? t("teams") : t("players")}</h2>
-        <small>{play.teams.length}</small>
-      </div>
-      <div className="roster-list">
-        {play.teams.map((team, index) => (
-          <div className="roster-row" key={team.id}>
-            <span className="roster-index">{index + 1}</span>
-            <span className="roster-name">{team.name}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-
-  const infoPanel = (
-    <section className="panel play-info-panel">
-      <div className="panel-head">
-        <h2>{t("format")}</h2>
-        <PlayStatusPill status={play.status} />
-      </div>
-      <div className="event-meta" style={{ flexDirection: "column", gap: 8 }}>
-        <span>{play.formatLabel}</span>
-        <span>
-          {play.entrantCount}{" "}
-          {isTeamPlay
-            ? lang === "sv"
-              ? "lag"
-              : "teams"
-            : lang === "sv"
-              ? "spelare"
-              : "players"}
-        </span>
-      </div>
-    </section>
-  );
 
   return (
     <>
@@ -150,10 +126,10 @@ function PlayContent({ play }: { play: PublicPlay }) {
               </div>
             </div>
           </div>
-          <div className="btn-row">
+          <div className="btn-row tv-mode-only">
             <Link
               to={withKey(tvPath(play.sessionId))}
-              className="btn btn-secondary"
+              className="btn btn-secondary tv-mode-link"
             >
               {t("viewTv")}
             </Link>
@@ -161,111 +137,121 @@ function PlayContent({ play }: { play: PublicPlay }) {
         </div>
       </section>
 
-      {showTabRow ? (
-        <div className="tab-row">
-          {showPlayoffTab ? (
-            <div className="tabs" role="tablist" aria-label={t("playName")}>
+      <div className="tab-row">
+        <div className="tabs" role="tablist" aria-label={t("playName")}>
+          {mainTabs.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              role="tab"
+              aria-selected={tab === item.key}
+              className={tab === item.key ? "tab active" : "tab"}
+              onClick={() => setTab(item.key)}
+            >
+              {item.label}
+              {item.key === "playoff" && play.playoff?.allComplete ? " · 🏆" : ""}
+            </button>
+          ))}
+        </div>
+        {showPoolSlider ? (
+          <div className="tabs" role="tablist" aria-label={t("pool")}>
+            {play.pools.map((pool) => (
               <button
+                key={pool.id}
                 type="button"
                 role="tab"
-                aria-selected={primaryTab === "pools"}
-                className={primaryTab === "pools" ? "tab active" : "tab"}
-                onClick={() => setPrimaryTab("pools")}
+                aria-selected={activePool?.id === pool.id}
+                className={activePool?.id === pool.id ? "tab active" : "tab"}
+                onClick={() => choosePool(pool.id)}
               >
+                {pool.name}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="play-content">
+        {tab === "players" ? (
+          <section className="panel">
+            <div className="panel-head">
+              <h2>
+                {isTeamPlay ? t("teams") : t("players")}
+                {poolLabel}
+              </h2>
+              <small>{poolTeams.length}</small>
+            </div>
+            {poolTeams.length > 0 ? (
+              <div className="roster-list">
+                {poolTeams.map((team, index) => (
+                  <div className="roster-row" key={team.id}>
+                    <span className="roster-index">{index + 1}</span>
+                    <span className="roster-name">
+                      {shortStandingName(team.name)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="empty-note">{t("noParticipants")}</p>
+            )}
+          </section>
+        ) : null}
+
+        {tab === "play" ? (
+          <section className="panel">
+            <div className="panel-head">
+              <h2>
                 {t("poolPlay")}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={primaryTab === "playoffs"}
-                className={primaryTab === "playoffs" ? "tab active" : "tab"}
-                onClick={() => setPrimaryTab("playoffs")}
-              >
-                {t("playoffs")}
-                {play.playoff?.allComplete ? " · 🏆" : ""}
-              </button>
-            </div>
-          ) : null}
-          {primaryTab === "pools" && play.pools.length > 1 ? (
-            <div className="subtabs" role="tablist" aria-label={t("pool")}>
-              {play.pools.map((pool) => (
-                <button
-                  key={pool.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activePool?.id === pool.id}
-                  className={activePool?.id === pool.id ? "subtab active" : "subtab"}
-                  onClick={() => choosePool(pool.id)}
-                >
-                  {pool.name}
-                </button>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      ) : null}
-
-      <div className={showTabRow ? "play-layout" : "play-layout play-layout-top"}>
-        <div className="play-main">
-          {primaryTab === "pools" ? (
-            <>
-              {play.status !== "setup" ? (
-                <section className="panel">
-                  <div className="panel-head">
-                    <h2>
-                      {t("standings")}
-                      {activePool && play.pools.length > 1 ? ` · ${activePool.name}` : ""}
-                    </h2>
-                    <small>{t("poolPlay")}</small>
-                  </div>
-                  {activePool ? (
-                    <StandingsTable rows={activePool.standings} />
-                  ) : (
-                    <p className="empty-note">{t("noStandings")}</p>
-                  )}
-                </section>
-              ) : null}
-
-              <section className="panel">
-                <div className="panel-head">
-                  <h2>{t("matches")}</h2>
-                  {activePool ? (
-                    <div className="subtabs" role="tablist" aria-label={t("round")}>
-                      {activePool.rounds.map((round) => (
-                        <button
-                          key={round.round}
-                          type="button"
-                          role="tab"
-                          aria-selected={activeRound === round.round}
-                          className={activeRound === round.round ? "subtab active" : "subtab"}
-                          onClick={() => setSelectedRound(round.round)}
-                        >
-                          R-{round.round}
-                        </button>
-                      ))}
-                    </div>
-                  ) : null}
+                {poolLabel}
+              </h2>
+              {activePool ? (
+                <div className="tabs" role="tablist" aria-label={t("round")}>
+                  {activePool.rounds.map((round) => (
+                    <button
+                      key={round.round}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeRound === round.round}
+                      className={activeRound === round.round ? "tab active" : "tab"}
+                      onClick={() => setSelectedRound(round.round)}
+                    >
+                      R-{round.round}
+                    </button>
+                  ))}
                 </div>
-                {activeRoundData && activeRoundData.matches.length > 0 ? (
-                  <div className="match-grid">
-                    {activeRoundData.matches.map((match) => (
-                      <MatchCard key={match.matchId} match={match} />
-                    ))}
-                  </div>
-                ) : (
-                  <p className="empty-note">{t("noMatches")}</p>
-                )}
-              </section>
-            </>
-          ) : (
-            <PlayoffPanel playoff={play.playoff} />
-          )}
-        </div>
+              ) : null}
+            </div>
+            {activeRoundData && activeRoundData.matches.length > 0 ? (
+              <div className="match-grid">
+                {activeRoundData.matches.map((match) => (
+                  <MatchCard key={match.matchId} match={match} />
+                ))}
+              </div>
+            ) : (
+              <p className="empty-note">{t("noMatches")}</p>
+            )}
+          </section>
+        ) : null}
 
-        <aside className="side-stack">
-          {rosterPanel}
-          {infoPanel}
-        </aside>
+        {tab === "standings" ? (
+          <section className="panel">
+            <div className="panel-head">
+              <h2>
+                {t("standings")}
+                {poolLabel}
+              </h2>
+              <small>{t("poolPlay")}</small>
+            </div>
+            {activePool ? (
+              <StandingsTable rows={activePool.standings} />
+            ) : (
+              <p className="empty-note">{t("noStandings")}</p>
+            )}
+          </section>
+        ) : null}
+
+        {tab === "playoff" ? <PlayoffPanel playoff={play.playoff} /> : null}
       </div>
 
       {play.updatedAt ? (

@@ -116,7 +116,7 @@ export function ClubHome() {
               </Link>
               <Link
                 to={withKey(tvPath(liveEvent.play.sessionId))}
-                className="btn btn-secondary"
+                className="btn btn-secondary tv-mode-link"
               >
                 {t("viewTv")}
               </Link>
@@ -128,7 +128,7 @@ export function ClubHome() {
       <div className="section-head">
         <div>
           <span className="eyebrow">{t("events")}</span>
-          <h2>{t("upcomingEvents")}</h2>
+          <h2>{t("upcoming")}</h2>
         </div>
         <Link to={withKey(eventsPath)} className="text-link">
           {t("allEvents")} →

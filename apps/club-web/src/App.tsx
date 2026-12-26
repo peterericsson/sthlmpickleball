@@ -11,6 +11,7 @@ import {
   type AppContextValue,
 } from "./app-context";
 import { I18nProvider, useI18n } from "./i18n";
+import { InstallPrompt } from "./InstallPrompt";
 import { AboutPage } from "./pages/About";
 import { ClubHome } from "./pages/ClubHome";
 import { EventDetailPage } from "./pages/EventDetail";
@@ -102,6 +103,7 @@ function AppProviders() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <InstallPrompt />
     </AppContextProvider>
   );
 }

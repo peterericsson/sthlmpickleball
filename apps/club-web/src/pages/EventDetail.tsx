@@ -185,7 +185,7 @@ export function EventDetailPage() {
               </Link>
               <Link
                 to={withKey(tvPath(play.sessionId))}
-                className="btn btn-secondary"
+                className="btn btn-secondary tv-mode-link"
               >
                 {t("viewTv")}
               </Link>

@@ -74,7 +74,7 @@ export function EventsPage() {
       <div className="page-hero">
         <span className="eyebrow">STHLM Pickleball Club</span>
         <h1>{t("events")}</h1>
-        <p className="muted">{t("upcomingEvents")}</p>
+        <p className="muted">{t("upcoming")}</p>
       </div>
       <div className="tab-row">
         <div className="tabs" role="tablist" aria-label={t("events")}>
@@ -99,7 +99,7 @@ export function EventsPage() {
           {grouped.upcoming.length > 0 ? (
             <>
               <div className="section-head">
-                <h2>{t("upcomingEvents")}</h2>
+                <h2>{t("upcoming")}</h2>
                 <span className="muted">{grouped.upcoming.length}</span>
               </div>
               <div className="card-grid">
