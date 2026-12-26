@@ -6,7 +6,7 @@ import { ABOUT_COPY, BOARD_MEMBERS } from "./aboutContent";
 
 export function AboutPage() {
   const { lang, t } = useI18n();
-  const { withKey, homePath, privacyPath } = useApp();
+  const { withKey, homePath, privacyPath, documentsPath } = useApp();
   const copy = ABOUT_COPY[lang];
   const statutesUrl = `${import.meta.env.BASE_URL}dokument/stadgar-sthlm-pickleball-club.pdf`;
 
@@ -76,6 +76,11 @@ export function AboutPage() {
             </a>
           </p>
           <p className="info-note">{copy.statutesNote}</p>
+          <p>
+            <Link to={withKey(documentsPath)} className="text-link">
+              {t("documents")} →
+            </Link>
+          </p>
         </section>
         <section className="panel info-panel">
           <h2>{copy.membershipTitle}</h2>

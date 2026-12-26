@@ -14,6 +14,7 @@ import { I18nProvider, useI18n } from "./i18n";
 import { InstallPrompt } from "./InstallPrompt";
 import { AboutPage } from "./pages/About";
 import { ClubHome } from "./pages/ClubHome";
+import { DocumentsPage } from "./pages/Documents";
 import { EventDetailPage } from "./pages/EventDetail";
 import { EventsPage } from "./pages/Events";
 import { LeagueDetailPage } from "./pages/LeagueDetail";
@@ -84,6 +85,7 @@ function AppProviders() {
         sessionId ? `/tv/${encodeURIComponent(sessionId)}` : "/tv",
       aboutPath: "/about",
       privacyPath: "/privacy",
+      documentsPath: "/documents",
     }),
     [token, withKey],
   );
@@ -101,6 +103,7 @@ function AppProviders() {
         <Route path="/tv/:sessionId" element={<TvScreen />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/documents" element={<DocumentsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <InstallPrompt />

@@ -17,7 +17,8 @@ import { useApi } from "../useApi";
 
 export function ClubHome() {
   const { t, lang } = useI18n();
-  const { slug, token, withKey, leaguesPath, eventsPath, playPath, tvPath } = useApp();
+  const { slug, token, withKey, leaguesPath, eventsPath, documentsPath, playPath, tvPath } =
+    useApp();
   const load = useCallback(
     (signal: AbortSignal) => fetchClubHome(slug, token, signal),
     [slug, token],
@@ -67,6 +68,9 @@ export function ClubHome() {
             </Link>
             <Link to={withKey(leaguesPath)} className="btn btn-secondary">
               {t("leagues")}
+            </Link>
+            <Link to={withKey(documentsPath)} className="btn btn-secondary">
+              {t("documents")}
             </Link>
             {liveEvent?.play ? (
               <Link

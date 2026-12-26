@@ -13,6 +13,7 @@ export type AppContextValue = {
   tvPath: (sessionId?: string) => string;
   aboutPath: string;
   privacyPath: string;
+  documentsPath: string;
 };
 
 const AppContext = createContext<AppContextValue | null>(null);

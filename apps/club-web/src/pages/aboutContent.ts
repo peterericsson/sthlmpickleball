@@ -66,7 +66,7 @@ const SV: AboutCopy = {
   aboutTitle: "Föreningen",
   aboutParagraphs: [
     "STHLM Pickleball Club är en ideell förening med organisationsnummer 802550-2371 och säte i Stockholm. Föreningen arrangerar pickleballspel, träning, ligor och turneringar med fokus på en aktiv och inkluderande gemenskap.",
-    "Föreningen hette tidigare Friends of Pickla. Namnbytet beslutades på ett extra årsmöte den 10 december 2026. Föreningen är medlem i Svenska Pickleballförbundet.",
+    "Föreningen hette tidigare Friends of Pickla. Namnbytet beslutades på en extra föreningsstämma den 21 december 2026. Föreningen är medlem i Svenska Pickleballförbundet.",
     "Verksamheten bygger på medlemmarnas engagemang. Vill du vara med och spela, hjälpa till eller stötta föreningen är du välkommen att höra av dig.",
   ],
   factsTitle: "Fakta",
@@ -87,7 +87,7 @@ const SV: AboutCopy = {
     "Styrelsen väljs av årsmötet och ansvarar för föreningens verksamhet mellan årsmötena.",
   statutesTitle: "Stadgar",
   statutesBody:
-    "Föreningens stadgar antogs på extra årsmöte den 10 december 2026 och beskriver bland annat ändamål, medlemskap, årsmöte, styrelse och revision.",
+    "Föreningens stadgar antogs på en extra föreningsstämma den 21 december 2026 och beskriver bland annat ändamål, medlemskap, årsmöte, styrelse och revision.",
   statutesLink: "Läs stadgarna (PDF, svenska)",
   statutesNote: "Stadgarna finns endast på svenska.",
   membershipTitle: "Medlemskap",
@@ -112,7 +112,7 @@ const EN: AboutCopy = {
   aboutTitle: "The association",
   aboutParagraphs: [
     "STHLM Pickleball Club is a non-profit association with organisation number 802550-2371 and its registered seat in Stockholm. The association organises pickleball play, training, leagues and tournaments with a focus on an active and inclusive community.",
-    "The association was formerly called Friends of Pickla. The name change was decided at an extra general meeting on 10 December 2026. The association is a member of the Swedish Pickleball Association, Svenska Pickleballförbundet.",
+    "The association was formerly called Friends of Pickla. The name change was decided at an extra general meeting on 21 December 2026. The association is a member of the Swedish Pickleball Association, Svenska Pickleballförbundet.",
     "Our activities are built on the engagement of our members. If you want to play, help out or support the association, you are very welcome to get in touch.",
   ],
   factsTitle: "Facts",
@@ -133,7 +133,7 @@ const EN: AboutCopy = {
     "The board is elected by the annual general meeting and is responsible for the association's activities between meetings.",
   statutesTitle: "Statutes",
   statutesBody:
-    "The association's statutes were adopted at an extra general meeting on 10 December 2026 and describe, among other things, the purpose, membership, annual general meeting, board and audit.",
+    "The association's statutes were adopted at an extra general meeting on 21 December 2026 and describe, among other things, the purpose, membership, annual general meeting, board and audit.",
   statutesLink: "Read the statutes (PDF, Swedish)",
   statutesNote: "The statutes are available in Swedish only.",
   membershipTitle: "Membership",
