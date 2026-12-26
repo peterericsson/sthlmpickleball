@@ -22,7 +22,7 @@ aws s3 sync apps/club-web/dist "s3://${bucket}/" --delete \
   --exclude "manifest.webmanifest" \
   --exclude "robots.txt"
 aws s3 cp apps/club-web/dist/index.html "s3://${bucket}/index.html" \
-  --cache-control "public,max-age=60" \
+  --cache-control "public,max-age=0,must-revalidate" \
   --content-type "text/html; charset=utf-8"
 aws s3 cp apps/club-web/dist/manifest.webmanifest "s3://${bucket}/manifest.webmanifest" \
   --cache-control "public,max-age=300" \
