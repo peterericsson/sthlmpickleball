@@ -33,7 +33,7 @@ export type AboutCopy = {
 export type BoardMember = {
   name: string;
   role: Record<Lang, string>;
-  email: string;
+  email?: string;
 };
 
 export const BOARD_MEMBERS: BoardMember[] = [
@@ -51,6 +51,10 @@ export const BOARD_MEMBERS: BoardMember[] = [
     name: "Peter Ericsson",
     role: { sv: "Ledamot", en: "Board member" },
     email: "peter@sthlmpickleball.se",
+  },
+  {
+    name: "Jonas Wallenman",
+    role: { sv: "Ledamot", en: "Board member" },
   },
 ];
 

@@ -48,12 +48,14 @@ export function AboutPage() {
         <p className="muted">{copy.boardIntro}</p>
         <div className="board-grid">
           {BOARD_MEMBERS.map((member) => (
-            <article className="board-card" key={member.email}>
+            <article className="board-card" key={member.name}>
               <span className="board-role">{member.role[lang]}</span>
               <h3 className="board-name">{member.name}</h3>
-              <a className="board-email" href={`mailto:${member.email}`}>
-                {member.email}
-              </a>
+              {member.email ? (
+                <a className="board-email" href={`mailto:${member.email}`}>
+                  {member.email}
+                </a>
+              ) : null}
             </article>
           ))}
         </div>
