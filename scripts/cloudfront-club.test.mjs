@@ -113,13 +113,13 @@ describe("club cloudfront function", () => {
     const manifest = JSON.parse(
       readFileSync(new URL("../apps/club-web/public/manifest.webmanifest", import.meta.url), "utf8"),
     );
-    expect(manifest.start_url).toBe("/sthlm-pickleball-club/");
-    expect(manifest.scope).toBe("/sthlm-pickleball-club/");
+    expect(manifest.start_url).toBe("./");
+    expect(manifest.scope).toBe("./");
     expect(manifest.icons.map((icon) => icon.src)).toEqual(
       expect.arrayContaining([
-        "/sthlm-pickleball-club/icon-192.png",
-        "/sthlm-pickleball-club/icon-512.png",
-        "/sthlm-pickleball-club/icon-maskable-512.png",
+        "icon-192.png",
+        "icon-512.png",
+        "icon-maskable-512.png",
       ]),
     );
   });

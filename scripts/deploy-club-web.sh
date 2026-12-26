@@ -58,3 +58,4 @@ aws cloudfront create-invalidation \
   --distribution-id "$distribution" \
   --paths "/sthlm-pickleball-club" "/sthlm-pickleball-club/*" >/dev/null
 echo "Deployed https://pickleplay.se/sthlm-pickleball-club/"
+"$root/scripts/deploy-sthlmpickleball-web.sh"
