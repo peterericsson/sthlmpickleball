@@ -5,5 +5,7 @@ lambda/publish/function.zip
 lambda/seed/node_modules
 lambda/seed/function.zip
 .seed-code
+# Local member register: never commit or publish
+data/members.json
 *.log
 .DS_Store
