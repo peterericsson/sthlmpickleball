@@ -11,12 +11,14 @@ import {
   type AppContextValue,
 } from "./app-context";
 import { I18nProvider, useI18n } from "./i18n";
+import { AboutPage } from "./pages/About";
 import { ClubHome } from "./pages/ClubHome";
 import { EventDetailPage } from "./pages/EventDetail";
 import { EventsPage } from "./pages/Events";
 import { LeagueDetailPage } from "./pages/LeagueDetail";
 import { LeaguesPage } from "./pages/Leagues";
 import { PlayPage } from "./pages/Play";
+import { PrivacyPage } from "./pages/Privacy";
 import { TvScreen } from "./pages/Tv";
 import { PageShell } from "./ui";
 
@@ -79,6 +81,8 @@ function AppProviders() {
       playPath: (sessionId) => `/play/${encodeURIComponent(sessionId)}`,
       tvPath: (sessionId) =>
         sessionId ? `/tv/${encodeURIComponent(sessionId)}` : "/tv",
+      aboutPath: "/about",
+      privacyPath: "/privacy",
     }),
     [token, withKey],
   );
@@ -94,6 +98,8 @@ function AppProviders() {
         <Route path="/play/:sessionId" element={<PlayPage />} />
         <Route path="/tv" element={<TvScreen />} />
         <Route path="/tv/:sessionId" element={<TvScreen />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </AppContextProvider>

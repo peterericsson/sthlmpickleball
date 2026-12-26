@@ -56,7 +56,7 @@ export function ClubLogo({
 
 export function SiteHeader({ club }: { club?: PublicClub | null }) {
   const { t, lang, setLang } = useI18n();
-  const { homePath, leaguesPath, eventsPath, withKey } = useApp();
+  const { homePath, leaguesPath, eventsPath, aboutPath, withKey } = useApp();
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -87,6 +87,12 @@ export function SiteHeader({ club }: { club?: PublicClub | null }) {
           >
             {t("events")}
           </NavLink>
+          <NavLink
+            to={withKey(aboutPath)}
+            className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+          >
+            {t("clubAbout")}
+          </NavLink>
         </nav>
         <div className="lang-toggle" role="group" aria-label="Language">
           <button
@@ -112,15 +118,29 @@ export function SiteHeader({ club }: { club?: PublicClub | null }) {
 }
 
 export function SiteFooter() {
+  const { t } = useI18n();
+  const { withKey, aboutPath, privacyPath } = useApp();
   return (
     <footer className="site-footer">
-      <span>STHLM Pickleball Club</span>
-      <span>Powered by Casper Play</span>
+      <span>STHLM Pickleball Club · Org.nr 802550-2371</span>
+      <div className="footer-links">
+        <NavLink to={withKey(aboutPath)}>{t("clubAbout")}</NavLink>
+        <NavLink to={withKey(privacyPath)}>{t("privacy")}</NavLink>
+        <span>Powered by Casper Play</span>
+      </div>
     </footer>
   );
 }
 
-function DockIcon({ kind }: { kind: "home" | "leagues" | "events" }) {
+function DockIcon({ kind }: { kind: "home" | "leagues" | "events" | "about" }) {
+  if (kind === "about") {
+    return (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5M12 8h.01" />
+      </svg>
+    );
+  }
   if (kind === "home") {
     return (
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -147,7 +167,7 @@ function DockIcon({ kind }: { kind: "home" | "leagues" | "events" }) {
 
 function MobileTabDock() {
   const { t } = useI18n();
-  const { homePath, leaguesPath, eventsPath, withKey } = useApp();
+  const { homePath, leaguesPath, eventsPath, aboutPath, withKey } = useApp();
   return (
     <nav className="mobile-dock" aria-label="Huvudmeny">
       <div className="mobile-dock-track">
@@ -178,6 +198,15 @@ function MobileTabDock() {
         >
           <DockIcon kind="events" />
           <span>{t("events")}</span>
+        </NavLink>
+        <NavLink
+          to={withKey(aboutPath)}
+          className={({ isActive }) =>
+            isActive ? "mobile-dock-item active" : "mobile-dock-item"
+          }
+        >
+          <DockIcon kind="about" />
+          <span>{t("aboutShort")}</span>
         </NavLink>
       </div>
     </nav>

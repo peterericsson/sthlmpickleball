@@ -37,6 +37,7 @@ describe("sthlmpickleball cloudfront function", () => {
       "/play/abc",
       "/tv/abc",
       "/about",
+      "/privacy",
     ]) {
       expect(route(uri).uri).toBe("/index.html");
     }

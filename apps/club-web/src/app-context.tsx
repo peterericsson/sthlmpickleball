@@ -11,6 +11,8 @@ export type AppContextValue = {
   eventPath: (eventId: string) => string;
   playPath: (sessionId: string) => string;
   tvPath: (sessionId?: string) => string;
+  aboutPath: string;
+  privacyPath: string;
 };
 
 const AppContext = createContext<AppContextValue | null>(null);

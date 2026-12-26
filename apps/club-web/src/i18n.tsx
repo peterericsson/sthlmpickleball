@@ -59,6 +59,8 @@ const STRINGS: Record<string, { sv: string; en: string }> = {
   backEvents: { sv: "Alla event", en: "All events" },
   backPlay: { sv: "Till spelet", en: "Back to play" },
   clubAbout: { sv: "Om klubben", en: "About the club" },
+  aboutShort: { sv: "Om", en: "About" },
+  privacy: { sv: "Integritet", en: "Privacy" },
   upcomingEvents: { sv: "Kommande och aktuella event", en: "Upcoming and current events" },
   players: { sv: "Spelare", en: "Players" },
   teams: { sv: "Lag", en: "Teams" },
