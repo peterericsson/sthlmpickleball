@@ -55,6 +55,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
   {
     name: "Jonas Wallenman",
     role: { sv: "Ledamot", en: "Board member" },
+    email: "jonas@sthlmpickleball.se",
   },
 ];
 
