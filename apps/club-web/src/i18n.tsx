@@ -62,7 +62,6 @@ const STRINGS: Record<string, { sv: string; en: string }> = {
   aboutShort: { sv: "Om", en: "About" },
   privacy: { sv: "Integritet", en: "Privacy" },
   documents: { sv: "Dokument", en: "Documents" },
-  documentsShort: { sv: "Dok.", en: "Docs" },
   upcomingEvents: { sv: "Kommande och aktuella event", en: "Upcoming and current events" },
   players: { sv: "Spelare", en: "Players" },
   teams: { sv: "Lag", en: "Teams" },
