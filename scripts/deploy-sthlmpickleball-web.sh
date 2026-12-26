@@ -19,13 +19,17 @@ docker compose run --rm --no-deps \
 aws s3 sync apps/club-web/dist "s3://${bucket}/" --delete \
   --cache-control "public,max-age=31536000,immutable" \
   --exclude "index.html" \
-  --exclude "manifest.webmanifest"
+  --exclude "manifest.webmanifest" \
+  --exclude "robots.txt"
 aws s3 cp apps/club-web/dist/index.html "s3://${bucket}/index.html" \
   --cache-control "public,max-age=60" \
   --content-type "text/html; charset=utf-8"
 aws s3 cp apps/club-web/dist/manifest.webmanifest "s3://${bucket}/manifest.webmanifest" \
   --cache-control "public,max-age=300" \
   --content-type "application/manifest+json; charset=utf-8"
+aws s3 cp apps/club-web/dist/robots.txt "s3://${bucket}/robots.txt" \
+  --cache-control "public,max-age=300" \
+  --content-type "text/plain; charset=utf-8"
 
 tmpcode="$(mktemp)"
 cp "$root/scripts/cloudfront-sthlmpickleball.js" "$tmpcode"
