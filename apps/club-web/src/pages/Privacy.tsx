@@ -1,16 +1,18 @@
 import { Link } from "react-router-dom";
 import { useApp } from "../app-context";
+import { useClubBrand } from "../useClubBrand";
 import { useI18n } from "../i18n";
 import { PageShell } from "../ui";
 import { PRIVACY_COPY } from "./privacyContent";
 
 export function PrivacyPage() {
   const { lang, t } = useI18n();
+  const club = useClubBrand();
   const { withKey, homePath } = useApp();
   const copy = PRIVACY_COPY[lang];
 
   return (
-    <PageShell narrow>
+    <PageShell narrow club={club}>
       <Link to={withKey(homePath)} className="breadcrumb">
         ← {t("backHome")}
       </Link>

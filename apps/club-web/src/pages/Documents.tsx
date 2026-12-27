@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useApp } from "../app-context";
+import { useClubBrand } from "../useClubBrand";
 import { useI18n } from "../i18n";
 import { PageShell } from "../ui";
 import { DOCUMENT_GROUPS } from "./documentsContent";
@@ -16,6 +17,7 @@ function formatDate(date: string, lang: "sv" | "en") {
 
 export function DocumentsPage() {
   const { lang, t } = useI18n();
+  const club = useClubBrand();
   const { withKey, homePath } = useApp();
   const copy = {
     sv: {
@@ -35,7 +37,7 @@ export function DocumentsPage() {
   }[lang];
 
   return (
-    <PageShell narrow>
+    <PageShell narrow club={club}>
       <Link to={withKey(homePath)} className="breadcrumb">
         ← {t("backHome")}
       </Link>
