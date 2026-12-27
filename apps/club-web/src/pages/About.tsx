@@ -1,19 +1,17 @@
 import { Link } from "react-router-dom";
 import { useApp } from "../app-context";
-import { useClubBrand } from "../useClubBrand";
 import { useI18n } from "../i18n";
 import { PageShell } from "../ui";
 import { ABOUT_COPY, BOARD_MEMBERS } from "./aboutContent";
 
 export function AboutPage() {
   const { lang, t } = useI18n();
-  const club = useClubBrand();
   const { withKey, homePath, privacyPath, documentsPath } = useApp();
   const copy = ABOUT_COPY[lang];
   const statutesUrl = `${import.meta.env.BASE_URL}dokument/stadgar-sthlm-pickleball-club.pdf`;
 
   return (
-    <PageShell narrow club={club}>
+    <PageShell narrow>
       <Link to={withKey(homePath)} className="breadcrumb">
         ← {t("backHome")}
       </Link>

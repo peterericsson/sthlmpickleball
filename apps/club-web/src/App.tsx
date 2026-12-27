@@ -23,7 +23,6 @@ import { PlayPage } from "./pages/Play";
 import { PrivacyPage } from "./pages/Privacy";
 import { TvScreen } from "./pages/Tv";
 import { PageShell } from "./ui";
-import { useClubBrand } from "./useClubBrand";
 
 const CLUB_SLUG =
   (import.meta.env.VITE_CLUB_SLUG as string | undefined)?.trim() ||
@@ -115,9 +114,8 @@ function AppProviders() {
 function NotFoundPage() {
   const { t } = useI18n();
   const { withKey, homePath } = useApp();
-  const club = useClubBrand();
   return (
-    <PageShell club={club}>
+    <PageShell>
       <div className="error-panel">
         <h2>{t("notFound")}</h2>
         <Link className="btn btn-primary" to={withKey(homePath)}>

@@ -32,7 +32,7 @@ const SV: PrivacyCopy = {
         "När du ansöker om medlemskap eller är medlem behandlar vi namn, e-postadress, telefonnummer om du lämnar det, medlemskategori, inträdesdatum, status och uppgifter om medlemsavgifter och deltagande i aktiviteter. Vi samlar inte in personnummer eller känsliga personuppgifter om det inte krävs för ett särskilt ändamål.",
         "När du kontaktar oss behandlar vi namn, e-postadress och innehållet i ditt meddelande.",
         "När du deltar i evenemang, ligor eller tävlingar behandlar vi anmälningsuppgifter, deltagande och resultat. Namn och resultat kan publiceras på webbplatsen.",
-        "När du besöker webbplatsen kan teknisk information såsom IP-adress, webbläsare, tidpunkt och begärd sida behandlas i serverloggar hos vår hostingleverantör. Webbplatsen sparar även språkval i lokal lagring i din webbläsare och kan spara en publiceringsnyckel i sessionslagring. Vi använder inte cookies för spårning eller annonsering i nuläget.",
+        "När du besöker webbplatsen kan teknisk information såsom IP-adress, webbläsare, tidpunkt och begärd sida behandlas i serverloggar hos vår hostingleverantör. Webbplatsen sparar språkval och offentlig klubbprofil, till exempel namn, logotyp och färger, i lokal lagring i din webbläsare och kan spara en publiceringsnyckel i sessionslagring. Vi använder inte cookies för spårning eller annonsering i nuläget.",
       ],
     },
     {
@@ -81,7 +81,7 @@ const SV: PrivacyCopy = {
     {
       title: "Cookies och lokal lagring",
       paragraphs: [
-        "Webbplatsen använder inte cookies för spårning, analys eller annonsering i nuläget. Vi använder webbläsarens lokala lagring för språkval och sessionslagring för eventuell publiceringsnyckel. Om vi börjar använda analysverktyg eller andra cookies uppdaterar vi denna policy och ber om samtycke när det krävs.",
+        "Webbplatsen använder inte cookies för spårning, analys eller annonsering i nuläget. Vi använder webbläsarens lokala lagring för språkval och offentlig klubbprofil samt sessionslagring för eventuell publiceringsnyckel. Om vi börjar använda analysverktyg eller andra cookies uppdaterar vi denna policy och ber om samtycke när det krävs.",
       ],
     },
     {
@@ -112,7 +112,7 @@ const EN: PrivacyCopy = {
         "When you apply for membership or are a member, we process your name, email address, phone number if you provide it, membership category, join date, status and information about membership fees and participation in activities. We do not collect personal identity numbers or sensitive personal data unless required for a specific purpose.",
         "When you contact us, we process your name, email address and the content of your message.",
         "When you participate in events, leagues or tournaments, we process registration details, participation and results. Names and results may be published on the website.",
-        "When you visit the website, technical information such as IP address, browser, time and requested page may be processed in server logs at our hosting provider. The website also stores your language choice in your browser's local storage and may store a publishing key in session storage. We do not currently use cookies for tracking or advertising.",
+        "When you visit the website, technical information such as IP address, browser, time and requested page may be processed in server logs at our hosting provider. The website stores your language choice and the public club profile, such as name, logo and colours, in your browser's local storage and may store a publishing key in session storage. We do not currently use cookies for tracking or advertising.",
       ],
     },
     {
@@ -161,7 +161,7 @@ const EN: PrivacyCopy = {
     {
       title: "Cookies and local storage",
       paragraphs: [
-        "The website does not currently use cookies for tracking, analytics or advertising. We use browser local storage for language selection and session storage for any publishing key. If we start using analytics tools or other cookies, we will update this policy and ask for consent where required.",
+        "The website does not currently use cookies for tracking, analytics or advertising. We use browser local storage for language selection and the public club profile, and session storage for any publishing key. If we start using analytics tools or other cookies, we will update this policy and ask for consent where required.",
       ],
     },
     {

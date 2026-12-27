@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { NavLink } from "react-router-dom";
 import type {
   PublicClub,
@@ -15,6 +15,7 @@ import {
   shortStandingName,
 } from "./format";
 import { useI18n } from "./i18n";
+import { rememberClubBrand, useClubBrand } from "./useClubBrand";
 
 export function clubThemeStyle(club?: PublicClub | null): CSSProperties {
   return {
@@ -223,9 +224,16 @@ export function PageShell({
   children: ReactNode;
   narrow?: boolean;
 }) {
+  const cachedClub = useClubBrand();
+  const brand = club ?? cachedClub;
+
+  useEffect(() => {
+    if (club) rememberClubBrand(club);
+  }, [club]);
+
   return (
-    <div className="site" style={clubThemeStyle(club)}>
-      <SiteHeader club={club} />
+    <div className="site" style={clubThemeStyle(brand)}>
+      <SiteHeader club={brand} />
       <main className={narrow ? "page page-narrow" : "page"}>{children}</main>
       <SiteFooter />
       <MobileTabDock />
